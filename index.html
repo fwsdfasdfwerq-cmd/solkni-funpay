@@ -483,7 +483,7 @@ function renderTransfer(result){
   transferStatus.textContent=result.message||'';
   const challenge=['old_captcha','new_captcha'].includes(transferStage);
   transferFrame.hidden=!challenge;
-  if(challenge)transferFrame.src='captcha.html?v=20261203-'+(++transferFrameVersion);
+  if(challenge)transferFrame.src='captcha.html?v=20261203-visible-'+(++transferFrameVersion);
   document.getElementById('transfer-start').hidden=transferStage!=='idle';
   document.getElementById('transfer-code-row').hidden=!['old_code','new_code'].includes(transferStage);
   document.getElementById('transfer-code-label').textContent=transferStage==='old_code'?'Код из текущей почты (блок «Почта аккаунта» ниже)':'Код, пришедший на новую почту';
