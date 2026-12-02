@@ -301,6 +301,7 @@ async function unlock() {
     document.getElementById("account").hidden = false;
     retryAccess.hidden = true;
     status.textContent = "Аккаунт получен. Сохраните данные в надёжном месте.";
+    restoreTransfer();
   } catch (cause) {
     retryAccess.hidden = false;
     status.textContent = "Получение аккаунта";
@@ -468,6 +469,15 @@ const transferFrame=document.getElementById('transfer-captcha');
 let transferStage='idle';
 let transferBusy=false;
 let transferFrameVersion=0;
+async function restoreTransfer(){
+  try{
+    const result=await rpc({op:'transfer_status',device:deviceToken});
+    if(result.ok&&result.stage!=='idle'){
+      document.getElementById('transfer-email').value=result.email||'';
+      renderTransfer(result);
+    }
+  }catch{}
+}
 function renderTransfer(result){
   if(result.stage)transferStage=result.stage;
   transferStatus.textContent=result.message||'';
