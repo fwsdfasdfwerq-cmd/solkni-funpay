@@ -1,8 +1,8 @@
 <!doctype html>
 <!-- HTML/JavaScript, SolKni ChillyRoom CAPTCHA, modern browsers, official web build 2026-11-11. -->
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>SolKni · Подтверждение</title>
-<style>body{margin:0;padding:20px;background:#211e2b;color:#f3eee3;font:15px/1.5 system-ui}body>h1{font-size:20px;margin:0 0 12px}body>p{color:#bdb7c9}#captcha-start,#captcha-fallback{background:#ffd23f;color:#17141f;border:2px solid #3d384c;border-radius:12px;padding:12px 18px;font:700 15px system-ui;cursor:pointer;width:100%;margin-top:12px}#captcha-start:disabled{opacity:.5;cursor:wait}#captcha-element{min-height:60px;margin:24px 0 12px;max-width:100%;overflow:auto}#status{min-height:44px;overflow-wrap:anywhere}body>p>a{color:#a6b5ff}#aliyunCaptcha-window-popup,#aliyunCaptcha-checkbox-wrapper,#aliyunCaptcha-title{color:#222;color-scheme:light}[hidden]{display:none!important}</style></head>
-<body><h1>Подтвердите, что вы человек</h1><p>Нажмите галочку в проверке ниже. ChillyRoom отправит код на почту после подтверждения.</p><div id="captcha-element"></div><button id="captcha-start" type="button" disabled hidden>Открыть проверку</button><p id="status" role="status">Загружаем CAPTCHA…</p><button id="captcha-fallback" type="button" hidden>Показать проверку в окне</button><p><a href="https://accounts.chillyroom.com/" target="_blank" rel="noopener noreferrer">Открыть официальный портал ChillyRoom</a></p>
+<style>body{margin:0;padding:20px;background:#211e2b;color:#f3eee3;font:15px/1.5 system-ui}body>h1{font-size:20px;margin:0 0 12px}body>p{color:#bdb7c9}#captcha-start,#captcha-fallback{background:#ffd23f;color:#17141f;border:2px solid #3d384c;border-radius:12px;padding:12px 18px;font:700 15px system-ui;cursor:pointer;width:100%;margin-top:12px}#captcha-start:disabled{opacity:.5;cursor:wait}#captcha-element{color:#222;color-scheme:light;min-height:60px;margin:24px 0 12px;max-width:100%;overflow:auto}#status{min-height:44px;overflow-wrap:anywhere}body>p>a{color:#a6b5ff}#aliyunCaptcha-window-popup,#aliyunCaptcha-checkbox-wrapper,#aliyunCaptcha-title{color:#222;color-scheme:light}[hidden]{display:none!important}</style></head>
+<body><h1>Подтвердите, что вы человек</h1><p>Нажмите «Click to verify» в проверке ниже и выполните задание. Затем ChillyRoom отправит код на почту.</p><div id="captcha-element"></div><button id="captcha-start" type="button" disabled hidden>Открыть проверку</button><p id="status" role="status">Загружаем CAPTCHA…</p><button id="captcha-fallback" type="button" hidden>Показать проверку в окне</button><p><a href="https://accounts.chillyroom.com/" target="_blank" rel="noopener noreferrer">Открыть официальный портал ChillyRoom</a></p>
 <script>
 // JavaScript, SolKni CAPTCHA child frame, modern browsers, official web build 2026-11-11.
 "use strict";
@@ -30,7 +30,7 @@ script.onload=()=>{
     const deadline=Date.now()+15000;
     readyTimer=setInterval(()=>{
       const widget=document.getElementById('aliyunCaptcha-checkbox-wrapper')||document.getElementById('captcha-element').firstElementChild;
-      if(widget&&widget.getBoundingClientRect().height>0){clearInterval(readyTimer);statusElement.textContent='Подтвердите «Confirm you are not a robot» в блоке выше.';send({type:'ready'});}
+      if(widget&&widget.getBoundingClientRect().height>0){clearInterval(readyTimer);statusElement.textContent='Нажмите «Click to verify» в блоке выше и выполните задание.';send({type:'ready'});}
       else if(Date.now()>deadline)fail('Встроенная проверка не появилась. Нажмите «Показать проверку в окне».');
     },200);
   },
