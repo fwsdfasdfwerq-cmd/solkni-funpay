@@ -64,7 +64,6 @@ p{margin:10px 0 0}
 .steps b{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;border:var(--bd);background:var(--raised);color:var(--fg)}
 label{display:block;margin-top:20px;font-weight:600}
 input{width:100%;min-height:50px;margin-top:8px;padding:12px;border:var(--bd);border-radius:12px;background:var(--slot);color:var(--fg);font:inherit}
-#code{letter-spacing:.3em;font-size:24px}
 button.btn{width:100%;cursor:pointer;font:inherit;font-weight:700}
 .btn:disabled{opacity:.6;cursor:wait}
 .secondary{background:var(--raised);color:var(--fg);margin-top:10px}
@@ -73,6 +72,11 @@ button.btn{width:100%;cursor:pointer;font:inherit;font-weight:700}
 .next-steps ol{padding-left:22px;display:grid;gap:8px;color:var(--fg-2)}
 .next-steps summary{cursor:pointer;color:var(--fg);font-weight:600;margin-top:12px}
 .cloud-note{padding:10px 12px;border-radius:10px;background:var(--yellow-soft)}
+.code-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;margin-top:10px;align-items:start}
+.code-grid .mail-row{margin-top:0}
+.code-purpose{padding:14px 16px;border:1px solid var(--line-2);border-radius:12px;background:var(--blue-soft)}
+.code-purpose p{font-size:13px;margin-top:6px;line-height:1.55}
+@media(max-width:600px){.code-grid{grid-template-columns:1fr}}
 .mail-row{display:flex;gap:10px;align-items:stretch;margin-top:10px}
 .mail-row input{margin:0;min-width:0;font:600 26px var(--display);letter-spacing:.12em}
 .mail-row .btn{margin:0;width:auto;flex:none}
@@ -127,11 +131,7 @@ dialog::backdrop{background:var(--overlay)}
 <h2>Как получить данные</h2>
 <p id="status" role="status">Откройте уникальную ссылку, которую вы получили после оплаты на FunPay.</p>
 
-<form id="claim-form" hidden>
-<label for="code">Код из чата заказа</label>
-<input id="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{8}" maxlength="8" required placeholder="8 цифр">
-<button class="btn" id="submit" type="submit">Получить аккаунт</button>
-</form>
+<button class="btn" id="retry-access" type="button" hidden>Повторить открытие</button>
 <div id="account" hidden>
 <label for="email">Почта</label><input id="email" readonly>
 <button class="btn secondary" id="copy-email" type="button">Скопировать почту</button>
@@ -142,7 +142,7 @@ dialog::backdrop{background:var(--overlay)}
 <ol>
 <li>Откройте Soul Knight на платформе из заказа: iOS или Android. Если вы уже вошли в другой аккаунт, выйдите из него.</li>
 <li>Выберите <strong>«Войти через ChillyRoom»</strong>. Введите почту и пароль, показанные выше.</li>
-<li>Если игра запросит код из почты, нажмите <strong>«Получить код»</strong> в блоке «Почта аккаунта» ниже. Письмо также можно найти через <strong>«Открыть входящие»</strong>. Это другой код, не из чата FunPay.</li>
+<li>Если игра запросит код из почты, нажмите <strong>«Получить код»</strong> в блоке «Почта аккаунта» ниже. Письмо также можно найти через <strong>«Открыть входящие»</strong>. Для открытия этой страницы код не нужен.</li>
 <li>На главном экране нажмите синюю кнопку с облаком. Выберите <strong>«Загрузить прогресс из облака»</strong> и подтвердите загрузку.</li>
 <li>Проверьте прогресс в игре. Если облако пустое или появилась ошибка, проверьте платформу и почту аккаунта, затем напишите в чат заказа на FunPay.</li>
 </ol>
@@ -151,7 +151,7 @@ dialog::backdrop{background:var(--overlay)}
 <ol>
 <li>Open Soul Knight on the platform listed in your order (iOS or Android). Sign out if another account is already signed in.</li>
 <li>Choose <strong>Sign in with ChillyRoom</strong> and enter the email address and password shown above.</li>
-<li>If the game asks for an email verification code, use <strong>Получить код (Get code)</strong> or <strong>Открыть входящие (Open inbox)</strong> in the email section below. This is separate from the code you received on FunPay.</li>
+<li>If the game asks for an email verification code, use <strong>Получить код (Get code)</strong> or <strong>Открыть входящие (Open inbox)</strong> in the email section below. No FunPay chat code is needed to open this page.</li>
 <li>Tap the blue cloud button on the main screen. Choose <strong>Retrieve Progress</strong> and confirm. <strong>Upload Progress</strong> may overwrite the cloud save with your local save.</li>
 <li>Check your progress in the game. If the cloud save is missing or you see an error, check the platform and account email, then contact the seller in your FunPay order chat.</li>
 </ol></details>
@@ -177,9 +177,9 @@ dialog::backdrop{background:var(--overlay)}
 </section>
 <section class="mail-card" id="mailbox" hidden aria-labelledby="mail-title">
 <h2 id="mail-title">Почта аккаунта</h2>
-<p>Запросите код в игре, затем нажмите «Получить код».</p>
+<p>Запросите код в игре или на портале ChillyRoom, затем нажмите «Получить код».</p>
 <label for="mail-code">Код из последнего письма</label>
-<div class="mail-row"><input id="mail-code" readonly placeholder="—" autocomplete="off" aria-describedby="mail-status"><button class="btn secondary" id="copy-mail-code" type="button" disabled>Скопировать</button></div>
+<div class="code-grid"><div class="mail-row"><input id="mail-code" readonly placeholder="—" autocomplete="off" aria-describedby="mail-status code-purpose-description"><button class="btn secondary" id="copy-mail-code" type="button" disabled>Скопировать</button></div><aside class="code-purpose" aria-live="polite"><strong id="code-purpose-title">Для чего этот код?</strong><p id="code-purpose-description">После получения письма здесь появится назначение: смена почты, пароля или вход в аккаунт.</p><p class="hint" id="code-purpose-english" lang="en">Email change, password reset or sign-in verification.</p></aside></div>
 <p class="hint" id="mail-status" role="status">Здесь появится код и время письма.</p>
 <div class="mail-actions"><button class="btn" id="get-mail-code" type="button">Получить код</button><button class="btn secondary" id="open-mail" type="button">Открыть входящие</button></div>
 <p class="hint">Если вы сменили пароль почты, встроенный просмотр перестанет работать. <a href="https://firstmail.ltd/" target="_blank" rel="noopener noreferrer">Открыть сайт почты</a></p>
@@ -187,7 +187,7 @@ dialog::backdrop{background:var(--overlay)}
 </div>
 <p id="error" role="alert"></p>
 
-<ol class="steps"><li><b aria-hidden="true">1</b> Откройте ссылку из автовыдачи.</li><li><b aria-hidden="true">2</b> Введите код из чата заказа на FunPay.</li><li><b aria-hidden="true">3</b> Получите почту и пароль от аккаунта.</li></ol>
+<ol class="steps"><li><b aria-hidden="true">1</b> Откройте ссылку из автовыдачи.</li><li><b aria-hidden="true">2</b> Почта и пароль появятся автоматически — без кода из чата.</li><li><b aria-hidden="true">3</b> Войдите в игру и загрузите прогресс из облака.</li></ol>
 <noscript><p>Для перехода к выдаче включите JavaScript.</p></noscript>
 </section>
 </main>
@@ -210,8 +210,7 @@ document.getElementById("theme").addEventListener("click", () => {
 const token = location.hash.slice(1);
 const status = document.getElementById("status");
 const error = document.getElementById("error");
-const form = document.getElementById("claim-form");
-const submit = document.getElementById("submit");
+const retryAccess = document.getElementById("retry-access");
 const encoder = new TextEncoder();
 let bindingKey = "";
 let sessionKey;
@@ -262,21 +261,21 @@ async function rpc(payload) {
     clearTimeout(timer);
   }
 }
-async function unlock(code) {
+async function unlock() {
   error.textContent = "";
-  submit.disabled = true;
+  retryAccess.disabled = true;
   status.textContent = "Проверяем заказ…";
   try {
     let device = deviceToken;
     try { device = localStorage.getItem(bindingKey); } catch {}
-    const result = await rpc({op:"access", ...(code ? {code} : {}), ...(device ? {device} : {})});
+    const result = await rpc({op:"access", ...(device ? {device} : {})});
     if (!result.ok) {
       status.textContent = result.message;
-      form.hidden = false;
+      retryAccess.hidden = false;
       return;
     }
     try { localStorage.setItem(bindingKey, result.device); } catch {
-      error.textContent = "Браузер запрещает сохранение доступа. Для повторного открытия понадобится новый код.";
+      error.textContent = "Браузер запрещает сохранение доступа. Сохраните данные аккаунта перед закрытием страницы.";
     }
     document.getElementById("email").value = result.email;
     document.getElementById("password").value = result.password;
@@ -284,21 +283,17 @@ async function unlock(code) {
     document.getElementById("mailbox").hidden = !result.mailbox;
     document.getElementById("mail-address").textContent = result.email;
     document.getElementById("account").hidden = false;
-    form.hidden = true;
+    retryAccess.hidden = true;
     status.textContent = "Аккаунт получен. Сохраните данные в надёжном месте.";
   } catch (cause) {
-    form.hidden = false;
+    retryAccess.hidden = false;
     status.textContent = "Получение аккаунта";
     error.textContent = cause.name === "AbortError" ? "Сервер не ответил. Повторите попытку через минуту." : cause.message;
   } finally {
-    submit.disabled = false;
+    retryAccess.disabled = false;
   }
 }
-form.addEventListener("submit", event => {
-  event.preventDefault();
-  const code = document.getElementById("code").value.trim();
-  if (/^[0-9]{8}$/.test(code)) unlock(code);
-});
+retryAccess.addEventListener("click", () => unlock());
 document.getElementById("show-password").addEventListener("click", event => {
   const input = document.getElementById("password");
   input.type = input.type === "password" ? "text" : "password";
@@ -328,12 +323,16 @@ function mailDate(value) {
   return value && Number.isFinite(date.getTime()) ? date.toLocaleString("ru-RU", {day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}) : "";
 }
 function setMailCode(code) {
+  const purpose = code?.purpose;
+  document.getElementById("code-purpose-title").textContent = code ? (purpose?.title || "Код подтверждения") : "Для чего этот код?";
+  document.getElementById("code-purpose-description").textContent = code ? (purpose?.description || "Используйте код в той форме, где вы его запросили. Письмо не уточняет назначение.") : "После получения письма здесь появится назначение: смена почты, пароля или вход в аккаунт.";
+  document.getElementById("code-purpose-english").textContent = purpose?.english || "Use the code in the form where you requested it.";
   document.getElementById("mail-code").value = code?.value || "";
   document.getElementById("copy-mail-code").disabled = !code?.value;
   mailStatus.textContent = code ? "Письмо от " + mailDate(code.date) + " · " + code.subject : "Свежий код не найден. Сначала запросите его в игре и обновите почту.";
 }
 async function mailRequest(payload) {
-  if (!deviceToken) throw Error("Сначала получите доступ к аккаунту по коду из чата FunPay.");
+  if (!deviceToken) throw Error("Сначала откройте свою персональную ссылку выдачи.");
   const delay = Math.max(0, 2300 - (Date.now() - lastMailRequest));
   if (delay) await new Promise(resolve => setTimeout(resolve, delay));
   lastMailRequest = Date.now();
@@ -433,8 +432,7 @@ async function loadLetter(messageId, button) {
 }
 document.getElementById("get-mail-code").addEventListener("click", () => {
   if (!mailBusy) {
-    document.getElementById("mail-code").value = "";
-    document.getElementById("copy-mail-code").disabled = true;
+    setMailCode(null);
     mailStatus.textContent = "Проверяем последние письма…";
   }
   mailTask(async () => { const result=await mailRequest({op:"mail_code"}); setMailCode(result.code); inboxStatus.textContent="Почта проверена"; }, "Ищем код…");
@@ -453,9 +451,7 @@ async function init() {
   const key = await crypto.subtle.digest("SHA-256", encoder.encode("SolKni claim transport v1:" + token));
   sessionKey = await crypto.subtle.importKey("raw", key, "AES-GCM", false, ["encrypt", "decrypt"]);
   bindingKey = "sk_claim_browser_" + tokenId;
-  form.hidden = false;
-  status.textContent = "Введите код, который бот прислал в чат вашего заказа на FunPay.";
-  try { if (localStorage.getItem(bindingKey)) await unlock(); } catch {}
+  await unlock();
 }
 init().catch(() => { error.textContent = "Откройте страницу в современном браузере с поддержкой HTTPS."; });
 </script>
