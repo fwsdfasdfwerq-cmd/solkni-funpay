@@ -115,6 +115,7 @@ dialog::backdrop{background:var(--overlay)}
 :focus-visible{outline:3px solid var(--blue-2);outline-offset:4px}
 [data-theme="dark"] .moon,[data-theme="light"] .sun{display:none}
 @media(max-width:460px){.hero{gap:12px}.hero-art{width:54px;height:54px;border-radius:13px}.hero-art svg{width:29px;height:29px}}
+.transfer-card{padding:22px 0}.transfer-step{font-weight:700;color:var(--yellow)!important;margin-top:22px}#transfer-captcha{width:100%;height:500px;border:1px solid var(--line-2);border-radius:14px;margin-top:16px;background:var(--card)}
 </style>
 </head>
 <body>
@@ -137,6 +138,20 @@ dialog::backdrop{background:var(--overlay)}
 <button class="btn secondary" id="copy-email" type="button">Скопировать почту</button>
 <label for="password">Пароль</label><input id="password" type="password" readonly>
 <div class="actions"><button class="btn secondary" id="show-password" type="button">Показать</button><button class="btn secondary" id="copy-password" type="button">Скопировать пароль</button></div>
+<section class="next-steps transfer-card" aria-labelledby="transfer-title">
+<h2 id="transfer-title">Сменить почту и пароль</h2>
+<p>Переведите игровой аккаунт на свою почту. Пароль от самой почты не нужен.</p>
+<p class="hint">Потребуются две проверки ChillyRoom и коды из текущей и новой почты. Новый игровой пароль используется для этой операции и не сохраняется в постоянном хранилище продавца.</p>
+<form id="transfer-form" autocomplete="off">
+<label for="transfer-email">Ваша новая почта</label><input id="transfer-email" type="email" autocomplete="off" required maxlength="254" placeholder="you@example.com">
+<label for="transfer-password">Новый пароль игрового аккаунта</label><input id="transfer-password" type="password" autocomplete="new-password" required minlength="8" maxlength="128" placeholder="Минимум 8 символов, буквы и цифры">
+<p class="transfer-step" id="transfer-step">Шаг 1 · Новые данные</p>
+<button id="transfer-start" class="btn" type="submit">Начать смену данных</button>
+<iframe id="transfer-captcha" title="Подтверждение CAPTCHA ChillyRoom" referrerpolicy="no-referrer" hidden></iframe>
+<div id="transfer-code-row" hidden><label id="transfer-code-label" for="transfer-code">Код из почты</label><input id="transfer-code" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="Код из письма"><button id="transfer-confirm" class="btn" type="submit">Подтвердить код</button><button id="transfer-resend" class="btn secondary" type="button" hidden>Отправить код повторно</button></div>
+<p id="transfer-status" class="cloud-note" role="status">Данные изменятся только после подтверждения кодами. Для новой почты используйте адрес, ещё не привязанный к ChillyRoom.</p>
+<button id="transfer-cancel" class="btn secondary" type="button" hidden>Отменить смену</button>
+</form></section>
 <section class="next-steps" aria-labelledby="next-steps-title">
 <h2 id="next-steps-title">Как войти и загрузить прогресс</h2>
 <ol>
@@ -237,12 +252,13 @@ async function rpc(payload) {
   const path = FIREBASE + "/" + TRANSPORT;
   const requestId = tokenId + "_" + rid;
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 35000);
+  const timeout=payload.op?.startsWith("transfer_")?90000:35000;
+  const timer = setTimeout(() => controller.abort(), timeout);
   try {
     const sent = await fetch(path + "/requests/" + requestId + ".json",
       {method:"PUT", body:JSON.stringify(envelope), signal:controller.signal, cache:"no-store"});
     if (!sent.ok) throw Error("Сервис выдачи временно недоступен. Попробуйте позже.");
-    const deadline = Date.now() + 30000;
+    const deadline = Date.now() + timeout - 5000;
     while (Date.now() < deadline) {
       const response = await fetch(path + "/responses/" + requestId + ".json",
         {cache:"no-store", signal:controller.signal});
@@ -445,6 +461,98 @@ document.getElementById("open-mail").addEventListener("click", () => { mailDialo
 document.getElementById("close-mail").addEventListener("click", () => mailDialog.close());
 document.getElementById("refresh-mail").addEventListener("click", () => loadInbox());
 document.getElementById("mail-back").addEventListener("click", () => { mailLayout.classList.remove("reading"); document.getElementById("mail-back").hidden=true; });
+// JavaScript, SolKni account transfer, modern browsers, official ChillyRoom web build 2026-11-11.
+const transferForm=document.getElementById('transfer-form');
+const transferStatus=document.getElementById('transfer-status');
+const transferFrame=document.getElementById('transfer-captcha');
+let transferStage='idle';
+let transferBusy=false;
+let transferFrameVersion=0;
+function renderTransfer(result){
+  if(result.stage)transferStage=result.stage;
+  transferStatus.textContent=result.message||'';
+  const challenge=['old_captcha','new_captcha'].includes(transferStage);
+  transferFrame.hidden=!challenge;
+  if(challenge)transferFrame.src='captcha.html?v=20261203-'+(++transferFrameVersion);
+  document.getElementById('transfer-start').hidden=transferStage!=='idle';
+  document.getElementById('transfer-code-row').hidden=!['old_code','new_code'].includes(transferStage);
+  document.getElementById('transfer-code-label').textContent=transferStage==='old_code'?'Код из текущей почты (блок «Почта аккаунта» ниже)':'Код, пришедший на новую почту';
+  document.getElementById('transfer-confirm').textContent=transferStage==='old_code'?'Подтвердить текущую почту':'Подтвердить смену данных';
+  document.getElementById('transfer-cancel').hidden=['idle','done','uncertain'].includes(transferStage);
+  document.getElementById('transfer-resend').hidden=!['old_code','new_code'].includes(transferStage);
+  for(const id of ['transfer-email','transfer-password'])document.getElementById(id).readOnly=transferStage!=='idle';
+  for(const el of document.querySelectorAll('#transfer-form button'))el.disabled=transferBusy;
+  document.getElementById('transfer-step').textContent=({idle:'Шаг 1 · Новые данные',old_captcha:'Шаг 2 · Проверка ChillyRoom',old_code:'Шаг 3 · Текущая почта',new_captcha:'Шаг 4 · Проверка для новой почты',new_code:'Шаг 5 · Новая почта',done:'Готово',uncertain:'Требуется проверка'})[transferStage]||'Проверяем…';
+  if(transferStage==='done'){
+    document.getElementById('transfer-code-row').hidden=true;
+    document.getElementById('transfer-password').value='';
+    document.getElementById('email').value='';
+    document.getElementById('password').value='';
+    document.getElementById('mailbox').hidden=true;
+    document.getElementById('copy-email').disabled=true;
+    document.getElementById('copy-password').disabled=true;
+    document.getElementById('show-password').disabled=true;
+    status.textContent='Аккаунт переведён на ваши данные. Старая ссылка выдачи закрыта.';
+  }
+}
+async function transferAction(payload){
+  if(transferBusy)return;
+  transferBusy=true;
+  for(const el of document.querySelectorAll('#transfer-form button'))el.disabled=true;
+  transferStatus.textContent=payload.op==='transfer_confirm'?'Меняем данные и проверяем вход. Не закрывайте страницу…':'Проверяем ответ ChillyRoom…';
+  try{
+    const result=await rpc({...payload,device:deviceToken});
+    if(result.ok){
+      if(payload.op==='transfer_cancel')transferStage='idle';
+      if(result.stage==='cancelled')delete result.stage;
+      document.getElementById('transfer-code').value='';
+      renderTransfer(result);
+    }else{
+      if(result.stage)transferStage=result.stage;
+      renderTransfer({message:result.message||'Не удалось выполнить действие. Повторите позже.'});
+    }
+    return result;
+  }catch(cause){
+    transferStatus.textContent=cause.message||'Не удалось связаться с сервером.';
+    if(payload.op==='transfer_confirm'){
+      transferStage='uncertain';
+      renderTransfer({message:'Ответ не получен. Не повторяйте смену: сначала проверьте вход или напишите продавцу в чат заказа.'});
+    }
+  }finally{
+    transferBusy=false;
+    for(const el of document.querySelectorAll('#transfer-form button'))el.disabled=false;
+    if(transferStage==='uncertain')document.getElementById('transfer-confirm').disabled=true;
+  }
+}
+transferForm.addEventListener('submit',async event=>{
+  event.preventDefault();
+  if(transferStage==='idle'){
+    if(!deviceToken)return;
+    if(!transferForm.reportValidity())return;
+    await transferAction({op:'transfer_start',email:document.getElementById('transfer-email').value.trim(),password:document.getElementById('transfer-password').value});
+  }else if(['old_code','new_code'].includes(transferStage)){
+    const code=document.getElementById('transfer-code').value.trim();
+    if(!/^\d{4,8}$/.test(code)){transferStatus.textContent='Введите код из письма: от 4 до 8 цифр.';return;}
+    await transferAction({op:transferStage==='old_code'?'transfer_verify_old':'transfer_confirm',code});
+  }
+});
+document.getElementById('transfer-cancel').addEventListener('click',()=>transferAction({op:'transfer_cancel'}));
+document.getElementById('transfer-resend').addEventListener('click',()=>{
+  if(transferBusy)return;
+  transferStage=transferStage==='old_code'?'old_captcha':'new_captcha';
+  renderTransfer({message:'Пройдите CAPTCHA ещё раз. Повторная отправка доступна не чаще раза в минуту.'});
+});
+window.addEventListener('message',async event=>{
+  if(event.origin!==location.origin||event.source!==transferFrame.contentWindow||event.data?.source!=='solkni-chilly-captcha')return;
+  if(!['old_captcha','new_captcha'].includes(transferStage))return;
+  if(event.data.type==='proof'){
+    const result=await transferAction({op:'transfer_send_code',proof:event.data.proof});
+    if(transferFrame.contentWindow)transferFrame.contentWindow.postMessage({source:'solkni-transfer',type:'server-result',ok:!!result?.ok,message:result?.message},location.origin);
+  }else if(event.data.type==='error'){
+    transferStatus.textContent=String(event.data.message||'Проверка недоступна. Попробуйте официальный портал ChillyRoom.');
+  }
+});
+
 async function init() {
   if (!/^[A-Za-z0-9_-]{43}$/.test(token)) return;
   tokenId = hex(await crypto.subtle.digest("SHA-256", encoder.encode(token)));

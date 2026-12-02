@@ -18,7 +18,7 @@ script.referrerPolicy='no-referrer';
 script.onerror=()=>fail('Не удалось загрузить проверку. Отключите блокировщик для этой страницы или попробуйте другой браузер.');
 script.onload=()=>{
  if(typeof window.initAliyunCaptcha!=='function')return fail('Сервис проверки не запустился. Попробуйте позже.');
- window.initAliyunCaptcha({SceneId:'1b9rd9mm',prefix:'1fmgn7',region:'sgp',mode:'popup',element:'#captcha-element',button:'#captcha-start',language:'en',slideStyle:{width:320,height:40},
+ window.initAliyunCaptcha({SceneId:'1b9rd9mm',prefix:'1fmgn7',region:'sgp',mode:'popup',element:'#captcha-element',button:'#captcha-start',language:'en',rem:Math.min(1,Math.max(.6,(window.innerWidth-20)/360)),slideStyle:{width:320,height:40},
   getInstance:()=>{statusElement.textContent='Нажмите «Открыть проверку» и выполните задание.';button.disabled=false;send({type:'ready'});},
   success:proof=>{button.disabled=true;statusElement.textContent='Задание выполнено. Отправляем результат в ChillyRoom…';send({type:'proof',proof});},
   fail:()=>{statusElement.textContent='Проверка не пройдена. Повторите задание.';send({type:'challenge-failed'});},
