@@ -1,29 +1,33 @@
 <!doctype html>
 <!-- HTML/JavaScript, SolKni ChillyRoom CAPTCHA, modern browsers, official web build 2026-11-11. -->
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>SolKni · Подтверждение</title>
-<style>body{margin:0;padding:20px;background:#211e2b;color:#f3eee3;font:15px/1.5 system-ui}body>h1{font-size:20px;margin:0 0 12px}body>p{color:#bdb7c9}#captcha-start,#captcha-fallback{background:#ffd23f;color:#17141f;border:2px solid #3d384c;border-radius:12px;padding:12px 18px;font:700 15px system-ui;cursor:pointer;width:100%;margin-top:12px}#captcha-start:disabled{opacity:.5;cursor:wait}#captcha-element{color:#222;color-scheme:light;min-height:60px;margin:24px 0 12px;max-width:100%;overflow:clip}#status{min-height:44px;overflow-wrap:anywhere}body>p>a{color:#a6b5ff}#aliyunCaptcha-window-popup,#aliyunCaptcha-checkbox-wrapper,#aliyunCaptcha-title{color:#222;color-scheme:light}[hidden]{display:none!important}</style></head>
-<body><h1>Подтвердите, что вы человек</h1><p>Нажмите «Click to verify» в проверке ниже и выполните задание. Затем ChillyRoom отправит код на почту.</p><div id="captcha-element"></div><button id="captcha-start" type="button" disabled hidden>Открыть проверку</button><p id="status" role="status">Загружаем CAPTCHA…</p><button id="captcha-fallback" type="button" hidden>Показать проверку в окне</button><p><a href="https://accounts.chillyroom.com/" target="_blank" rel="noopener noreferrer">Открыть официальный портал ChillyRoom</a></p>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SolKni · Подтверждение</title>
+<style>body{margin:0;padding:20px;background:#211e2b;color:#f3eee3;font:15px/1.5 system-ui}body>h1{font-size:20px;margin:0 0 12px}body>p{color:#bdb7c9}#captcha-start,#captcha-fallback,#captcha-retry{background:#ffd23f;color:#17141f;border:2px solid #3d384c;border-radius:12px;padding:12px 18px;font:700 15px system-ui;cursor:pointer;width:100%;margin-top:12px}#captcha-start:disabled{opacity:.5;cursor:wait}#captcha-element{color:#222;color-scheme:light;min-height:60px;margin:24px 0 12px;max-width:100%;overflow:auto}#status{min-height:44px;overflow-wrap:anywhere}body>p>a{color:#a6b5ff}#aliyunCaptcha-window-popup,#aliyunCaptcha-checkbox-wrapper,#aliyunCaptcha-title{color:#222;color-scheme:light}[hidden]{display:none!important}</style></head>
+<body><h1>Подтвердите, что вы человек</h1><p>Нажмите «Click to verify» в проверке ниже и выполните задание. Затем ChillyRoom отправит код на почту.</p><div id="captcha-element"></div><button id="captcha-start" type="button" disabled hidden>Открыть проверку</button><p id="status" role="status">Загружаем CAPTCHA…</p><button id="captcha-retry" type="button" hidden>Повторить проверку</button><button id="captcha-fallback" type="button" hidden>Показать проверку в окне</button><p><a href="https://accounts.chillyroom.com/" target="_blank" rel="noopener noreferrer">Открыть официальный портал ChillyRoom</a></p>
 <script>
 // JavaScript, SolKni CAPTCHA child frame, modern browsers, official web build 2026-11-11.
 "use strict";
 const statusElement=document.getElementById('status');
 const button=document.getElementById('captcha-start');
+const retryButton=document.getElementById('captcha-retry');
 const fallback=document.getElementById('captcha-fallback');
 const parentOrigin=location.origin;
-const mode=new URLSearchParams(location.search).get('mode')==='popup'?'popup':'embed';
+const params=new URLSearchParams(location.search);
+const mode=params.get('mode')==='popup'?'popup':'embed';
+const region=params.get('region')==='sgp'?'sgp':'cn';
 let readyTimer;
 function send(value){if(parent!==window)parent.postMessage({source:'solkni-chilly-captcha',...value},parentOrigin);}
-function fail(message){clearInterval(readyTimer);statusElement.textContent=message;button.disabled=true;fallback.hidden=mode==='popup';send({type:'error',message});}
-fallback.addEventListener('click',()=>{const url=new URL(location.href);url.searchParams.set('mode','popup');url.searchParams.set('retry',Date.now());location.replace(url);});
+function reloadFrame(nextMode){const url=new URL(location.href);url.searchParams.set('mode',nextMode);url.searchParams.set('region',region);url.searchParams.set('retry',Date.now());location.replace(url);}
+function fail(message){clearInterval(readyTimer);statusElement.textContent=message;button.disabled=true;retryButton.hidden=false;fallback.hidden=mode==='popup';send({type:'error',message});}
+fallback.addEventListener('click',()=>reloadFrame('popup'));
+retryButton.addEventListener('click',()=>reloadFrame(mode));
 button.hidden=mode!=='popup';
-window.AliyunCaptchaConfig={region:'sgp',prefix:'1fmgn7'};
+window.AliyunCaptchaConfig={region,prefix:'1fmgn7'};
 const script=document.createElement('script');
 script.src='https://o.alicdn.com/captcha-frontend/aliyunCaptcha/AliyunCaptcha.js';
-script.referrerPolicy='no-referrer';
 script.onerror=()=>fail('Не удалось загрузить проверку. Отключите блокировщик для этой страницы или попробуйте другой браузер.');
 script.onload=()=>{
  if(typeof window.initAliyunCaptcha!=='function')return fail('Сервис проверки не запустился. Попробуйте позже.');
- window.initAliyunCaptcha({SceneId:'1b9rd9mm',prefix:'1fmgn7',region:'sgp',mode,element:'#captcha-element',button:'#captcha-start',language:'en',rem:Math.min(1,Math.max(.6,(window.innerWidth-20)/360)),slideStyle:{width:320,height:40},
+ window.initAliyunCaptcha({SceneId:'1b9rd9mm',prefix:'1fmgn7',region,mode,element:'#captcha-element',button:'#captcha-start',language:'en',captchaLogoImg:'https://pages.chillyroom.com/logo_small.png',rem:Math.min(1,Math.max(.6,(window.innerWidth-20)/360)),slideStyle:{width:Math.min(360,Math.max(260,Math.floor(window.innerWidth-40))),height:40},
   getInstance:()=>{
     button.disabled=false;
     if(mode==='popup'){statusElement.textContent='Нажмите «Открыть проверку» и выполните задание.';send({type:'ready'});return;}
@@ -34,11 +38,11 @@ script.onload=()=>{
       else if(Date.now()>deadline)fail('Встроенная проверка не появилась. Нажмите «Показать проверку в окне».');
     },200);
   },
-  success:proof=>{clearInterval(readyTimer);button.disabled=true;statusElement.textContent='Проверка выполнена. Отправляем результат в ChillyRoom…';send({type:'proof',proof});},
+  success:proof=>{clearInterval(readyTimer);button.disabled=true;retryButton.hidden=true;statusElement.textContent='Проверка выполнена. Отправляем результат в ChillyRoom…';send({type:'proof',proof});},
   fail:()=>{statusElement.textContent='Проверка не пройдена. Повторите задание.';send({type:'challenge-failed'});},
   onError:info=>fail('ChillyRoom не смог загрузить проверку: '+String(info?.code||'ошибка сети')+'. Попробуйте показать её в окне.')
  });
 };
 document.head.append(script);
-window.addEventListener('message',event=>{if(event.origin!==parentOrigin||event.source!==parent||event.data?.source!=='solkni-transfer')return;if(event.data.type==='server-result'){statusElement.textContent=event.data.ok?'ChillyRoom принял проверку. Код отправлен на почту.':String(event.data.message||'ChillyRoom отклонил проверку. Повторите её.');send({type:'result-shown',ok:!!event.data.ok});}});
+window.addEventListener('message',event=>{if(event.origin!==parentOrigin||event.source!==parent||event.data?.source!=='solkni-transfer')return;if(event.data.type==='server-result'){const ok=!!event.data.ok;statusElement.textContent=ok?'ChillyRoom принял проверку. Код отправлен на почту.':String(event.data.message||'ChillyRoom отклонил проверку. Повторите её.');retryButton.hidden=ok;send({type:'result-shown',ok});}});
 </script></body></html>

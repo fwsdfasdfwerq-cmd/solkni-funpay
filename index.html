@@ -467,6 +467,7 @@ const transferForm=document.getElementById('transfer-form');
 const transferStatus=document.getElementById('transfer-status');
 const transferFrame=document.getElementById('transfer-captcha');
 let transferStage='idle';
+let transferRegion='cn';
 let transferBusy=false;
 let transferFrameVersion=0;
 async function restoreTransfer(){
@@ -478,12 +479,14 @@ async function restoreTransfer(){
     }
   }catch{}
 }
-function renderTransfer(result){
+function renderTransfer(result,opts){
+  const reloadFrame=opts?.reloadFrame!==false;
+  if(result&&(result.region==='sgp'||result.region==='cn'))transferRegion=result.region;
   if(result.stage)transferStage=result.stage;
   transferStatus.textContent=result.message||'';
   const challenge=['old_captcha','new_captcha'].includes(transferStage);
   transferFrame.hidden=!challenge;
-  if(challenge)transferFrame.src='captcha.html?v=20261203-visible-'+(++transferFrameVersion);
+  if(challenge&&reloadFrame)transferFrame.src='captcha.html?v=20261203-region-'+(++transferFrameVersion)+'&region='+encodeURIComponent(transferRegion);
   document.getElementById('transfer-start').hidden=transferStage!=='idle';
   document.getElementById('transfer-code-row').hidden=!['old_code','new_code'].includes(transferStage);
   document.getElementById('transfer-code-label').textContent=transferStage==='old_code'?'Код из текущей почты (блок «Почта аккаунта» ниже)':'Код, пришедший на новую почту';
@@ -519,7 +522,7 @@ async function transferAction(payload){
       renderTransfer(result);
     }else{
       if(result.stage)transferStage=result.stage;
-      renderTransfer({message:result.message||'Не удалось выполнить действие. Повторите позже.'});
+      renderTransfer({message:result.message||'Не удалось выполнить действие. Повторите позже.',region:result.region},{reloadFrame:payload.op!=='transfer_send_code'});
     }
     return result;
   }catch(cause){
