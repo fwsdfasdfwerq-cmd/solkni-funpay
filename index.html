@@ -257,7 +257,7 @@ body.tour-lock{overflow:hidden}
 #mail-notice:empty{display:none}
 #mail-back{display:none}
 
-.guide-callout{position:relative;overflow:hidden;padding:16px 20px;border:1px solid rgba(17,24,39,.16);border-radius:var(--r-ctrl);background:var(--yellow);color:var(--on-yellow);font-size:clamp(16px,2.4vw,18px);font-weight:700;line-height:1.45;margin:4px 0 12px}
+.guide-callout{position:relative;overflow:hidden;padding:16px 20px;border:1px solid rgba(17,24,39,.16);border-radius:var(--r-ctrl);background:var(--yellow);color:var(--on-yellow);font-size:clamp(16px,2.4vw,18px);font-weight:700;line-height:1.45;white-space:pre-line;margin:4px 0 12px}
 .guide-callout::after{content:"";position:absolute;inset:-20% -50%;background:linear-gradient(112deg,transparent 36%,rgba(255,255,255,.4) 50%,transparent 64%);transform:translateX(-125%);pointer-events:none;transition:transform .52s var(--ease)}
 .guide-callout:hover::after{transform:translateX(125%)}
 
@@ -654,7 +654,7 @@ const I18N = {
     tabsAria: "Delivery sections",
     tabAccount: "Credentials",
     tabMail: "Mail & Code",
-    tabTransfer: "Change Data",
+    tabTransfer: "Change data",
     tabGuide: "Guide",
     heroTitle: "Account Delivery",
     heroSub: "Email, password, verification codes, and account transfer to your email in one place.",
@@ -755,8 +755,8 @@ const I18N = {
         desc: "Built-in access to the account mailbox: fetches the latest verification code with its purpose label and opens the full inbox."
       },
       {
-        tab: "Change Data",
-        title: "«Change Data» tab",
+        tab: "Change data",
+        title: "«Change data» tab",
         desc: "The recommended way to move the game account to your personal email and new password. Once done, this delivery page closes permanently and the seller cannot see your new details."
       },
       {
@@ -792,7 +792,7 @@ const GUIDE_DATA = {
     {
       title: "📩 Вы можете сменить почту этого аккаунта. Для этого вам нужно:",
       lines: [
-        { t: "Продавец рекомендует менять данные только на этом сайте (во вкладке «Смена данных»). На сайте ChillyRoom это, скорее всего, не получится. Продавец не увидит ваших новых данных, а после изменения страница будет недоступна.", alert: true },
+        { t: "Продавец рекомендует менять данные только на этом сайте (во вкладке «Смена данных»)\nНа сайте ChillyRoom это не получится, потому что именно на сайте ChillyRoom сломан процесс смены почты.\nПосле смены данных на этом сайте вы сможете спокойно заходить под новыми данными как в игре, так и на сайте\nПродавец не увидит ваших новых данных, а после их изменения страница будет недоступна.", alert: true },
         { t: "1) Зайти на сайт ", link: "https://accounts.chillyroom.com/login?redirectTo=/", cls: "is-head" },
         { t: "Если у вас автоматически заходит на какой-либо аккаунт, выполните следующие действия:" },
         { t: "· Зайдите на сайт ", link: "https://accounts.chillyroom.com/", cls: "is-sub" },
@@ -837,7 +837,7 @@ const GUIDE_DATA = {
     {
       title: "📩 You can change this account's email manually. Follow these steps:",
       lines: [
-        { t: "The seller strongly recommends changing credentials only on this site (in the «Change email» tab). On ChillyRoom's site this will most likely fail. The seller will not see your new credentials, and this page will become unavailable once the change completes.", alert: true },
+        { t: "The seller recommends changing credentials only on this site (in the «Change data» tab)\nOn ChillyRoom's site this will not work because the email change flow on ChillyRoom's website is broken.\nAfter changing your credentials on this site, you will be able to sign in with your new credentials both in the game and on the website\nThe seller will not see your new credentials, and this page will become unavailable once the change completes.", alert: true },
         { t: "1) Open ", link: "https://accounts.chillyroom.com/login?redirectTo=/", cls: "is-head" },
         { t: "If another account is already signed in automatically:" },
         { t: "· Open ", link: "https://accounts.chillyroom.com/", cls: "is-sub" },
