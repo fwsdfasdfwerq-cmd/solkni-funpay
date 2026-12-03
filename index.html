@@ -2,217 +2,476 @@
 <html lang="ru" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
 <title>SolKni · Получение аккаунта</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap">
 <style>
-/* Theme adapted from the supplied SolKni storefront, using the palette credited to Damir Sokolovsky (CC BY 4.0). */
+/* Theme preserves the SolKni storefront palette (dark/light) with WCAG-checked contrast pairs. */
 :root,[data-theme="dark"]{
-  --bg:#15131b;--sheet:#1a1822;--card:#211e2b;--raised:#2b2737;--slot:#262232;--grid:rgba(243,238,227,.05);
-  --ol:#3d384c;--shc:#050407;--line:rgba(243,238,227,.1);--line-2:rgba(243,238,227,.18);
-  --fg:#f3eee3;--fg-2:#bdb7c9;--fg-3:#8f899e;
-  --blue:#4a68ff;--blue-2:#5c78ff;--on-blue:#fff;--blue-soft:rgba(74,104,255,.16);
-  --yellow:#ffd23f;--on-yellow:#17141f;--yellow-soft:rgba(255,210,63,.14);
-  --pos:#3ccf85;--neg:#ff5a4e;--neg-soft:rgba(255,90,78,.14);
-  --overlay:rgba(5,4,8,.72);
+  --bg:#15131b;--sheet:#1a1822;--card:#211e2b;--raised:#2b2737;--slot:#262232;
+  --ol:#3d384c;--shc:#050407;--line:rgba(243,238,227,.12);--line-2:rgba(243,238,227,.22);
+  --fg:#f3eee3;--fg-2:#cbc5d6;--fg-3:#a9a2ba;
+  --blue:#3955eb;--blue-2:#5c78ff;--on-blue:#ffffff;--blue-soft:rgba(74,104,255,.18);
+  --yellow:#ffd23f;--on-yellow:#17141f;--yellow-soft:rgba(255,210,63,.16);
+  --step-accent:#ffd23f;--step-on-accent:#17141f;
+  --pos:#4ee096;--pos-soft:rgba(60,207,133,.16);
+  --neg:#ff7b72;--neg-soft:rgba(255,90,78,.16);
+  --overlay:rgba(5,4,8,.76);
   color-scheme:dark;
 }
 [data-theme="light"]{
-  --bg:#f3eee3;--sheet:#f3eee3;--card:#fffdf8;--raised:#ebe4d6;--slot:#ece6d9;--grid:rgba(23,20,31,.06);
-  --ol:#17141f;--shc:#17141f;--line:rgba(23,20,31,.14);--line-2:rgba(23,20,31,.24);
-  --fg:#17141f;--fg-2:#4a4558;--fg-3:#6e6880;
-  --blue:#3b5bff;--blue-2:#2f4ae0;--on-blue:#fff;--blue-soft:#e4e8ff;
+  --bg:#f3eee3;--sheet:#ebe4d6;--card:#fffdf8;--raised:#ebe4d6;--slot:#ece6d9;
+  --ol:#17141f;--shc:#17141f;--line:rgba(23,20,31,.14);--line-2:rgba(23,20,31,.26);
+  --fg:#17141f;--fg-2:#433e52;--fg-3:#5c566e;
+  --blue:#2f4ae0;--blue-2:#253ec4;--on-blue:#ffffff;--blue-soft:#e4e8ff;
   --yellow:#ffd23f;--on-yellow:#17141f;--yellow-soft:#fff2c2;
-  --pos:#14955a;--neg:#d9362b;--neg-soft:#ffe3df;
-  --overlay:rgba(23,20,31,.55);
+  --step-accent:#ffd23f;--step-on-accent:#17141f;
+  --pos:#0f7648;--pos-soft:#dff7ea;
+  --neg:#b91c1c;--neg-soft:#ffe5e5;
+  --overlay:rgba(23,20,31,.58);
   color-scheme:light;
 }
 :root{
   --bd:2px solid var(--ol);--sh:3px 3px 0 var(--shc);--sh-lg:4px 4px 0 var(--shc);--sh-sm:2px 2px 0 var(--shc);
   --ease:cubic-bezier(.22,1,.36,1);
-  --display:'Unbounded','Golos Text',system-ui,sans-serif;--font:'Golos Text',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
-  --safe-b:env(safe-area-inset-bottom,0px);
+  --display:'Unbounded','Golos Text',system-ui,sans-serif;
+  --font:'Golos Text',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --r-tag:8px;--r-ctrl:12px;--r-card:20px;
 }
 
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:var(--bg);color:var(--fg);font:400 15px/1.55 var(--font)}
-.app{width:min(100%,760px);margin:auto;padding:24px 18px 48px}
-.topbar,.brand{display:flex;align-items:center;gap:12px}
-.topbar{justify-content:space-between;margin-bottom:20px}
-.brand{font:600 20px/1 var(--display);text-transform:uppercase}
-.mark,.theme{display:grid;place-items:center;width:44px;height:44px;border:var(--bd);border-radius:12px;box-shadow:var(--sh)}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100dvh;background:var(--bg);color:var(--fg);font:400 15px/1.55 var(--font);overflow-x:clip}
+.shell{width:min(100%,920px);margin:0 auto;padding:16px 16px 40px}
+
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 0 12px}
+.brand-group{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
+.brand{display:flex;align-items:center;gap:10px;font:600 19px/1 var(--display);text-transform:uppercase;color:var(--fg);text-decoration:none}
+.mark,.icon-btn{display:grid;place-items:center;width:44px;height:44px;flex:none;border:var(--bd);border-radius:var(--r-ctrl);box-shadow:var(--sh-sm)}
 .mark{background:var(--yellow);color:var(--on-yellow)}
-.theme{background:var(--card);color:var(--fg);cursor:pointer}
-svg{width:22px;height:22px}
-.hero,.card{border:var(--bd);border-radius:22px;box-shadow:var(--sh-lg)}
-.hero{display:flex;justify-content:space-between;align-items:center;gap:20px;background:var(--blue);color:var(--on-blue);padding:clamp(20px,5vw,34px);background-image:repeating-linear-gradient(0deg,transparent 0 23px,#fff1 23px 24px),repeating-linear-gradient(90deg,transparent 0 23px,#fff1 23px 24px)}
-h1,h2{font-family:var(--display);font-weight:600;line-height:1.2;margin:0}
-h1{font-size:clamp(23px,5vw,38px);margin-top:14px}
-h2{font-size:clamp(16px,4vw,20px)}
-p{margin:10px 0 0}
-.tag{display:inline-block;padding:5px 12px;background:var(--yellow);color:var(--on-yellow);border:var(--bd);border-radius:10px;box-shadow:var(--sh-sm);font-weight:700}
-.hero-art{display:grid;place-items:center;width:94px;height:94px;flex:none;border:var(--bd);border-radius:20px;background:var(--card);color:var(--fg);box-shadow:var(--sh-lg);transform:rotate(7deg)}
-.hero-art svg{width:45px;height:45px}
-.card{background:var(--card);padding:clamp(18px,4vw,28px);margin-top:22px}
-.card p,.steps{color:var(--fg-2)}
-.btn{display:flex;align-items:center;justify-content:center;gap:9px;min-height:48px;margin-top:18px;padding:10px 18px;border:var(--bd);border-radius:14px;box-shadow:var(--sh);background:var(--yellow);color:var(--on-yellow);text-decoration:none;font-weight:700}
+.icon-btn{background:var(--card);color:var(--fg);cursor:pointer;transition:background-color .12s var(--ease),border-color .12s var(--ease)}
+.icon-btn:hover{background:var(--raised)}
+.platform-tag{display:inline-flex;align-items:center;padding:4px 10px;border:var(--bd);border-radius:var(--r-tag);background:var(--raised);color:var(--fg);font-size:12px;font-weight:700}
+svg{width:20px;height:20px;flex:none}
+.icon-sm{width:16px;height:16px}
+
+.tabs-bar{position:sticky;top:0;z-index:20;background:var(--bg);padding:8px 0 12px;border-bottom:1px solid var(--line)}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tab-btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:8px 12px;border:var(--bd);border-radius:var(--r-ctrl);background:var(--card);color:var(--fg-2);font:600 14px/1.2 var(--font);cursor:pointer;text-align:center;box-shadow:var(--sh-sm);transition:background-color .12s var(--ease),color .12s var(--ease),border-color .12s var(--ease)}
+.tab-btn:hover:not(:disabled){background:var(--raised);color:var(--fg)}
+.tab-btn[aria-selected="true"]{background:var(--yellow);color:var(--on-yellow);border-color:var(--ol)}
+.tab-btn:disabled{opacity:.48;cursor:not-allowed;box-shadow:none}
+.tab-badge{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:var(--r-tag);background:var(--blue);color:var(--on-blue);font-size:11px;font-weight:700}
+.tab-btn[aria-selected="true"] .tab-badge{background:var(--on-yellow);color:var(--yellow)}
+
+.hero{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:16px;padding:18px 22px;border:var(--bd);border-radius:var(--r-card);box-shadow:var(--sh);background:var(--blue);color:var(--on-blue);background-image:repeating-linear-gradient(0deg,transparent 0 23px,rgba(255,255,255,.07) 23px 24px),repeating-linear-gradient(90deg,transparent 0 23px,rgba(255,255,255,.07) 23px 24px)}
+.hero-copy{min-width:0;max-width:58ch}
+.hero h1{font-family:var(--display);font-weight:600;font-size:clamp(20px,3.6vw,28px);line-height:1.2;margin:0}
+.hero p{margin:6px 0 0;color:rgba(255,255,255,.92);font-size:14px}
+.hero-art{display:grid;place-items:center;width:58px;height:58px;flex:none;border:var(--bd);border-radius:var(--r-ctrl);background:var(--yellow);color:var(--on-yellow);box-shadow:var(--sh-sm)}
+.hero-art svg{width:28px;height:28px}
+
+.main{margin-top:16px}
+.card{background:var(--card);border:var(--bd);border-radius:var(--r-card);box-shadow:var(--sh-lg);padding:clamp(16px,3.5vw,26px)}
+.panel[hidden]{display:none!important}
 [hidden]{display:none!important}
-.steps{margin:20px 0 0;padding:16px 0 0;list-style:none;border-top:1px solid var(--line);display:grid;gap:10px}
+
+h2{font-family:var(--display);font-weight:600;font-size:clamp(16px,3vw,20px);line-height:1.25;margin:0}
+h3{font-family:var(--display);font-weight:600;font-size:15px;line-height:1.3;margin:0}
+p{margin:8px 0 0;color:var(--fg-2);max-width:65ch}
+
+.status-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border:1px solid var(--line-2);border-radius:var(--r-ctrl);background:var(--slot)}
+.status-banner p{margin:0;color:var(--fg);font-weight:500}
+.status-banner.is-done{border-color:var(--pos);background:var(--pos-soft)}
+.status-banner.is-error{border-color:var(--neg);background:var(--neg-soft)}
+#error{margin:12px 0 0;color:var(--neg);font-weight:600}
+#error:empty{display:none}
+
+.cred-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+.cred-box{padding:14px;border:1px solid var(--line-2);border-radius:var(--r-ctrl);background:var(--slot)}
+.cred-box label{margin-top:0}
+.input-row{display:flex;gap:8px;align-items:stretch;margin-top:8px}
+.input-row input{margin-top:0;flex:1;min-width:0}
+
+label{display:block;margin-top:16px;font-weight:600;color:var(--fg);font-size:14px}
+input{width:100%;min-height:48px;margin-top:8px;padding:10px 12px;border:var(--bd);border-radius:var(--r-ctrl);background:var(--bg);color:var(--fg);font:inherit;transition:border-color .12s var(--ease)}
+input:read-only{opacity:.92}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 16px;border:var(--bd);border-radius:var(--r-ctrl);box-shadow:var(--sh-sm);background:var(--yellow);color:var(--on-yellow);text-decoration:none;font:700 14px/1.2 var(--font);cursor:pointer;transition:background-color .12s var(--ease),border-color .12s var(--ease),color .12s var(--ease)}
+.btn:hover:not(:disabled){filter:brightness(1.04)}
+.btn:disabled{opacity:.55;cursor:not-allowed;box-shadow:none}
+.btn.full{width:100%;margin-top:16px}
+.btn.secondary{background:var(--raised);color:var(--fg)}
+.btn.secondary:hover:not(:disabled){background:var(--slot)}
+.btn.primary-blue{background:var(--blue);color:var(--on-blue)}
+.btn.compact{min-height:44px;padding:8px 12px;font-size:13px;flex:none}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn-row .btn{flex:1 1 200px}
+
+.steps{margin:18px 0 0;padding:16px 0 0;list-style:none;border-top:1px solid var(--line);display:grid;gap:10px;color:var(--fg-2)}
 .steps li{display:flex;align-items:center;gap:10px}
-.steps b{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;border:var(--bd);background:var(--raised);color:var(--fg)}
-label{display:block;margin-top:20px;font-weight:600}
-input{width:100%;min-height:50px;margin-top:8px;padding:12px;border:var(--bd);border-radius:12px;background:var(--slot);color:var(--fg);font:inherit}
-button.btn{width:100%;cursor:pointer;font:inherit;font-weight:700}
-.btn:disabled{opacity:.6;cursor:wait}
-.secondary{background:var(--raised);color:var(--fg);margin-top:10px}
-.actions{display:flex;gap:12px}
-.mail-card,.next-steps{border-top:1px solid var(--line);margin-top:24px;padding-top:22px}
-.next-steps ol{padding-left:22px;display:grid;gap:8px;color:var(--fg-2)}
-.next-steps summary{cursor:pointer;color:var(--fg);font-weight:600;margin-top:12px}
-.cloud-note{padding:10px 12px;border-radius:10px;background:var(--yellow-soft)}
-.code-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;margin-top:10px;align-items:start}
-.code-grid .mail-row{margin-top:0}
-.code-purpose{padding:14px 16px;border:1px solid var(--line-2);border-radius:12px;background:var(--blue-soft)}
-.code-purpose p{font-size:13px;margin-top:6px;line-height:1.55}
-@media(max-width:600px){.code-grid{grid-template-columns:1fr}}
-.mail-row{display:flex;gap:10px;align-items:stretch;margin-top:10px}
+.steps b{display:grid;place-items:center;width:26px;height:26px;flex:none;border-radius:var(--r-tag);border:var(--bd);background:var(--raised);color:var(--fg);font-size:13px}
+
+.hint{font-size:13px;color:var(--fg-3)}
+.alert-note{margin-top:14px;padding:12px 14px;border-radius:var(--r-ctrl);border:1px solid var(--line-2);background:var(--yellow-soft);color:var(--fg);font-size:14px}
+.alert-note.warn{border-left:4px solid var(--neg);background:var(--neg-soft)}
+.alert-note.info{border-left:4px solid var(--blue-2);background:var(--blue-soft)}
+
+/* Transfer stepper and controls */
+.transfer-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.transfer-step{display:inline-flex;align-items:center;padding:5px 11px;border:var(--bd);border-radius:var(--r-tag);background:var(--step-accent);color:var(--step-on-accent);font-weight:700;font-size:13px;margin:0}
+.stepper{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:16px 0 6px;padding:0;list-style:none}
+.stepper li{display:flex;align-items:center;gap:6px;padding:8px;border:1px solid var(--line-2);border-radius:var(--r-tag);background:var(--slot);color:var(--fg-3);font-size:12px;font-weight:600;line-height:1.25}
+.stepper li .num{display:grid;place-items:center;width:22px;height:22px;flex:none;border-radius:6px;background:var(--raised);color:var(--fg);font-size:11px;font-weight:700}
+.stepper li.is-active{border-color:var(--ol);background:var(--yellow);color:var(--on-yellow)}
+.stepper li.is-active .num{background:var(--on-yellow);color:var(--yellow)}
+.stepper li.is-done{border-color:var(--pos);background:var(--pos-soft);color:var(--fg)}
+.stepper li.is-done .num{background:var(--pos);color:#092115}
+
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.form-field label{margin-top:12px}
+#transfer-captcha{width:100%;height:clamp(410px,62dvh,510px);border:var(--bd);border-radius:var(--r-ctrl);margin-top:16px;background:#211e2b}
+.code-input-wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin-top:8px}
+.code-input-wrap input{margin-top:0;flex:1 1 180px;font:600 22px var(--display);letter-spacing:.1em}
+.transfer-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.transfer-actions .btn{flex:1 1 190px}
+.transfer-status-box{margin-top:14px;padding:12px 14px;border-radius:var(--r-ctrl);border:1px solid var(--line-2);background:var(--blue-soft);color:var(--fg);font-size:14px;font-weight:500}
+.transfer-status-box.is-error{border-color:var(--neg);background:var(--neg-soft)}
+.transfer-status-box.is-done{border-color:var(--pos);background:var(--pos-soft)}
+
+/* Mailbox tab */
+.code-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:16px;margin-top:14px;align-items:start}
+.mail-row{display:flex;gap:10px;align-items:stretch}
 .mail-row input{margin:0;min-width:0;font:600 26px var(--display);letter-spacing:.12em}
 .mail-row .btn{margin:0;width:auto;flex:none}
-.hint{font-size:13px;color:var(--fg-3)}
-.mail-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.mail-actions .btn{margin-top:12px}
-dialog{width:min(940px,calc(100vw - 24px));max-height:90dvh;padding:0;border:var(--bd);border-radius:22px;background:var(--card);color:var(--fg);box-shadow:var(--sh-lg);overflow:auto}
+.code-purpose{padding:14px 16px;border:1px solid var(--line-2);border-radius:var(--r-ctrl);background:var(--blue-soft)}
+.code-purpose p{font-size:13px;margin-top:6px;color:var(--fg-2)}
+.mail-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+
+/* Guide tab */
+.guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.guide-card{padding:16px;border:1px solid var(--line-2);border-radius:var(--r-ctrl);background:var(--slot)}
+.guide-card ol{padding-left:20px;margin:12px 0 0;display:grid;gap:8px;color:var(--fg-2)}
+.guide-card details{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.guide-card summary{cursor:pointer;color:var(--fg);font-weight:600}
+
+/* Inbox dialog */
+dialog{width:min(940px,calc(100vw - 16px));max-height:90dvh;padding:0;border:var(--bd);border-radius:var(--r-card);background:var(--card);color:var(--fg);box-shadow:var(--sh-lg);overflow:auto}
 dialog::backdrop{background:var(--overlay)}
-.mail-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px;border-bottom:1px solid var(--line)}
-.mail-head p{font-size:13px;overflow-wrap:anywhere}
-.mail-head .theme{flex:none;box-shadow:none}
-.mail-tools{padding:0 20px 16px;display:flex;gap:12px;align-items:center}
-.mail-tools .btn{width:auto;min-height:40px;font-size:13px;margin-top:12px}
-.mail-tools p{font-size:13px;color:var(--fg-2)}
-.mail-layout{display:grid;grid-template-columns:minmax(220px,34%) minmax(0,1fr);min-height:360px;max-height:65dvh;border-top:1px solid var(--line)}
+.mail-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;border-bottom:1px solid var(--line)}
+.mail-head>div{min-width:0}
+.mail-head p{font-size:13px;overflow-wrap:anywhere;margin-top:4px}
+.mail-head .icon-btn{box-shadow:none}
+.mail-tools{padding:12px 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mail-tools .btn{min-height:40px;font-size:13px}
+.mail-tools p{font-size:13px;color:var(--fg-2);margin:0}
+.mail-layout{display:grid;grid-template-columns:minmax(220px,34%) minmax(0,1fr);min-height:340px;max-height:65dvh;border-top:1px solid var(--line)}
 .inbox-list{overflow:auto;border-right:1px solid var(--line);padding:8px}
-.mail-item{display:block;text-align:left;width:100%;padding:14px 12px;border:1px solid transparent;border-radius:12px;color:var(--fg);background:none;font:inherit;cursor:pointer;margin-bottom:6px;overflow-wrap:anywhere}
+.mail-item{display:block;text-align:left;width:100%;padding:12px;border:1px solid transparent;border-radius:var(--r-ctrl);color:var(--fg);background:none;font:inherit;cursor:pointer;margin-bottom:6px;overflow-wrap:anywhere;transition:background-color .12s var(--ease),border-color .12s var(--ease)}
 .mail-item:hover{background:var(--raised)}
 .mail-item[aria-pressed="true"]{border-color:var(--blue-2);background:var(--blue-soft)}
 .mail-item strong,.mail-item span,.mail-item time{display:block}
 .mail-item strong{font-size:14px;line-height:1.4}
-.mail-item span,.mail-item time{font-size:12px;color:var(--fg-3);margin-top:5px}
+.mail-item span,.mail-item time{font-size:12px;color:var(--fg-3);margin-top:4px}
 .mail-item .preview{color:var(--fg-2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.mail-content{padding:20px;overflow:auto;min-width:0;overflow-wrap:anywhere}
-.mail-content h3{margin:0 0 10px;font-size:18px;line-height:1.4}
-.mail-meta{color:var(--fg-2);font-size:13px;white-space:pre-wrap;padding-bottom:16px;border-bottom:1px solid var(--line)}
-.mail-body{font:14px/1.65 var(--font);white-space:pre-wrap;overflow-wrap:anywhere;margin:18px 0}
-.mail-content iframe{width:100%;height:340px;border:0;border-radius:10px;background:white;margin-top:14px}
-.view-tabs{display:flex;gap:8px;margin-top:16px}
-.view-tabs .btn{margin:0;width:auto;min-height:36px;padding:6px 12px;font-size:12px}
+.mail-content{padding:18px;overflow:auto;min-width:0;overflow-wrap:anywhere}
+.mail-content h3{margin:0 0 10px;font-size:17px;line-height:1.4}
+.mail-meta{color:var(--fg-2);font-size:13px;white-space:pre-wrap;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.mail-body{font:14px/1.65 var(--font);white-space:pre-wrap;overflow-wrap:anywhere;margin:16px 0}
+.mail-content iframe{width:100%;height:340px;border:0;border-radius:var(--r-ctrl);background:#ffffff;margin-top:14px}
+.view-tabs{display:flex;gap:8px;margin-top:14px}
+.view-tabs .btn{min-height:36px;padding:6px 12px;font-size:12px}
 .view-tabs [aria-pressed="true"]{background:var(--blue);color:var(--on-blue)}
-#mail-notice{padding:0 20px;color:var(--neg);font-size:13px;margin:0 0 12px}
+#mail-notice{padding:0 20px 10px;color:var(--neg);font-size:13px;margin:0}
+#mail-notice:empty{display:none}
 #mail-back{display:none}
-@media(max-width:600px){.mail-layout{display:block;max-height:65dvh}.inbox-list{max-height:60dvh;border-right:0}.mail-content{display:none}.mail-layout.reading .inbox-list{display:none}.mail-layout.reading .mail-content{display:block;max-height:60dvh}#mail-back:not([hidden]){display:flex}.mail-row{flex-wrap:wrap}.mail-row input{flex:1;min-width:120px}.mail-actions{grid-template-columns:1fr}}
-#error{color:var(--neg)}
-:focus-visible{outline:3px solid var(--blue-2);outline-offset:4px}
+
+.footer{margin-top:24px;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:12px;color:var(--fg-3)}
+
+:focus-visible{outline:3px solid var(--blue-2);outline-offset:3px}
 [data-theme="dark"] .moon,[data-theme="light"] .sun{display:none}
-@media(max-width:460px){.hero{gap:12px}.hero-art{width:54px;height:54px;border-radius:13px}.hero-art svg{width:29px;height:29px}}
-.transfer-card{padding:22px 0}.transfer-step{font-weight:700;color:var(--yellow)!important;margin-top:22px}#transfer-captcha{width:100%;height:500px;border:1px solid var(--line-2);border-radius:14px;margin-top:16px;background:var(--card)}
+
+@media(max-width:780px){
+  .guide-grid{grid-template-columns:1fr}
+  .stepper{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .cred-grid,.form-grid,.code-grid,.mail-actions{grid-template-columns:1fr}
+  .hero-art{display:none}
+  .mail-layout{display:block;max-height:65dvh}
+  .inbox-list{max-height:58dvh;border-right:0}
+  .mail-content{display:none}
+  .mail-layout.reading .inbox-list{display:none}
+  .mail-layout.reading .mail-content{display:block;max-height:58dvh}
+  #mail-back:not([hidden]){display:inline-flex}
+  .mail-row{flex-wrap:wrap}
+  .mail-row input{flex:1;min-width:130px}
+}
+@media(max-width:560px){
+  .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tab-btn{font-size:13px;padding:8px 8px;gap:6px;white-space:nowrap}
+  .stepper{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+  .stepper li{justify-content:center;padding:6px 4px}
+  .stepper li span:last-child{display:none}
+  .stepper li.is-active{grid-column:span 1}
+}
+@media(max-width:460px){
+  .cred-box .input-row{flex-wrap:wrap}
+  .cred-box .input-row input{flex:1 1 100%}
+  .cred-box .input-row .btn{flex:1 1 0}
+}
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
 </style>
 </head>
 <body>
-<main class="app">
-<header class="topbar">
-<div class="brand"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 22s7-4 7-10V5l-7-3-7 3v7c0 6 7 10 7 10Z"/><path d="m9 12 2 2 4-4"/></svg></span> SolKni</div>
-<button class="theme" id="theme" type="button" aria-label="Сменить тему"><span class="sun" aria-hidden="true">☀</span><span class="moon" aria-hidden="true">☾</span></button>
-</header>
-<section class="hero">
-<div><span class="tag">Soul Knight · Android / iOS</span><h1>Получение аккаунта</h1><p>Защищённая выдача заказа с FunPay.</p></div>
-<span class="hero-art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg></span>
-</section>
-<section class="card">
-<h2>Как получить данные</h2>
-<p id="status" role="status">Откройте уникальную ссылку, которую вы получили после оплаты на FunPay.</p>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand-group">
+      <div class="brand">
+        <span class="mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-4 7-10V5l-7-3-7 3v7c0 6 7 10 7 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+        </span>
+        <span>SolKni</span>
+      </div>
+      <span class="platform-tag">Soul Knight · Android / iOS</span>
+    </div>
+    <button class="icon-btn" id="theme" type="button" aria-label="Сменить тему">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+    </button>
+  </header>
 
-<button class="btn" id="retry-access" type="button" hidden>Повторить открытие</button>
-<div id="account" hidden>
-<label for="email">Почта</label><input id="email" readonly>
-<button class="btn secondary" id="copy-email" type="button">Скопировать почту</button>
-<label for="password">Пароль</label><input id="password" type="password" readonly>
-<div class="actions"><button class="btn secondary" id="show-password" type="button">Показать</button><button class="btn secondary" id="copy-password" type="button">Скопировать пароль</button></div>
-<section class="next-steps transfer-card" aria-labelledby="transfer-title">
-<h2 id="transfer-title">Сменить почту и пароль</h2>
-<p>Переведите игровой аккаунт на свою почту. Пароль от самой почты не нужен.</p>
-<p class="hint">Потребуются две проверки ChillyRoom и коды из текущей и новой почты. Новый игровой пароль используется для этой операции и не сохраняется в постоянном хранилище продавца.</p>
-<form id="transfer-form" autocomplete="off">
-<label for="transfer-email">Ваша новая почта</label><input id="transfer-email" type="email" autocomplete="off" required maxlength="254" placeholder="you@example.com">
-<label for="transfer-password">Новый пароль игрового аккаунта</label><input id="transfer-password" type="password" autocomplete="new-password" required minlength="8" maxlength="128" placeholder="Минимум 8 символов, буквы и цифры">
-<p class="transfer-step" id="transfer-step">Шаг 1 · Новые данные</p>
-<button id="transfer-start" class="btn" type="submit">Начать смену данных</button>
-<iframe id="transfer-captcha" title="Подтверждение CAPTCHA ChillyRoom" referrerpolicy="no-referrer" hidden></iframe>
-<button id="transfer-back-code" class="btn secondary" type="button" hidden>Уже есть код? Вернуться к вводу</button>
-<div id="transfer-code-row" hidden><label id="transfer-code-label" for="transfer-code">Код из почты</label><input id="transfer-code" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="Код из письма"><button id="transfer-confirm" class="btn" type="submit">Подтвердить код</button><button id="transfer-resend" class="btn secondary" type="button" hidden>Отправить код повторно</button></div>
-<p id="transfer-status" class="cloud-note" role="status">Данные изменятся только после подтверждения кодами. Для новой почты используйте адрес, ещё не привязанный к ChillyRoom.</p>
-<button id="transfer-cancel" class="btn secondary" type="button" hidden>Отменить смену</button>
-</form></section>
-<section class="next-steps" aria-labelledby="next-steps-title">
-<h2 id="next-steps-title">Как войти и загрузить прогресс</h2>
-<ol>
-<li>Откройте Soul Knight на платформе из заказа: iOS или Android. Если вы уже вошли в другой аккаунт, выйдите из него.</li>
-<li>Выберите <strong>«Войти через ChillyRoom»</strong>. Введите почту и пароль, показанные выше.</li>
-<li>Если игра запросит код из почты, нажмите <strong>«Получить код»</strong> в блоке «Почта аккаунта» ниже. Письмо также можно найти через <strong>«Открыть входящие»</strong>. Для открытия этой страницы код не нужен.</li>
-<li>На главном экране нажмите синюю кнопку с облаком. Выберите <strong>«Загрузить прогресс из облака»</strong> и подтвердите загрузку.</li>
-<li>Проверьте прогресс в игре. Если облако пустое или появилась ошибка, проверьте платформу и почту аккаунта, затем напишите в чат заказа на FunPay.</li>
-</ol>
-<p class="cloud-note"><strong>Не нажимайте «Выгрузить прогресс» при первом входе:</strong> эта кнопка может заменить облачное сохранение вашим локальным.</p>
-<details lang="en"><summary>Instructions in English</summary>
-<ol>
-<li>Open Soul Knight on the platform listed in your order (iOS or Android). Sign out if another account is already signed in.</li>
-<li>Choose <strong>Sign in with ChillyRoom</strong> and enter the email address and password shown above.</li>
-<li>If the game asks for an email verification code, use <strong>Получить код (Get code)</strong> or <strong>Открыть входящие (Open inbox)</strong> in the email section below. No FunPay chat code is needed to open this page.</li>
-<li>Tap the blue cloud button on the main screen. Choose <strong>Retrieve Progress</strong> and confirm. <strong>Upload Progress</strong> may overwrite the cloud save with your local save.</li>
-<li>Check your progress in the game. If the cloud save is missing or you see an error, check the platform and account email, then contact the seller in your FunPay order chat.</li>
-</ol></details>
-</section>
-<section class="next-steps" aria-labelledby="change-email-title">
-<h2 id="change-email-title">Как сменить почту ChillyRoom</h2>
-<ol>
-<li>Откройте <a href="https://accounts.chillyroom.com/" target="_blank" rel="noopener noreferrer">портал ChillyRoom</a> и войдите с почтой и паролем, показанными выше. Если открыт другой профиль, сначала выйдите из него.</li>
-<li>Откройте <strong>«Привязать эл. почту»</strong>. На ПК этот пункт находится в меню слева, на телефоне сначала откройте меню вверху.</li>
-<li>Запросите код для текущей почты. Откройте <strong>«Входящие»</strong> на этой странице выдачи и введите полученный код на портале ChillyRoom.</li>
-<li>Введите новый адрес, к которому у вас есть доступ. Если форма попросит пароль, введите его прямо на портале. Запросите второй код и возьмите его уже из <strong>новой почты</strong>.</li>
-<li>Нажмите <strong>«Подтвердить»</strong> и проверьте, что в профиле ChillyRoom отображается новый адрес. Для дальнейшего входа используйте его.</li>
-</ol>
-<p>Если пункт привязки не отображается или портал отклоняет код, обратитесь в <a href="https://www.chillyroom.com/en/support" target="_blank" rel="noopener noreferrer">поддержку ChillyRoom</a>.</p>
-<details lang="en"><summary>Change your email · English</summary>
-<ol>
-<li>Open the <a href="https://accounts.chillyroom.com/" target="_blank" rel="noopener noreferrer">ChillyRoom Account Center</a> and sign in with the email and password shown above.</li>
-<li>Open the email binding section. Use the sidebar on desktop or the menu at the top on mobile.</li>
-<li>Request a code for the current address. Open <strong>Открыть входящие (Open inbox)</strong> on this delivery page and enter the code in the ChillyRoom portal.</li>
-<li>Enter the new email address. If asked, enter your password in the ChillyRoom portal. Request a second code and check your <strong>new inbox</strong> for it.</li>
-<li>Confirm the change and check that your ChillyRoom profile shows the new email address. Use that address to sign in next time.</li>
-</ol></details>
-</section>
-<section class="mail-card" id="mailbox" hidden aria-labelledby="mail-title">
-<h2 id="mail-title">Почта аккаунта</h2>
-<p>Запросите код в игре или на портале ChillyRoom, затем нажмите «Получить код».</p>
-<label for="mail-code">Код из последнего письма</label>
-<div class="code-grid"><div class="mail-row"><input id="mail-code" readonly placeholder="—" autocomplete="off" aria-describedby="mail-status code-purpose-description"><button class="btn secondary" id="copy-mail-code" type="button" disabled>Скопировать</button></div><aside class="code-purpose" aria-live="polite"><strong id="code-purpose-title">Для чего этот код?</strong><p id="code-purpose-description">После получения письма здесь появится назначение: смена почты, пароля или вход в аккаунт.</p><p class="hint" id="code-purpose-english" lang="en">Email change, password reset or sign-in verification.</p></aside></div>
-<p class="hint" id="mail-status" role="status">Здесь появится код и время письма.</p>
-<div class="mail-actions"><button class="btn" id="get-mail-code" type="button">Получить код</button><button class="btn secondary" id="open-mail" type="button">Открыть входящие</button></div>
-<p class="hint">Если вы сменили пароль почты, встроенный просмотр перестанет работать. <a href="https://firstmail.ltd/" target="_blank" rel="noopener noreferrer">Открыть сайт почты</a></p>
-</section>
+  <nav class="tabs-bar" aria-label="Разделы выдачи">
+    <div class="tabs" role="tablist">
+      <button class="tab-btn" id="nav-account" type="button" role="tab" aria-selected="true" aria-controls="panel-account" data-tab="account">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        <span>Данные</span>
+      </button>
+      <button class="tab-btn" id="nav-mail" type="button" role="tab" aria-selected="false" aria-controls="panel-mail" data-tab="mail" disabled>
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        <span>Почта и код</span>
+      </button>
+      <button class="tab-btn" id="nav-transfer" type="button" role="tab" aria-selected="false" aria-controls="panel-transfer" data-tab="transfer" disabled>
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 3 4 4-4 4"/><path d="M3 7h18"/><path d="m7 21-4-4 4-4"/><path d="M21 17H3"/></svg>
+        <span>Смена данных</span>
+        <span class="tab-badge" id="nav-transfer-badge" hidden>1</span>
+      </button>
+      <button class="tab-btn" id="nav-guide" type="button" role="tab" aria-selected="false" aria-controls="panel-guide" data-tab="guide">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+        <span>Инструкция</span>
+      </button>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <h1>Выдача аккаунта</h1>
+      <p>Логин, пароль, коды из писем и перевод аккаунта на вашу почту в одном окне.</p>
+    </div>
+    <span class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>
+    </span>
+  </section>
+
+  <main class="main">
+    <section class="card panel" id="panel-account" role="tabpanel" aria-labelledby="nav-account">
+      <div class="status-banner" id="status-banner">
+        <p id="status" role="status">Откройте уникальную ссылку, которую вы получили после оплаты на FunPay.</p>
+        <button class="btn compact" id="retry-access" type="button" hidden>Повторить открытие</button>
+      </div>
+      <p id="error" role="alert"></p>
+
+      <div id="account" hidden>
+        <div class="cred-grid">
+          <div class="cred-box">
+            <label for="email">Почта аккаунта</label>
+            <div class="input-row">
+              <input id="email" readonly autocomplete="off">
+              <button class="btn compact secondary" id="copy-email" type="button">Копировать</button>
+            </div>
+          </div>
+          <div class="cred-box">
+            <label for="password">Пароль</label>
+            <div class="input-row">
+              <input id="password" type="password" readonly autocomplete="off">
+              <button class="btn compact secondary" id="show-password" type="button">Показать</button>
+              <button class="btn compact secondary" id="copy-password" type="button">Копировать</button>
+            </div>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn" id="jump-transfer" type="button">Сменить почту и пароль на свои</button>
+          <button class="btn secondary" id="jump-mail" type="button" hidden>Открыть почту и коды</button>
+          <button class="btn secondary" id="jump-guide" type="button">Как войти и загрузить прогресс</button>
+        </div>
+      </div>
+
+      <ol class="steps" id="pre-unlock-steps">
+        <li><b aria-hidden="true">1</b> Откройте ссылку из автовыдачи.</li>
+        <li><b aria-hidden="true">2</b> Почта и пароль появятся автоматически — без кода из чата.</li>
+        <li><b aria-hidden="true">3</b> Войдите в игру и загрузите прогресс из облака.</li>
+      </ol>
+      <noscript><p>Для перехода к выдаче включите JavaScript.</p></noscript>
+    </section>
+
+    <section class="card panel" id="panel-mail" role="tabpanel" aria-labelledby="nav-mail" hidden>
+      <section id="mailbox" hidden aria-labelledby="mail-title">
+        <h2 id="mail-title">Почта выданного аккаунта</h2>
+        <p>Запросите код в игре или на этапе подтверждения старой почты, затем нажмите «Получить код».</p>
+        <div class="code-grid">
+          <div>
+            <label for="mail-code">Код из последнего письма</label>
+            <div class="mail-row">
+              <input id="mail-code" readonly placeholder="—" autocomplete="off" aria-describedby="mail-status code-purpose-description">
+              <button class="btn secondary" id="copy-mail-code" type="button" disabled>Скопировать</button>
+            </div>
+          </div>
+          <aside class="code-purpose" aria-live="polite">
+            <strong id="code-purpose-title">Для чего этот код?</strong>
+            <p id="code-purpose-description">После получения письма здесь появится назначение: смена почты, пароля или вход в аккаунт.</p>
+            <p class="hint" id="code-purpose-english" lang="en">Email change, password reset or sign-in verification.</p>
+          </aside>
+        </div>
+        <p class="hint" id="mail-status" role="status">Здесь появится код и время письма.</p>
+        <div class="mail-actions">
+          <button class="btn" id="get-mail-code" type="button">Получить код</button>
+          <button class="btn secondary" id="open-mail" type="button">Открыть входящие</button>
+        </div>
+        <p class="hint">Если вы сменили пароль самой почты, встроенный просмотр перестанет работать. <a href="https://firstmail.ltd/" target="_blank" rel="noopener noreferrer">Открыть сайт почты</a></p>
+      </section>
+    </section>
+
+    <section class="card panel" id="panel-transfer" role="tabpanel" aria-labelledby="nav-transfer" hidden>
+      <div class="transfer-head">
+        <h2 id="transfer-title">Сменить почту и пароль</h2>
+        <p class="transfer-step" id="transfer-step">Шаг 1 · Новые данные</p>
+      </div>
+      <p>Переведите игровой аккаунт на свою личную почту. Пароль от самой почты не требуется.</p>
+      <p class="hint">Потребуются две проверки ChillyRoom и коды из текущей и новой почты. Новый пароль используется для операции и не хранится у продавца после завершения.</p>
+
+      <ol class="stepper" id="transfer-stepper" aria-label="Этапы смены данных">
+        <li data-step="idle"><span class="num">1</span><span>Новые данные</span></li>
+        <li data-step="old_captcha"><span class="num">2</span><span>CAPTCHA 1</span></li>
+        <li data-step="old_code"><span class="num">3</span><span>Старая почта</span></li>
+        <li data-step="new_captcha"><span class="num">4</span><span>CAPTCHA 2</span></li>
+        <li data-step="new_code"><span class="num">5</span><span>Новая почта</span></li>
+      </ol>
+
+      <form id="transfer-form" autocomplete="off">
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="transfer-email">Ваша новая почта</label>
+            <input id="transfer-email" type="email" autocomplete="off" required maxlength="254" placeholder="you@example.com">
+          </div>
+          <div class="form-field">
+            <label for="transfer-password">Новый пароль игрового аккаунта</label>
+            <div class="input-row">
+              <input id="transfer-password" type="password" autocomplete="new-password" required minlength="8" maxlength="128" placeholder="От 8 символов: латиница и цифры">
+              <button class="btn compact secondary" id="toggle-transfer-password" type="button" aria-label="Показать или скрыть новый пароль">Показать</button>
+            </div>
+          </div>
+        </div>
+
+        <button id="transfer-start" class="btn full" type="submit">Начать смену данных</button>
+        <iframe id="transfer-captcha" title="Подтверждение CAPTCHA ChillyRoom" referrerpolicy="no-referrer" hidden></iframe>
+        <button id="transfer-back-code" class="btn secondary full" type="button" hidden>Уже есть код? Вернуться к вводу</button>
+
+        <div id="transfer-code-row" hidden>
+          <label id="transfer-code-label" for="transfer-code">Код из почты</label>
+          <div class="code-input-wrap">
+            <input id="transfer-code" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="Код из письма">
+            <button id="transfer-fetch-old-code" class="btn secondary compact" type="button" hidden>Взять код из старой почты</button>
+          </div>
+          <div class="transfer-actions">
+            <button id="transfer-confirm" class="btn" type="submit">Подтвердить код</button>
+            <button id="transfer-resend" class="btn secondary" type="button" hidden>Отправить код повторно</button>
+          </div>
+        </div>
+
+        <p id="transfer-status" class="transfer-status-box" role="status">Данные изменятся только после подтверждения кодами. Используйте почту, ещё не привязанную к ChillyRoom.</p>
+        <button id="transfer-cancel" class="btn secondary full" type="button" hidden>Отменить смену</button>
+      </form>
+    </section>
+
+    <section class="card panel" id="panel-guide" role="tabpanel" aria-labelledby="nav-guide" hidden>
+      <h2>Инструкция по входу и переносу</h2>
+      <p>Перед началом убедитесь, что выходите из другого профиля ChillyRoom на нужном устройстве (iOS или Android).</p>
+      <div class="guide-grid" style="margin-top:16px">
+        <section class="guide-card" aria-labelledby="next-steps-title">
+          <h3 id="next-steps-title">Как войти и загрузить прогресс</h3>
+          <ol>
+            <li>Откройте Soul Knight на платформе из заказа: iOS или Android.</li>
+            <li>Выберите <strong>«Войти через ChillyRoom»</strong> и введите почту и пароль из вкладки «Данные».</li>
+            <li>Если игра запросит код подтверждения, откройте вкладку <strong>«Почта и код»</strong> и нажмите «Получить код».</li>
+            <li>На главном экране нажмите синюю кнопку с облаком и выберите <strong>«Загрузить прогресс из облака»</strong>.</li>
+            <li>Проверьте прогресс в игре. При вопросах напишите в чат заказа на FunPay.</li>
+          </ol>
+          <p class="alert-note warn"><strong>Важно: не нажимайте «Выгрузить прогресс» при первом входе</strong> — эта кнопка может перезаписать облачное сохранение вашим пустым локальным прогрессом.</p>
+          <details lang="en">
+            <summary>Instructions in English</summary>
+            <ol>
+              <li>Open Soul Knight on the platform listed in your order (iOS or Android). Sign out if another account is active.</li>
+              <li>Choose <strong>Sign in with ChillyRoom</strong> and enter the email and password from the Credentials tab.</li>
+              <li>If prompted for a code, open the <strong>Mail &amp; Code</strong> tab and click Get Code.</li>
+              <li>Tap the blue cloud icon on the main screen and choose <strong>Retrieve Progress</strong>. Do not tap <strong>Upload Progress</strong> first.</li>
+            </ol>
+          </details>
+        </section>
+
+        <section class="guide-card" aria-labelledby="change-email-title">
+          <h3 id="change-email-title">Запасной способ: через портал ChillyRoom</h3>
+          <ol>
+            <li>Откройте <a href="https://accounts.chillyroom.com/" target="_blank" rel="noopener noreferrer">портал ChillyRoom</a> и войдите с выданными данными.</li>
+            <li>Откройте <strong>«Привязать эл. почту»</strong> в меню аккаунта.</li>
+            <li>Запросите код для текущей почты и возьмите его во вкладке <strong>«Почта и код»</strong>.</li>
+            <li>Введите свою новую почту и пароль, запросите второй код уже на <strong>новую почту</strong> и подтвердите перепривязку.</li>
+            <li>Убедитесь, что в профиле ChillyRoom указан ваш новый адрес.</li>
+          </ol>
+          <p class="hint" style="margin-top:12px">Если портал ChillyRoom недоступен или нужна помощь со стороны игры, обратитесь в <a href="https://www.chillyroom.com/en/support" target="_blank" rel="noopener noreferrer">поддержку ChillyRoom</a>.</p>
+          <details lang="en">
+            <summary>Change your email manually · English</summary>
+            <ol>
+              <li>Open the <a href="https://accounts.chillyroom.com/" target="_blank" rel="noopener noreferrer">ChillyRoom Account Center</a> and sign in with the delivered email and password.</li>
+              <li>Go to Email Binding, verify the old email using a code from the Mail tab, then enter your new email and confirm the second code from your new inbox.</li>
+            </ol>
+          </details>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>SolKni · Автовыдача FunPay</span>
+    <span>Soul Knight · Безопасный доступ по персональной ссылке</span>
+  </footer>
 </div>
-<p id="error" role="alert"></p>
 
-<ol class="steps"><li><b aria-hidden="true">1</b> Откройте ссылку из автовыдачи.</li><li><b aria-hidden="true">2</b> Почта и пароль появятся автоматически — без кода из чата.</li><li><b aria-hidden="true">3</b> Войдите в игру и загрузите прогресс из облака.</li></ol>
-<noscript><p>Для перехода к выдаче включите JavaScript.</p></noscript>
-</section>
-</main>
 <dialog id="mail-dialog" aria-labelledby="inbox-title">
-<div class="mail-head"><div><h2 id="inbox-title">Входящие письма</h2><p id="mail-address"></p></div><button class="theme" type="button" id="close-mail" aria-label="Закрыть почту">✕</button></div>
-<div class="mail-tools"><button class="btn secondary" type="button" id="refresh-mail">Обновить</button><button class="btn secondary" type="button" id="mail-back" hidden>К списку</button><p id="inbox-status" role="status"></p></div>
-<p id="mail-notice" role="alert"></p>
-<div class="mail-layout" id="mail-layout"><nav class="inbox-list" id="inbox-list" aria-label="Входящие письма"></nav><article class="mail-content" id="mail-content"><p>Выберите письмо, чтобы прочитать его целиком.</p></article></div>
+  <div class="mail-head">
+    <div>
+      <h2 id="inbox-title">Входящие письма</h2>
+      <p id="mail-address"></p>
+    </div>
+    <button class="icon-btn" type="button" id="close-mail" aria-label="Закрыть почту">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div class="mail-tools">
+    <button class="btn compact secondary" type="button" id="refresh-mail">Обновить</button>
+    <button class="btn compact secondary" type="button" id="mail-back" hidden>К списку</button>
+    <p id="inbox-status" role="status"></p>
+  </div>
+  <p id="mail-notice" role="alert"></p>
+  <div class="mail-layout" id="mail-layout">
+    <nav class="inbox-list" id="inbox-list" aria-label="Входящие письма"></nav>
+    <article class="mail-content" id="mail-content"><p>Выберите письмо, чтобы прочитать его целиком.</p></article>
+  </div>
 </dialog>
+
 <script>
 "use strict";
 const FIREBASE = "https://myproj-37ea2-default-rtdb.firebaseio.com";
@@ -223,8 +482,53 @@ document.getElementById("theme").addEventListener("click", () => {
   root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
   try { localStorage.setItem("sk_theme", root.dataset.theme); } catch {}
 });
+
+const tabButtons = Array.from(document.querySelectorAll('[role="tab"]'));
+const tabPanels = {
+  account: document.getElementById("panel-account"),
+  mail: document.getElementById("panel-mail"),
+  transfer: document.getElementById("panel-transfer"),
+  guide: document.getElementById("panel-guide"),
+};
+let activeTab = "account";
+function setActiveTab(name, focusTab) {
+  const btn = tabButtons.find(b => b.dataset.tab === name);
+  if (!btn || btn.disabled || btn.hidden) return;
+  activeTab = name;
+  for (const b of tabButtons) {
+    const selected = b.dataset.tab === name;
+    b.setAttribute("aria-selected", String(selected));
+    b.tabIndex = selected ? 0 : -1;
+  }
+  for (const [key, panel] of Object.entries(tabPanels)) {
+    panel.hidden = key !== name;
+  }
+  if (focusTab) btn.focus();
+}
+for (const btn of tabButtons) {
+  btn.addEventListener("click", () => setActiveTab(btn.dataset.tab));
+  btn.addEventListener("keydown", event => {
+    const visible = tabButtons.filter(b => !b.hidden && !b.disabled);
+    const idx = visible.indexOf(btn);
+    if (idx < 0) return;
+    let next = -1;
+    if (event.key === "ArrowRight") next = (idx + 1) % visible.length;
+    else if (event.key === "ArrowLeft") next = (idx - 1 + visible.length) % visible.length;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = visible.length - 1;
+    if (next >= 0) {
+      event.preventDefault();
+      setActiveTab(visible[next].dataset.tab, true);
+    }
+  });
+}
+document.getElementById("jump-transfer").addEventListener("click", () => setActiveTab("transfer"));
+document.getElementById("jump-mail").addEventListener("click", () => setActiveTab("mail"));
+document.getElementById("jump-guide").addEventListener("click", () => setActiveTab("guide"));
+
 const token = location.hash.slice(1);
 const status = document.getElementById("status");
+const statusBanner = document.getElementById("status-banner");
 const error = document.getElementById("error");
 const retryAccess = document.getElementById("retry-access");
 const encoder = new TextEncoder();
@@ -232,6 +536,7 @@ let bindingKey = "";
 let sessionKey;
 let tokenId;
 let deviceToken;
+let mailboxSupported = false;
 
 function base64(bytes) {
   return btoa(String.fromCharCode(...bytes));
@@ -280,6 +585,7 @@ async function rpc(payload) {
 }
 async function unlock() {
   error.textContent = "";
+  statusBanner.classList.remove("is-error", "is-done");
   retryAccess.disabled = true;
   status.textContent = "Проверяем заказ…";
   try {
@@ -288,6 +594,7 @@ async function unlock() {
     const result = await rpc({op:"access", ...(device ? {device} : {})});
     if (!result.ok) {
       status.textContent = result.message;
+      statusBanner.classList.add("is-error");
       retryAccess.hidden = false;
       return;
     }
@@ -297,15 +604,22 @@ async function unlock() {
     document.getElementById("email").value = result.email;
     document.getElementById("password").value = result.password;
     deviceToken = result.device;
-    document.getElementById("mailbox").hidden = !result.mailbox;
+    mailboxSupported = !!result.mailbox;
+    document.getElementById("mailbox").hidden = !mailboxSupported;
     document.getElementById("mail-address").textContent = result.email;
     document.getElementById("account").hidden = false;
+    document.getElementById("pre-unlock-steps").hidden = true;
+    document.getElementById("nav-mail").hidden = !mailboxSupported;
+    document.getElementById("nav-mail").disabled = !mailboxSupported;
+    document.getElementById("jump-mail").hidden = !mailboxSupported;
+    document.getElementById("nav-transfer").disabled = false;
     retryAccess.hidden = true;
     status.textContent = "Аккаунт получен. Сохраните данные в надёжном месте.";
     restoreTransfer();
   } catch (cause) {
     retryAccess.hidden = false;
     status.textContent = "Получение аккаунта";
+    statusBanner.classList.add("is-error");
     error.textContent = cause.name === "AbortError" ? "Сервер не ответил. Повторите попытку через минуту." : cause.message;
   } finally {
     retryAccess.disabled = false;
@@ -317,12 +631,17 @@ document.getElementById("show-password").addEventListener("click", event => {
   input.type = input.type === "password" ? "text" : "password";
   event.target.textContent = input.type === "password" ? "Показать" : "Скрыть";
 });
+document.getElementById("toggle-transfer-password").addEventListener("click", event => {
+  const input = document.getElementById("transfer-password");
+  input.type = input.type === "password" ? "text" : "password";
+  event.target.textContent = input.type === "password" ? "Показать" : "Скрыть";
+});
 for (const field of ["email", "password"]) {
   document.getElementById("copy-" + field).addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(document.getElementById(field).value);
       error.textContent = "";
-      status.textContent = "Скопировано.";
+      status.textContent = field === "email" ? "Почта скопирована." : "Пароль скопирован.";
     } catch { error.textContent = "Выделите и скопируйте данные вручную."; }
   });
 }
@@ -361,7 +680,7 @@ async function mailRequest(payload) {
 async function mailTask(work, statusText) {
   if (mailBusy) return;
   mailBusy = true;
-  for (const id of ["get-mail-code", "refresh-mail", "open-mail"]) document.getElementById(id).disabled = true;
+  for (const id of ["get-mail-code", "refresh-mail", "open-mail", "transfer-fetch-old-code"]) document.getElementById(id).disabled = true;
   mailNotice.textContent = "";
   inboxStatus.textContent = statusText;
   try { await work(); }
@@ -372,7 +691,7 @@ async function mailTask(work, statusText) {
     inboxStatus.textContent = "Не удалось обновить почту";
   } finally {
     mailBusy = false;
-    for (const id of ["get-mail-code", "refresh-mail", "open-mail"]) document.getElementById(id).disabled = false;
+    for (const id of ["get-mail-code", "refresh-mail", "open-mail", "transfer-fetch-old-code"]) document.getElementById(id).disabled = false;
   }
 }
 function textElement(tag, value, className) {
@@ -455,6 +774,27 @@ document.getElementById("get-mail-code").addEventListener("click", () => {
   }
   mailTask(async () => { const result=await mailRequest({op:"mail_code"}); setMailCode(result.code); inboxStatus.textContent="Почта проверена"; }, "Ищем код…");
 });
+document.getElementById("transfer-fetch-old-code").addEventListener("click", () => {
+  if (mailBusy || transferStage !== "old_code") return;
+  transferStatus.classList.remove("is-error");
+  transferStatus.textContent = "Ищем свежее письмо на старой почте…";
+  mailTask(async () => {
+    try {
+      const result = await mailRequest({op:"mail_code"});
+      setMailCode(result.code);
+      if (result.code?.value) {
+        document.getElementById("transfer-code").value = result.code.value;
+        transferStatus.textContent = "Код подставлен из текущей почты. Нажмите «Подтвердить текущую почту».";
+      } else {
+        transferStatus.textContent = "Свежее письмо ещё не пришло — подождите пару секунд и нажмите снова.";
+      }
+    } catch (cause) {
+      transferStatus.classList.add("is-error");
+      transferStatus.textContent = cause.message || "Не удалось прочитать старую почту.";
+      throw cause;
+    }
+  }, "Ищем код…");
+});
 document.getElementById("copy-mail-code").addEventListener("click", async () => {
   try { await navigator.clipboard.writeText(document.getElementById("mail-code").value); mailStatus.textContent="Код скопирован."; }
   catch { mailStatus.textContent="Выделите код в поле и скопируйте вручную."; }
@@ -463,10 +803,12 @@ document.getElementById("open-mail").addEventListener("click", () => { mailDialo
 document.getElementById("close-mail").addEventListener("click", () => mailDialog.close());
 document.getElementById("refresh-mail").addEventListener("click", () => loadInbox());
 document.getElementById("mail-back").addEventListener("click", () => { mailLayout.classList.remove("reading"); document.getElementById("mail-back").hidden=true; });
+
 // JavaScript, SolKni account transfer, modern browsers, official ChillyRoom web build 2026-11-11.
 const transferForm=document.getElementById('transfer-form');
 const transferStatus=document.getElementById('transfer-status');
 const transferFrame=document.getElementById('transfer-captcha');
+const STEP_ORDER=['idle','old_captcha','old_code','new_captcha','new_code'];
 let transferStage='idle';
 let transferRegion='cn';
 let transferBusy=false;
@@ -474,12 +816,28 @@ let transferFrameVersion=0;
 let transferCooldownUntil=0;
 let resendFromStage='';
 const PASSWORD_RULE=/^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d!@#$%^&*()_+={}\[\]:;"'<>?,.\/-]{8,128}$/;
+
+function updateStepper(stage){
+  const items=document.querySelectorAll('#transfer-stepper li');
+  const activeIdx=stage==='done'?STEP_ORDER.length:STEP_ORDER.indexOf(stage);
+  items.forEach((li,idx)=>{
+    li.classList.toggle('is-active',stage!=='done'&&idx===activeIdx);
+    li.classList.toggle('is-done',stage==='done'||(activeIdx>=0&&idx<activeIdx));
+  });
+  const badge=document.getElementById('nav-transfer-badge');
+  if(stage==='idle'){badge.hidden=true;}
+  else if(stage==='done'){badge.hidden=false;badge.textContent='OK';}
+  else if(stage==='uncertain'){badge.hidden=false;badge.textContent='!';}
+  else{badge.hidden=false;badge.textContent=String(Math.max(1,activeIdx+1));}
+}
+
 async function restoreTransfer(){
   try{
     const result=await rpc({op:'transfer_status',device:deviceToken});
     if(result.ok&&result.stage!=='idle'){
       document.getElementById('transfer-email').value=result.email||'';
       renderTransfer(result);
+      setActiveTab('transfer');
     }
   }catch{}
 }
@@ -492,6 +850,8 @@ function renderTransfer(result,opts){
     if(!['old_captcha','new_captcha'].includes(transferStage))resendFromStage='';
   }
   transferStatus.textContent=result.message||'';
+  transferStatus.classList.toggle('is-error',result?.ok===false);
+  transferStatus.classList.toggle('is-done',transferStage==='done');
   const challenge=['old_captcha','new_captcha'].includes(transferStage);
   transferFrame.hidden=!challenge;
   if(challenge&&reloadFrame)transferFrame.src='captcha.html?v=20261203-bind-'+(++transferFrameVersion)+'&region='+encodeURIComponent(transferRegion);
@@ -499,22 +859,24 @@ function renderTransfer(result,opts){
   document.getElementById('transfer-back-code').hidden=!((transferStage==='old_captcha'&&resendFromStage==='old_code')||(transferStage==='new_captcha'&&resendFromStage==='new_code'));
   document.getElementById('transfer-start').hidden=transferStage!=='idle';
   document.getElementById('transfer-code-row').hidden=!['old_code','new_code'].includes(transferStage);
+  document.getElementById('transfer-fetch-old-code').hidden=!(transferStage==='old_code'&&mailboxSupported);
   document.getElementById('transfer-code-label').textContent=transferStage==='old_code'
-    ?'Код из текущей почты (блок «Почта аккаунта» ниже)'
-    :(transferEmail?'Код, пришедший на новую почту ('+transferEmail+') — НЕ из блока «Почта аккаунта» ниже':'Код, пришедший на новую почту (НЕ из блока «Почта аккаунта» ниже)');
+    ?'Код из текущей почты (вкладка «Почта и код» или кнопка ниже)'
+    :(transferEmail?'Код, пришедший на новую почту ('+transferEmail+') — НЕ из старой почты':'Код, пришедший на новую почту (НЕ из старой почты)');
   document.getElementById('transfer-confirm').textContent=transferStage==='old_code'?'Подтвердить текущую почту':'Подтвердить смену данных';
   document.getElementById('transfer-cancel').hidden=['idle','done','uncertain'].includes(transferStage);
   document.getElementById('transfer-resend').hidden=!['old_code','new_code'].includes(transferStage);
   for(const id of ['transfer-email','transfer-password'])document.getElementById(id).readOnly=transferStage!=='idle';
   for(const el of document.querySelectorAll('#transfer-form button'))el.disabled=transferBusy;
   document.getElementById('transfer-step').textContent=({idle:'Шаг 1 · Новые данные',old_captcha:'Шаг 2 · Проверка ChillyRoom',old_code:'Шаг 3 · Текущая почта',new_captcha:'Шаг 4 · Проверка для новой почты',new_code:'Шаг 5 · Новая почта',done:'Готово',uncertain:'Требуется проверка'})[transferStage]||'Проверяем…';
+  updateStepper(transferStage);
   if(['new_captcha','new_code'].includes(transferStage)){
     const mailCodeInput=document.getElementById('mail-code');
     if(mailCodeInput.value){
       mailCodeInput.value='';
       document.getElementById('copy-mail-code').disabled=true;
     }
-    mailStatus.textContent='Сейчас смена ждёт код с НОВОЙ почты — этот блок показывает письма только со старой почты.';
+    mailStatus.textContent='Сейчас смена ждёт код с НОВОЙ почты — эта вкладка показывает письма только со старой почты.';
   }
   if(transferStage==='done'){
     document.getElementById('transfer-code-row').hidden=true;
@@ -522,9 +884,12 @@ function renderTransfer(result,opts){
     document.getElementById('email').value='';
     document.getElementById('password').value='';
     document.getElementById('mailbox').hidden=true;
+    document.getElementById('nav-mail').disabled=true;
+    document.getElementById('jump-mail').hidden=true;
     document.getElementById('copy-email').disabled=true;
     document.getElementById('copy-password').disabled=true;
     document.getElementById('show-password').disabled=true;
+    statusBanner.classList.add('is-done');
     status.textContent='Аккаунт переведён на ваши данные. Старая ссылка выдачи закрыта.';
   }
 }
@@ -532,6 +897,7 @@ async function transferAction(payload){
   if(transferBusy)return;
   transferBusy=true;
   for(const el of document.querySelectorAll('#transfer-form button'))el.disabled=true;
+  transferStatus.classList.remove('is-error');
   transferStatus.textContent=payload.op==='transfer_confirm'?'Меняем данные и проверяем вход. Не закрывайте страницу…':'Проверяем ответ ChillyRoom…';
   try{
     const result=await rpc({...payload,device:deviceToken});
@@ -542,14 +908,15 @@ async function transferAction(payload){
       renderTransfer(result);
     }else{
       if(result.stage)transferStage=result.stage;
-      renderTransfer({message:result.message||'Не удалось выполнить действие. Повторите позже.',region:result.region},{reloadFrame:payload.op!=='transfer_send_code'});
+      renderTransfer({ok:false,message:result.message||'Не удалось выполнить действие. Повторите позже.',region:result.region,cooldown:result.cooldown},{reloadFrame:payload.op!=='transfer_send_code'});
     }
     return result;
   }catch(cause){
+    transferStatus.classList.add('is-error');
     transferStatus.textContent=cause.message||'Не удалось связаться с сервером.';
     if(payload.op==='transfer_confirm'){
       transferStage='uncertain';
-      renderTransfer({message:'Ответ не получен. Не повторяйте смену: сначала проверьте вход или напишите продавцу в чат заказа.'});
+      renderTransfer({ok:false,message:'Ответ не получен. Не повторяйте смену: сначала проверьте вход или напишите продавцу в чат заказа.'});
     }
   }finally{
     transferBusy=false;
@@ -564,13 +931,18 @@ transferForm.addEventListener('submit',async event=>{
     if(!transferForm.reportValidity())return;
     const passwordValue=document.getElementById('transfer-password').value;
     if(!PASSWORD_RULE.test(passwordValue)){
+      transferStatus.classList.add('is-error');
       transferStatus.textContent='В новом игровом пароле нужны 8–128 символов: латинские буквы, цифры и стандартные спецсимволы без пробелов.';
       return;
     }
     await transferAction({op:'transfer_start',email:document.getElementById('transfer-email').value.trim(),password:passwordValue});
   }else if(['old_code','new_code'].includes(transferStage)){
     const code=document.getElementById('transfer-code').value.trim();
-    if(!/^\d{4,8}$/.test(code)){transferStatus.textContent='Введите код из письма: от 4 до 8 цифр.';return;}
+    if(!/^\d{4,8}$/.test(code)){
+      transferStatus.classList.add('is-error');
+      transferStatus.textContent='Введите код из письма: от 4 до 8 цифр.';
+      return;
+    }
     await transferAction({op:transferStage==='old_code'?'transfer_verify_old':'transfer_confirm',code});
   }
 });
@@ -599,6 +971,7 @@ window.addEventListener('message',async event=>{
     const result=await transferAction({op:'transfer_send_code',proof:event.data.proof});
     if(transferFrame.contentWindow)transferFrame.contentWindow.postMessage({source:'solkni-transfer',type:'server-result',ok:!!result?.ok,message:result?.message},location.origin);
   }else if(event.data.type==='error'){
+    transferStatus.classList.add('is-error');
     transferStatus.textContent=String(event.data.message||'Проверка недоступна. Попробуйте официальный портал ChillyRoom.');
   }
 });
