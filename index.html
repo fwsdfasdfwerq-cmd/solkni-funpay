@@ -173,6 +173,25 @@ dialog::backdrop{background:var(--overlay)}
 .lang-choice:hover{background:var(--yellow);color:var(--on-yellow)}
 .lang-flag{font-size:20px;line-height:1}
 
+#tour-dialog{width:min(560px,calc(100vw - 24px));padding:clamp(18px,4vw,26px);text-align:left}
+.tour-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.tour-step-pill{display:inline-flex;align-items:center;padding:5px 11px;border:var(--bd);border-radius:var(--r-tag);background:var(--yellow);color:var(--on-yellow);font-size:12px;font-weight:700}
+.tour-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:14px}
+.tour-tab-chip{display:flex;align-items:center;justify-content:center;gap:5px;min-height:38px;padding:6px 8px;border:1px solid var(--line-2);border-radius:var(--r-tag);background:var(--slot);color:var(--fg-3);font-size:12px;font-weight:600;text-align:center}
+.tour-tab-chip.is-current{border:var(--bd);background:var(--yellow);color:var(--on-yellow);box-shadow:var(--sh-sm);font-weight:700}
+.tour-tab-chip.is-done{border-color:var(--pos);background:var(--pos-soft);color:var(--fg)}
+.tour-body{margin-top:16px;padding:16px;border:1px solid var(--line-2);border-radius:var(--r-ctrl);background:var(--slot)}
+.tour-body h2{font-size:clamp(17px,3.2vw,20px);margin:0}
+.tour-desc{margin:10px 0 0;color:var(--fg);font-size:15px;line-height:1.5;font-weight:500}
+.tour-points{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:8px;color:var(--fg-2);font-size:13.5px;line-height:1.45}
+.tour-points li{display:flex;align-items:flex-start;gap:8px}
+.tour-dot{width:8px;height:8px;margin-top:6px;flex:none;border-radius:99px;background:var(--yellow);border:1px solid var(--ol)}
+.tour-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px}
+.tour-actions .btn{flex:1}
+@media(max-width:560px){
+  .tour-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
 .mail-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;border-bottom:1px solid var(--line)}
 .mail-head>div{min-width:0}
 .mail-head p{font-size:13px;overflow-wrap:anywhere;margin-top:4px}
@@ -414,6 +433,23 @@ dialog::backdrop{background:var(--overlay)}
   </div>
 </dialog>
 
+<dialog id="tour-dialog" aria-labelledby="tour-title">
+  <div class="tour-head">
+    <span class="tour-step-pill" id="tour-step-pill">Шаг 1 из 4</span>
+    <span class="hint" id="tour-subhead">Мини-обучение по вкладкам</span>
+  </div>
+  <div class="tour-tabs" id="tour-tabs" aria-hidden="true"></div>
+  <div class="tour-body">
+    <h2 id="tour-title"></h2>
+    <p class="tour-desc" id="tour-desc"></p>
+    <ul class="tour-points" id="tour-points"></ul>
+  </div>
+  <div class="tour-actions">
+    <button class="btn secondary" type="button" id="tour-prev" hidden>Назад</button>
+    <button class="btn" type="button" id="tour-next">Далее →</button>
+  </div>
+</dialog>
+
 <dialog id="mail-dialog" aria-labelledby="inbox-title">
   <div class="mail-head">
     <div>
@@ -540,6 +576,49 @@ const I18N = {
     rpcVerifyFail: "Не удалось проверить ответ сервера.",
     rpcTimeout: "Сервер ещё не ответил. Повторите попытку через минуту.",
     needOpenLink: "Сначала откройте свою персональную ссылку выдачи.",
+    tourSubhead: "Мини-обучение по вкладкам",
+    tourStep: (n, total) => `Вкладка ${n} из ${total}`,
+    tourPrev: "← Назад",
+    tourNext: "Далее →",
+    tourFinish: "Понятно, начать",
+    tourSteps: [
+      {
+        tab: "Данные",
+        title: "Вкладка «Данные»",
+        desc: "Здесь появляются логин (почта) и пароль купленного аккаунта для входа в игру Soul Knight.",
+        points: [
+          "Кнопки быстрого копирования почты и пароля и переключатель показа пароля.",
+          "Кнопки перехода к почте за кодами, смене данных и инструкции."
+        ]
+      },
+      {
+        tab: "Почта и код",
+        title: "Вкладка «Почта и код»",
+        desc: "Встроенный доступ к почте выданного аккаунта — заходить на сторонние почтовые сайты не нужно.",
+        points: [
+          "«Получить код» сразу достаёт свежий код из последнего письма и подписывает снизу, для чего он.",
+          "«Открыть входящие» показывает все пришедшие письма целиком."
+        ]
+      },
+      {
+        tab: "Смена данных",
+        title: "Вкладка «Смена данных»",
+        desc: "Основной и рекомендуемый способ перевести аккаунт на вашу личную почту и новый пароль.",
+        points: [
+          "Перевод проходит по шагам: подтверждение старой почты, затем подтверждение вашей новой почты.",
+          "После завершения страница выдачи закроется навсегда, а продавец не увидит ваших новых данных."
+        ]
+      },
+      {
+        tab: "Инструкция",
+        title: "Вкладка «Инструкция»",
+        desc: "Подробная памятка, как правильно войти в купленный аккаунт и не потерять прогресс.",
+        points: [
+          "Пошагово показано, как выйти со старого профиля в Soul Knight, войти в новый и загрузить облачное сохранение.",
+          "Подробно разобрано, почему данные лучше менять именно во вкладке «Смена данных» на этом сайте."
+        ]
+      }
+    ],
   },
   en: {
     pageTitle: "SolKni Аккаунт Account",
@@ -633,6 +712,49 @@ const I18N = {
     rpcVerifyFail: "Could not verify server response.",
     rpcTimeout: "Server did not respond in time. Try again in a minute.",
     needOpenLink: "Open your personal delivery link first.",
+    tourSubhead: "Quick tab guide",
+    tourStep: (n, total) => `Tab ${n} of ${total}`,
+    tourPrev: "← Back",
+    tourNext: "Next →",
+    tourFinish: "Got it, start",
+    tourSteps: [
+      {
+        tab: "Credentials",
+        title: "«Credentials» tab",
+        desc: "Shows the purchased account's email and password for signing in to Soul Knight.",
+        points: [
+          "One-click copy buttons for email and password, plus a toggle to reveal the password.",
+          "Quick shortcuts to open mailbox codes, change account data, or read the guide."
+        ]
+      },
+      {
+        tab: "Mail & Code",
+        title: "«Mail & Code» tab",
+        desc: "Built-in access to the delivered account's mailbox so you do not need external mail sites.",
+        points: [
+          "«Get code» extracts the latest verification code in one click and labels its purpose underneath.",
+          "«Open inbox» lets you browse and read all incoming messages in full."
+        ]
+      },
+      {
+        tab: "Change Data",
+        title: "«Change Data» tab",
+        desc: "The main, recommended way to move the game account to your personal email and new password.",
+        points: [
+          "Runs step by step: confirm the current mailbox code first, then verify your new email.",
+          "Once complete, this delivery page closes permanently and the seller cannot see your new credentials."
+        ]
+      },
+      {
+        tab: "Guide",
+        title: "«Guide» tab",
+        desc: "Detailed walkthrough for signing in to the delivered account and loading your cloud progress.",
+        points: [
+          "Explains how to log out of an existing Soul Knight profile, log in with the new one, and download cloud saves.",
+          "Covers why changing data via the «Change Data» tab on this site is strongly recommended."
+        ]
+      }
+    ]
   }
 };
 
@@ -867,6 +989,7 @@ function applyLanguage(lang, persist = true) {
   updatePlatformBadge();
   renderMailCodeKind(lastMailCodeObj);
   renderGuide();
+  if (typeof renderTour === "function") renderTour();
   if (typeof renderTransfer === "function") renderTransfer({
     stage: transferStage,
     message: transferStatus.hidden ? "" : transferStatus.textContent,
@@ -1392,15 +1515,85 @@ window.addEventListener('message',async event=>{
   }
 });
 
-// Language toggle & mandatory first-visit modal
+// Language toggle & mandatory first-visit modal + unskippable tab tour
 const langDialog=document.getElementById("lang-dialog");
+const tourDialog=document.getElementById("tour-dialog");
+const TOUR_STORAGE_KEY="sk_tabs_tour_v1";
+let tourStepIndex=0;
+
+function needsTabsTour(){
+  try{return localStorage.getItem(TOUR_STORAGE_KEY)!=="1";}catch{return true;}
+}
+function renderTour(){
+  const t=tr();
+  const steps=t.tourSteps||[];
+  if(!steps.length)return;
+  if(tourStepIndex>=steps.length)tourStepIndex=steps.length-1;
+  if(tourStepIndex<0)tourStepIndex=0;
+  const cur=steps[tourStepIndex];
+  document.getElementById("tour-step-pill").textContent=t.tourStep(tourStepIndex+1,steps.length);
+  document.getElementById("tour-subhead").textContent=t.tourSubhead;
+  const chips=document.getElementById("tour-tabs");
+  chips.replaceChildren();
+  steps.forEach((s,idx)=>{
+    const chip=document.createElement("div");
+    chip.className="tour-tab-chip"+(idx===tourStepIndex?" is-current":idx<tourStepIndex?" is-done":"");
+    chip.textContent=(idx<tourStepIndex?"✓ ":"")+s.tab;
+    chips.append(chip);
+  });
+  document.getElementById("tour-title").textContent=cur.title;
+  document.getElementById("tour-desc").textContent=cur.desc;
+  const list=document.getElementById("tour-points");
+  list.replaceChildren();
+  for(const pt of cur.points){
+    const li=document.createElement("li");
+    const dot=document.createElement("span");
+    dot.className="tour-dot";
+    dot.setAttribute("aria-hidden","true");
+    const span=document.createElement("span");
+    span.textContent=pt;
+    li.append(dot,span);
+    list.append(li);
+  }
+  const prevBtn=document.getElementById("tour-prev");
+  const nextBtn=document.getElementById("tour-next");
+  prevBtn.textContent=t.tourPrev;
+  prevBtn.hidden=tourStepIndex===0;
+  nextBtn.textContent=tourStepIndex===steps.length-1?t.tourFinish:t.tourNext;
+}
+function openTourIfNeeded(){
+  if(!needsTabsTour()||tourDialog.open)return;
+  tourStepIndex=0;
+  renderTour();
+  tourDialog.showModal();
+}
+
+document.getElementById("tour-prev").addEventListener("click",()=>{
+  if(tourStepIndex>0){
+    tourStepIndex--;
+    renderTour();
+  }
+});
+document.getElementById("tour-next").addEventListener("click",()=>{
+  const total=(tr().tourSteps||[]).length;
+  if(tourStepIndex<total-1){
+    tourStepIndex++;
+    renderTour();
+    return;
+  }
+  try{localStorage.setItem(TOUR_STORAGE_KEY,"1");}catch{}
+  if(tourDialog.open)tourDialog.close();
+});
+
 document.getElementById("lang-toggle").addEventListener("click",()=>applyLanguage(currentLang==="ru"?"en":"ru"));
 langDialog.addEventListener("cancel",event=>event.preventDefault());
-document.addEventListener("keydown",event=>{if(langDialog.open&&event.key==="Escape")event.preventDefault();});
+tourDialog.addEventListener("cancel",event=>event.preventDefault());
+document.addEventListener("keydown",event=>{if((langDialog.open||tourDialog.open)&&event.key==="Escape")event.preventDefault();});
 for(const btn of document.querySelectorAll("[data-pick-lang]")){
   btn.addEventListener("click",()=>{
     applyLanguage(btn.dataset.pickLang);
     if(langDialog.open)langDialog.close();
+    openTourIfNeeded();
   });
 }
 let needsLangChoice=true;
@@ -1410,6 +1603,7 @@ try{
 }catch{}
 applyLanguage(currentLang,false);
 if(needsLangChoice)langDialog.showModal();
+else openTourIfNeeded();
 
 async function init() {
   if (!/^[A-Za-z0-9_-]{43}$/.test(token)) return;
