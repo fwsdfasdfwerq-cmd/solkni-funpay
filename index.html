@@ -56,6 +56,7 @@ body{margin:0;min-height:100dvh;background:var(--bg);color:var(--fg);font:400 15
 .lang-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 12px;border:var(--bd);border-radius:var(--r-ctrl);background:var(--card);color:var(--fg);font:700 13px/1 var(--font);box-shadow:var(--sh-sm);cursor:pointer;transition:background-color .12s var(--ease)}
 .lang-btn:hover{background:var(--raised)}
 .platform-tag{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border:var(--bd);border-radius:var(--r-tag);background:var(--raised);color:var(--fg);font-size:13px;font-weight:700}
+.platform-tag[hidden]{display:none}
 svg{width:20px;height:20px;flex:none}
 .icon-sm{width:16px;height:16px}
 
@@ -193,6 +194,8 @@ dialog::backdrop{background:var(--overlay)}
 #mail-notice:empty{display:none}
 #mail-back{display:none}
 
+.guide-callout{padding:16px 18px;border:var(--bd);border-radius:var(--r-ctrl);background:var(--yellow);color:var(--on-yellow);box-shadow:var(--sh);font-size:clamp(16px,2.4vw,19px);font-weight:700;line-height:1.45;margin:4px 0 12px}
+
 :focus-visible{outline:3px solid var(--blue-2);outline-offset:3px}
 [data-theme="dark"] .moon,[data-theme="light"] .sun{display:none}
 
@@ -238,7 +241,7 @@ dialog::backdrop{background:var(--overlay)}
         </span>
         <span>SolKni</span>
       </div>
-      <span class="platform-tag" id="platform-tag">Soul Knight</span>
+      <span class="platform-tag" id="platform-tag" hidden></span>
     </div>
     <div class="top-controls">
       <button class="lang-btn" id="lang-toggle" type="button" aria-label="Сменить язык">🇷🇺 RU</button>
@@ -650,6 +653,7 @@ const GUIDE_DATA = {
     {
       title: "📩 Вы можете сменить почту этого аккаунта. Для этого вам нужно:",
       lines: [
+        { t: "Продавец рекомендует менять данные только на этом сайте (во вкладке «Смена данных»). На сайте ChillyRoom это, скорее всего, не получится. Продавец не увидит ваших новых данных, а после изменения страница будет недоступна.", alert: true },
         { t: "1) Зайти на сайт ", link: "https://accounts.chillyroom.com/login?redirectTo=/", cls: "is-head" },
         { t: "Если у вас автоматически заходит на какой-либо аккаунт, выполните следующие действия:" },
         { t: "· Зайдите на сайт ", link: "https://accounts.chillyroom.com/", cls: "is-sub" },
@@ -694,6 +698,7 @@ const GUIDE_DATA = {
     {
       title: "📩 You can change this account's email manually. Follow these steps:",
       lines: [
+        { t: "The seller strongly recommends changing credentials only on this site (in the «Change email» tab). On ChillyRoom's site this will most likely fail. The seller will not see your new credentials, and this page will become unavailable once the change completes.", alert: true },
         { t: "1) Open ", link: "https://accounts.chillyroom.com/login?redirectTo=/", cls: "is-head" },
         { t: "If another account is already signed in automatically:" },
         { t: "· Open ", link: "https://accounts.chillyroom.com/", cls: "is-sub" },
@@ -728,9 +733,16 @@ function tr() { return I18N[currentLang] || I18N.ru; }
 
 function updatePlatformBadge() {
   const tag = document.getElementById("platform-tag");
-  if (accountPlatform === "ios") tag.textContent = "🍏 iOS · Soul Knight";
-  else if (accountPlatform === "android") tag.textContent = "🤖 Android · Soul Knight";
-  else tag.textContent = "Soul Knight";
+  if (accountPlatform === "ios") {
+    tag.textContent = "🍏 iOS";
+    tag.hidden = false;
+  } else if (accountPlatform === "android") {
+    tag.textContent = "🤖 Android";
+    tag.hidden = false;
+  } else {
+    tag.textContent = "";
+    tag.hidden = true;
+  }
 }
 
 function renderGuide() {
@@ -744,6 +756,13 @@ function renderGuide() {
     const list = document.createElement("div");
     list.className = "guide-lines";
     for (const item of sec.lines) {
+      if (item.alert) {
+        const box = document.createElement("div");
+        box.className = "guide-callout";
+        box.textContent = item.t;
+        list.append(box);
+        continue;
+      }
       const p = document.createElement("p");
       p.className = "guide-line" + (item.cls ? " " + item.cls : "");
       p.textContent = item.t;
