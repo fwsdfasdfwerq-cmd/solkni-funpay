@@ -5,7 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
-<title>SolKni · Получение аккаунта</title>
+<title>SolKni Аккаунт Account</title>
+<link rel="icon" href="./favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="64x64" href="./favicon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<meta property="og:title" content="SolKni Аккаунт Account">
+<meta property="og:image" content="https://fwsdfasdfwerq-cmd.github.io/solkni-funpay/site-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap">
 <style>
 :root,[data-theme="dark"]{
@@ -50,7 +56,8 @@ body{margin:0;min-height:100dvh;background:var(--bg);color:var(--fg);font:400 15
 .top-controls{display:flex;align-items:center;gap:8px;flex:none}
 .brand{display:flex;align-items:center;gap:10px;font:600 19px/1 var(--display);text-transform:uppercase;color:var(--fg);text-decoration:none}
 .mark,.icon-btn{display:grid;place-items:center;width:44px;height:44px;flex:none;border:var(--bd);border-radius:var(--r-ctrl);box-shadow:var(--sh-sm)}
-.mark{background:var(--yellow);color:var(--on-yellow)}
+.mark{overflow:hidden;padding:0;background:transparent}
+.mark img{width:100%;height:100%;object-fit:cover;display:block}
 .icon-btn{background:var(--card);color:var(--fg);cursor:pointer;transition:background-color .12s var(--ease),border-color .12s var(--ease)}
 .icon-btn:hover{background:var(--raised)}
 .lang-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 12px;border:var(--bd);border-radius:var(--r-ctrl);background:var(--card);color:var(--fg);font:700 13px/1 var(--font);box-shadow:var(--sh-sm);cursor:pointer;transition:background-color .12s var(--ease)}
@@ -237,7 +244,7 @@ dialog::backdrop{background:var(--overlay)}
     <div class="brand-group">
       <div class="brand">
         <span class="mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-4 7-10V5l-7-3-7 3v7c0 6 7 10 7 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+          <img src="./site-icon.png" alt="" width="44" height="44">
         </span>
         <span>SolKni</span>
       </div>
@@ -442,7 +449,7 @@ document.getElementById("theme").addEventListener("click", () => {
 
 const I18N = {
   ru: {
-    pageTitle: "SolKni · Получение аккаунта",
+    pageTitle: "SolKni Аккаунт Account",
     langBtn: "🇷🇺 RU",
     langToggleAria: "Switch to English",
     themeAria: "Сменить тему",
@@ -535,7 +542,7 @@ const I18N = {
     needOpenLink: "Сначала откройте свою персональную ссылку выдачи.",
   },
   en: {
-    pageTitle: "SolKni · Account Delivery",
+    pageTitle: "SolKni Аккаунт Account",
     langBtn: "🇬🇧 EN",
     langToggleAria: "Переключить на русский",
     themeAria: "Toggle theme",
