@@ -148,6 +148,7 @@ dialog::backdrop{background:var(--overlay)}
 <p class="transfer-step" id="transfer-step">Шаг 1 · Новые данные</p>
 <button id="transfer-start" class="btn" type="submit">Начать смену данных</button>
 <iframe id="transfer-captcha" title="Подтверждение CAPTCHA ChillyRoom" referrerpolicy="no-referrer" hidden></iframe>
+<button id="transfer-back-code" class="btn secondary" type="button" hidden>Уже есть код? Вернуться к вводу</button>
 <div id="transfer-code-row" hidden><label id="transfer-code-label" for="transfer-code">Код из почты</label><input id="transfer-code" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="Код из письма"><button id="transfer-confirm" class="btn" type="submit">Подтвердить код</button><button id="transfer-resend" class="btn secondary" type="button" hidden>Отправить код повторно</button></div>
 <p id="transfer-status" class="cloud-note" role="status">Данные изменятся только после подтверждения кодами. Для новой почты используйте адрес, ещё не привязанный к ChillyRoom.</p>
 <button id="transfer-cancel" class="btn secondary" type="button" hidden>Отменить смену</button>
@@ -470,6 +471,9 @@ let transferStage='idle';
 let transferRegion='cn';
 let transferBusy=false;
 let transferFrameVersion=0;
+let transferCooldownUntil=0;
+let resendFromStage='';
+const PASSWORD_RULE=/^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d!@#$%^&*()_+={}\[\]:;"'<>?,.\/-]{8,128}$/;
 async function restoreTransfer(){
   try{
     const result=await rpc({op:'transfer_status',device:deviceToken});
@@ -482,20 +486,36 @@ async function restoreTransfer(){
 function renderTransfer(result,opts){
   const reloadFrame=opts?.reloadFrame!==false;
   if(result&&(result.region==='sgp'||result.region==='cn'))transferRegion=result.region;
-  if(result.stage)transferStage=result.stage;
+  if(typeof result?.cooldown==='number')transferCooldownUntil=Date.now()+Math.max(0,result.cooldown)*1000;
+  if(result.stage){
+    transferStage=result.stage;
+    if(!['old_captcha','new_captcha'].includes(transferStage))resendFromStage='';
+  }
   transferStatus.textContent=result.message||'';
   const challenge=['old_captcha','new_captcha'].includes(transferStage);
   transferFrame.hidden=!challenge;
-  if(challenge&&reloadFrame)transferFrame.src='captcha.html?v=20261203-region-'+(++transferFrameVersion)+'&region='+encodeURIComponent(transferRegion);
+  if(challenge&&reloadFrame)transferFrame.src='captcha.html?v=20261203-bind-'+(++transferFrameVersion)+'&region='+encodeURIComponent(transferRegion);
+  const transferEmail=document.getElementById('transfer-email').value.trim();
+  document.getElementById('transfer-back-code').hidden=!((transferStage==='old_captcha'&&resendFromStage==='old_code')||(transferStage==='new_captcha'&&resendFromStage==='new_code'));
   document.getElementById('transfer-start').hidden=transferStage!=='idle';
   document.getElementById('transfer-code-row').hidden=!['old_code','new_code'].includes(transferStage);
-  document.getElementById('transfer-code-label').textContent=transferStage==='old_code'?'Код из текущей почты (блок «Почта аккаунта» ниже)':'Код, пришедший на новую почту';
+  document.getElementById('transfer-code-label').textContent=transferStage==='old_code'
+    ?'Код из текущей почты (блок «Почта аккаунта» ниже)'
+    :(transferEmail?'Код, пришедший на новую почту ('+transferEmail+') — НЕ из блока «Почта аккаунта» ниже':'Код, пришедший на новую почту (НЕ из блока «Почта аккаунта» ниже)');
   document.getElementById('transfer-confirm').textContent=transferStage==='old_code'?'Подтвердить текущую почту':'Подтвердить смену данных';
   document.getElementById('transfer-cancel').hidden=['idle','done','uncertain'].includes(transferStage);
   document.getElementById('transfer-resend').hidden=!['old_code','new_code'].includes(transferStage);
   for(const id of ['transfer-email','transfer-password'])document.getElementById(id).readOnly=transferStage!=='idle';
   for(const el of document.querySelectorAll('#transfer-form button'))el.disabled=transferBusy;
   document.getElementById('transfer-step').textContent=({idle:'Шаг 1 · Новые данные',old_captcha:'Шаг 2 · Проверка ChillyRoom',old_code:'Шаг 3 · Текущая почта',new_captcha:'Шаг 4 · Проверка для новой почты',new_code:'Шаг 5 · Новая почта',done:'Готово',uncertain:'Требуется проверка'})[transferStage]||'Проверяем…';
+  if(['new_captcha','new_code'].includes(transferStage)){
+    const mailCodeInput=document.getElementById('mail-code');
+    if(mailCodeInput.value){
+      mailCodeInput.value='';
+      document.getElementById('copy-mail-code').disabled=true;
+    }
+    mailStatus.textContent='Сейчас смена ждёт код с НОВОЙ почты — этот блок показывает письма только со старой почты.';
+  }
   if(transferStage==='done'){
     document.getElementById('transfer-code-row').hidden=true;
     document.getElementById('transfer-password').value='';
@@ -542,18 +562,35 @@ transferForm.addEventListener('submit',async event=>{
   if(transferStage==='idle'){
     if(!deviceToken)return;
     if(!transferForm.reportValidity())return;
-    await transferAction({op:'transfer_start',email:document.getElementById('transfer-email').value.trim(),password:document.getElementById('transfer-password').value});
+    const passwordValue=document.getElementById('transfer-password').value;
+    if(!PASSWORD_RULE.test(passwordValue)){
+      transferStatus.textContent='В новом игровом пароле нужны 8–128 символов: латинские буквы, цифры и стандартные спецсимволы без пробелов.';
+      return;
+    }
+    await transferAction({op:'transfer_start',email:document.getElementById('transfer-email').value.trim(),password:passwordValue});
   }else if(['old_code','new_code'].includes(transferStage)){
     const code=document.getElementById('transfer-code').value.trim();
     if(!/^\d{4,8}$/.test(code)){transferStatus.textContent='Введите код из письма: от 4 до 8 цифр.';return;}
     await transferAction({op:transferStage==='old_code'?'transfer_verify_old':'transfer_confirm',code});
   }
 });
-document.getElementById('transfer-cancel').addEventListener('click',()=>transferAction({op:'transfer_cancel'}));
+document.getElementById('transfer-cancel').addEventListener('click',()=>{resendFromStage='';transferAction({op:'transfer_cancel'});});
 document.getElementById('transfer-resend').addEventListener('click',()=>{
   if(transferBusy)return;
+  const waitSec=Math.ceil((transferCooldownUntil-Date.now())/1000);
+  if(waitSec>0){
+    transferStatus.textContent='Повторно запросить код можно через '+waitSec+' сек. Если письмо уже пришло, введите код выше.';
+    return;
+  }
+  resendFromStage=transferStage;
   transferStage=transferStage==='old_code'?'old_captcha':'new_captcha';
-  renderTransfer({message:'Пройдите CAPTCHA ещё раз. Повторная отправка доступна не чаще раза в минуту.'});
+  renderTransfer({message:'Пройдите CAPTCHA ещё раз, чтобы отправить новый код.'});
+});
+document.getElementById('transfer-back-code').addEventListener('click',()=>{
+  if(transferBusy||!['old_code','new_code'].includes(resendFromStage))return;
+  const targetStage=resendFromStage;
+  resendFromStage='';
+  renderTransfer({stage:targetStage,message:'Введите код из письма, отправленного ранее.'});
 });
 window.addEventListener('message',async event=>{
   if(event.origin!==location.origin||event.source!==transferFrame.contentWindow||event.data?.source!=='solkni-chilly-captcha')return;
