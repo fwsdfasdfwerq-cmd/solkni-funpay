@@ -378,7 +378,6 @@ body.tour-lock{overflow:hidden}
         <div class="btn-row">
           <button class="btn" id="jump-transfer" type="button">Сменить почту и пароль на свои</button>
           <button class="btn secondary" id="jump-mail" type="button" hidden>Открыть почту и коды</button>
-          <button class="btn secondary" id="jump-guide" type="button">Инструкция по входу и смене</button>
         </div>
       </div>
 
@@ -964,7 +963,6 @@ function applyLanguage(lang, persist = true) {
   document.getElementById("show-password").textContent = pwInput.type === "password" ? t.show : t.hide;
   document.getElementById("jump-transfer").textContent = t.jumpTransfer;
   document.getElementById("jump-mail").textContent = t.jumpMail;
-  document.getElementById("jump-guide").textContent = t.jumpGuide;
   document.getElementById("pre-step-1").textContent = t.pre1;
   document.getElementById("pre-step-2").textContent = t.pre2;
   document.getElementById("pre-step-3").textContent = t.pre3;
@@ -1049,7 +1047,6 @@ for (const btn of tabButtons) {
 }
 document.getElementById("jump-transfer").addEventListener("click", () => setActiveTab("transfer"));
 document.getElementById("jump-mail").addEventListener("click", () => setActiveTab("mail"));
-document.getElementById("jump-guide").addEventListener("click", () => setActiveTab("guide"));
 
 const token = location.hash.slice(1);
 const status = document.getElementById("status");
