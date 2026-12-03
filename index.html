@@ -8,7 +8,6 @@
 <title>SolKni · Получение аккаунта</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap">
 <style>
-/* Theme preserves the SolKni storefront palette (dark/light) with WCAG-checked contrast pairs. */
 :root,[data-theme="dark"]{
   --bg:#15131b;--sheet:#1a1822;--card:#211e2b;--raised:#2b2737;--slot:#262232;
   --ol:#3d384c;--shc:#050407;--line:rgba(243,238,227,.12);--line-2:rgba(243,238,227,.22);
@@ -18,7 +17,7 @@
   --step-accent:#ffd23f;--step-on-accent:#17141f;
   --pos:#4ee096;--pos-soft:rgba(60,207,133,.16);
   --neg:#ff7b72;--neg-soft:rgba(255,90,78,.16);
-  --overlay:rgba(5,4,8,.76);
+  --overlay:rgba(5,4,8,.82);
   color-scheme:dark;
 }
 [data-theme="light"]{
@@ -30,7 +29,7 @@
   --step-accent:#ffd23f;--step-on-accent:#17141f;
   --pos:#0f7648;--pos-soft:#dff7ea;
   --neg:#b91c1c;--neg-soft:#ffe5e5;
-  --overlay:rgba(23,20,31,.58);
+  --overlay:rgba(23,20,31,.68);
   color-scheme:light;
 }
 :root{
@@ -44,16 +43,19 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;min-height:100dvh;background:var(--bg);color:var(--fg);font:400 15px/1.55 var(--font);overflow-x:clip}
-.shell{width:min(100%,920px);margin:0 auto;padding:16px 16px 40px}
+.shell{width:min(100%,920px);margin:0 auto;padding:16px 16px 36px}
 
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 0 12px}
 .brand-group{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
+.top-controls{display:flex;align-items:center;gap:8px;flex:none}
 .brand{display:flex;align-items:center;gap:10px;font:600 19px/1 var(--display);text-transform:uppercase;color:var(--fg);text-decoration:none}
 .mark,.icon-btn{display:grid;place-items:center;width:44px;height:44px;flex:none;border:var(--bd);border-radius:var(--r-ctrl);box-shadow:var(--sh-sm)}
 .mark{background:var(--yellow);color:var(--on-yellow)}
 .icon-btn{background:var(--card);color:var(--fg);cursor:pointer;transition:background-color .12s var(--ease),border-color .12s var(--ease)}
 .icon-btn:hover{background:var(--raised)}
-.platform-tag{display:inline-flex;align-items:center;padding:4px 10px;border:var(--bd);border-radius:var(--r-tag);background:var(--raised);color:var(--fg);font-size:12px;font-weight:700}
+.lang-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 12px;border:var(--bd);border-radius:var(--r-ctrl);background:var(--card);color:var(--fg);font:700 13px/1 var(--font);box-shadow:var(--sh-sm);cursor:pointer;transition:background-color .12s var(--ease)}
+.lang-btn:hover{background:var(--raised)}
+.platform-tag{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border:var(--bd);border-radius:var(--r-tag);background:var(--raised);color:var(--fg);font-size:13px;font-weight:700}
 svg{width:20px;height:20px;flex:none}
 .icon-sm{width:16px;height:16px}
 
@@ -105,7 +107,6 @@ input:read-only{opacity:.92}
 .btn.full{width:100%;margin-top:16px}
 .btn.secondary{background:var(--raised);color:var(--fg)}
 .btn.secondary:hover:not(:disabled){background:var(--slot)}
-.btn.primary-blue{background:var(--blue);color:var(--on-blue)}
 .btn.compact{min-height:44px;padding:8px 12px;font-size:13px;flex:none}
 .btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .btn-row .btn{flex:1 1 200px}
@@ -115,9 +116,6 @@ input:read-only{opacity:.92}
 .steps b{display:grid;place-items:center;width:26px;height:26px;flex:none;border-radius:var(--r-tag);border:var(--bd);background:var(--raised);color:var(--fg);font-size:13px}
 
 .hint{font-size:13px;color:var(--fg-3)}
-.alert-note{margin-top:14px;padding:12px 14px;border-radius:var(--r-ctrl);border:1px solid var(--line-2);background:var(--yellow-soft);color:var(--fg);font-size:14px}
-.alert-note.warn{border-left:4px solid var(--neg);background:var(--neg-soft)}
-.alert-note.info{border-left:4px solid var(--blue-2);background:var(--blue-soft)}
 
 /* Transfer stepper and controls */
 .transfer-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
@@ -142,24 +140,31 @@ input:read-only{opacity:.92}
 .transfer-status-box.is-done{border-color:var(--pos);background:var(--pos-soft)}
 
 /* Mailbox tab */
-.code-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:16px;margin-top:14px;align-items:start}
-.mail-row{display:flex;gap:10px;align-items:stretch}
+.mail-row{display:flex;gap:10px;align-items:stretch;margin-top:10px}
 .mail-row input{margin:0;min-width:0;font:600 26px var(--display);letter-spacing:.12em}
 .mail-row .btn{margin:0;width:auto;flex:none}
-.code-purpose{padding:14px 16px;border:1px solid var(--line-2);border-radius:var(--r-ctrl);background:var(--blue-soft)}
-.code-purpose p{font-size:13px;margin-top:6px;color:var(--fg-2)}
+.code-kind{margin-top:10px;display:inline-flex;align-items:center;padding:6px 12px;border:1px solid var(--line-2);border-radius:var(--r-tag);background:var(--blue-soft);color:var(--fg);font-size:14px;font-weight:600}
 .mail-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
 
 /* Guide tab */
-.guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.guide-card{padding:16px;border:1px solid var(--line-2);border-radius:var(--r-ctrl);background:var(--slot)}
-.guide-card ol{padding-left:20px;margin:12px 0 0;display:grid;gap:8px;color:var(--fg-2)}
-.guide-card details{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
-.guide-card summary{cursor:pointer;color:var(--fg);font-weight:600}
+.guide-stack{display:grid;gap:16px;margin-top:14px}
+.guide-card{padding:18px;border:1px solid var(--line-2);border-radius:var(--r-ctrl);background:var(--slot)}
+.guide-card h3{font-size:16px}
+.guide-lines{margin:12px 0 0;display:grid;gap:6px;color:var(--fg-2);font-size:14px;line-height:1.6}
+.guide-line.is-head{margin-top:10px;font-weight:700;color:var(--fg)}
+.guide-line.is-sub{padding-left:14px}
+.guide-line a{color:var(--blue-2);word-break:break-all}
 
-/* Inbox dialog */
+/* Modals */
 dialog{width:min(940px,calc(100vw - 16px));max-height:90dvh;padding:0;border:var(--bd);border-radius:var(--r-card);background:var(--card);color:var(--fg);box-shadow:var(--sh-lg);overflow:auto}
 dialog::backdrop{background:var(--overlay)}
+#lang-dialog{width:min(440px,calc(100vw - 24px));padding:24px;text-align:center}
+#lang-dialog h2{font-size:18px}
+.lang-choices{display:grid;gap:12px;margin-top:18px}
+.lang-choice{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:12px 18px;border:var(--bd);border-radius:var(--r-ctrl);box-shadow:var(--sh-sm);background:var(--raised);color:var(--fg);font:700 16px/1.2 var(--font);cursor:pointer;transition:background-color .12s var(--ease)}
+.lang-choice:hover{background:var(--yellow);color:var(--on-yellow)}
+.lang-flag{font-size:20px;line-height:1}
+
 .mail-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;border-bottom:1px solid var(--line)}
 .mail-head>div{min-width:0}
 .mail-head p{font-size:13px;overflow-wrap:anywhere;margin-top:4px}
@@ -188,17 +193,14 @@ dialog::backdrop{background:var(--overlay)}
 #mail-notice:empty{display:none}
 #mail-back{display:none}
 
-.footer{margin-top:24px;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:12px;color:var(--fg-3)}
-
 :focus-visible{outline:3px solid var(--blue-2);outline-offset:3px}
 [data-theme="dark"] .moon,[data-theme="light"] .sun{display:none}
 
 @media(max-width:780px){
-  .guide-grid{grid-template-columns:1fr}
   .stepper{grid-template-columns:1fr 1fr}
 }
 @media(max-width:640px){
-  .cred-grid,.form-grid,.code-grid,.mail-actions{grid-template-columns:1fr}
+  .cred-grid,.form-grid,.mail-actions{grid-template-columns:1fr}
   .hero-art{display:none}
   .mail-layout{display:block;max-height:65dvh}
   .inbox-list{max-height:58dvh;border-right:0}
@@ -215,7 +217,6 @@ dialog::backdrop{background:var(--overlay)}
   .stepper{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
   .stepper li{justify-content:center;padding:6px 4px}
   .stepper li span:last-child{display:none}
-  .stepper li.is-active{grid-column:span 1}
 }
 @media(max-width:460px){
   .cred-box .input-row{flex-wrap:wrap}
@@ -237,40 +238,43 @@ dialog::backdrop{background:var(--overlay)}
         </span>
         <span>SolKni</span>
       </div>
-      <span class="platform-tag">Soul Knight · Android / iOS</span>
+      <span class="platform-tag" id="platform-tag">Soul Knight</span>
     </div>
-    <button class="icon-btn" id="theme" type="button" aria-label="Сменить тему">
-      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
-      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-    </button>
+    <div class="top-controls">
+      <button class="lang-btn" id="lang-toggle" type="button" aria-label="Сменить язык">🇷🇺 RU</button>
+      <button class="icon-btn" id="theme" type="button" aria-label="Сменить тему">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+    </div>
   </header>
 
   <nav class="tabs-bar" aria-label="Разделы выдачи">
     <div class="tabs" role="tablist">
       <button class="tab-btn" id="nav-account" type="button" role="tab" aria-selected="true" aria-controls="panel-account" data-tab="account">
         <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
-        <span>Данные</span>
+        <span id="lbl-tab-account">Данные</span>
       </button>
       <button class="tab-btn" id="nav-mail" type="button" role="tab" aria-selected="false" aria-controls="panel-mail" data-tab="mail" disabled>
         <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-        <span>Почта и код</span>
+        <span id="lbl-tab-mail">Почта и код</span>
       </button>
       <button class="tab-btn" id="nav-transfer" type="button" role="tab" aria-selected="false" aria-controls="panel-transfer" data-tab="transfer" disabled>
         <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 3 4 4-4 4"/><path d="M3 7h18"/><path d="m7 21-4-4 4-4"/><path d="M21 17H3"/></svg>
-        <span>Смена данных</span>
+        <span id="lbl-tab-transfer">Смена данных</span>
         <span class="tab-badge" id="nav-transfer-badge" hidden>1</span>
       </button>
       <button class="tab-btn" id="nav-guide" type="button" role="tab" aria-selected="false" aria-controls="panel-guide" data-tab="guide">
         <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
-        <span>Инструкция</span>
+        <span id="lbl-tab-guide">Инструкция</span>
       </button>
     </div>
   </nav>
 
   <section class="hero">
     <div class="hero-copy">
-      <h1>Выдача аккаунта</h1>
-      <p>Логин, пароль, коды из писем и перевод аккаунта на вашу почту в одном окне.</p>
+      <h1 id="hero-title">Выдача аккаунта</h1>
+      <p id="hero-sub">Логин, пароль, коды из писем и перевод аккаунта на вашу почту в одном окне.</p>
     </div>
     <span class="hero-art" aria-hidden="true">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>
@@ -288,14 +292,14 @@ dialog::backdrop{background:var(--overlay)}
       <div id="account" hidden>
         <div class="cred-grid">
           <div class="cred-box">
-            <label for="email">Почта аккаунта</label>
+            <label for="email" id="lbl-email">Почта аккаунта</label>
             <div class="input-row">
               <input id="email" readonly autocomplete="off">
               <button class="btn compact secondary" id="copy-email" type="button">Копировать</button>
             </div>
           </div>
           <div class="cred-box">
-            <label for="password">Пароль</label>
+            <label for="password" id="lbl-password">Пароль</label>
             <div class="input-row">
               <input id="password" type="password" readonly autocomplete="off">
               <button class="btn compact secondary" id="show-password" type="button">Показать</button>
@@ -306,14 +310,14 @@ dialog::backdrop{background:var(--overlay)}
         <div class="btn-row">
           <button class="btn" id="jump-transfer" type="button">Сменить почту и пароль на свои</button>
           <button class="btn secondary" id="jump-mail" type="button" hidden>Открыть почту и коды</button>
-          <button class="btn secondary" id="jump-guide" type="button">Как войти и загрузить прогресс</button>
+          <button class="btn secondary" id="jump-guide" type="button">Инструкция по входу и смене</button>
         </div>
       </div>
 
       <ol class="steps" id="pre-unlock-steps">
-        <li><b aria-hidden="true">1</b> Откройте ссылку из автовыдачи.</li>
-        <li><b aria-hidden="true">2</b> Почта и пароль появятся автоматически — без кода из чата.</li>
-        <li><b aria-hidden="true">3</b> Войдите в игру и загрузите прогресс из облака.</li>
+        <li><b aria-hidden="true">1</b> <span id="pre-step-1">Откройте ссылку из автовыдачи.</span></li>
+        <li><b aria-hidden="true">2</b> <span id="pre-step-2">Почта и пароль появятся автоматически — без кода из чата.</span></li>
+        <li><b aria-hidden="true">3</b> <span id="pre-step-3">Войдите в игру и загрузите прогресс из облака.</span></li>
       </ol>
       <noscript><p>Для перехода к выдаче включите JavaScript.</p></noscript>
     </section>
@@ -321,27 +325,17 @@ dialog::backdrop{background:var(--overlay)}
     <section class="card panel" id="panel-mail" role="tabpanel" aria-labelledby="nav-mail" hidden>
       <section id="mailbox" hidden aria-labelledby="mail-title">
         <h2 id="mail-title">Почта выданного аккаунта</h2>
-        <p>Запросите код в игре или на этапе подтверждения старой почты, затем нажмите «Получить код».</p>
-        <div class="code-grid">
-          <div>
-            <label for="mail-code">Код из последнего письма</label>
-            <div class="mail-row">
-              <input id="mail-code" readonly placeholder="—" autocomplete="off" aria-describedby="mail-status code-purpose-description">
-              <button class="btn secondary" id="copy-mail-code" type="button" disabled>Скопировать</button>
-            </div>
-          </div>
-          <aside class="code-purpose" aria-live="polite">
-            <strong id="code-purpose-title">Для чего этот код?</strong>
-            <p id="code-purpose-description">После получения письма здесь появится назначение: смена почты, пароля или вход в аккаунт.</p>
-            <p class="hint" id="code-purpose-english" lang="en">Email change, password reset or sign-in verification.</p>
-          </aside>
+        <label for="mail-code" id="lbl-mail-code">Код из последнего письма</label>
+        <div class="mail-row">
+          <input id="mail-code" readonly placeholder="—" autocomplete="off" aria-describedby="mail-code-kind mail-status">
+          <button class="btn secondary" id="copy-mail-code" type="button" disabled>Скопировать</button>
         </div>
-        <p class="hint" id="mail-status" role="status">Здесь появится код и время письма.</p>
+        <p id="mail-code-kind" class="code-kind" hidden></p>
+        <p class="hint" id="mail-status" role="status" hidden></p>
         <div class="mail-actions">
           <button class="btn" id="get-mail-code" type="button">Получить код</button>
           <button class="btn secondary" id="open-mail" type="button">Открыть входящие</button>
         </div>
-        <p class="hint">Если вы сменили пароль самой почты, встроенный просмотр перестанет работать. <a href="https://firstmail.ltd/" target="_blank" rel="noopener noreferrer">Открыть сайт почты</a></p>
       </section>
     </section>
 
@@ -350,25 +344,23 @@ dialog::backdrop{background:var(--overlay)}
         <h2 id="transfer-title">Сменить почту и пароль</h2>
         <p class="transfer-step" id="transfer-step">Шаг 1 · Новые данные</p>
       </div>
-      <p>Переведите игровой аккаунт на свою личную почту. Пароль от самой почты не требуется.</p>
-      <p class="hint">Потребуются две проверки ChillyRoom и коды из текущей и новой почты. Новый пароль используется для операции и не хранится у продавца после завершения.</p>
 
       <ol class="stepper" id="transfer-stepper" aria-label="Этапы смены данных">
-        <li data-step="idle"><span class="num">1</span><span>Новые данные</span></li>
-        <li data-step="old_captcha"><span class="num">2</span><span>CAPTCHA 1</span></li>
-        <li data-step="old_code"><span class="num">3</span><span>Старая почта</span></li>
-        <li data-step="new_captcha"><span class="num">4</span><span>CAPTCHA 2</span></li>
-        <li data-step="new_code"><span class="num">5</span><span>Новая почта</span></li>
+        <li data-step="idle"><span class="num">1</span><span id="stp-1">Новые данные</span></li>
+        <li data-step="old_captcha"><span class="num">2</span><span id="stp-2">CAPTCHA 1</span></li>
+        <li data-step="old_code"><span class="num">3</span><span id="stp-3">Старая почта</span></li>
+        <li data-step="new_captcha"><span class="num">4</span><span id="stp-4">CAPTCHA 2</span></li>
+        <li data-step="new_code"><span class="num">5</span><span id="stp-5">Новая почта</span></li>
       </ol>
 
       <form id="transfer-form" autocomplete="off">
         <div class="form-grid">
           <div class="form-field">
-            <label for="transfer-email">Ваша новая почта</label>
+            <label for="transfer-email" id="lbl-transfer-email">Ваша новая почта</label>
             <input id="transfer-email" type="email" autocomplete="off" required maxlength="254" placeholder="you@example.com">
           </div>
           <div class="form-field">
-            <label for="transfer-password">Новый пароль игрового аккаунта</label>
+            <label for="transfer-password" id="lbl-transfer-password">Новый пароль игрового аккаунта</label>
             <div class="input-row">
               <input id="transfer-password" type="password" autocomplete="new-password" required minlength="8" maxlength="128" placeholder="От 8 символов: латиница и цифры">
               <button class="btn compact secondary" id="toggle-transfer-password" type="button" aria-label="Показать или скрыть новый пароль">Показать</button>
@@ -392,63 +384,25 @@ dialog::backdrop{background:var(--overlay)}
           </div>
         </div>
 
-        <p id="transfer-status" class="transfer-status-box" role="status">Данные изменятся только после подтверждения кодами. Используйте почту, ещё не привязанную к ChillyRoom.</p>
+        <p id="transfer-status" class="transfer-status-box" role="status" hidden></p>
         <button id="transfer-cancel" class="btn secondary full" type="button" hidden>Отменить смену</button>
       </form>
     </section>
 
     <section class="card panel" id="panel-guide" role="tabpanel" aria-labelledby="nav-guide" hidden>
-      <h2>Инструкция по входу и переносу</h2>
-      <p>Перед началом убедитесь, что выходите из другого профиля ChillyRoom на нужном устройстве (iOS или Android).</p>
-      <div class="guide-grid" style="margin-top:16px">
-        <section class="guide-card" aria-labelledby="next-steps-title">
-          <h3 id="next-steps-title">Как войти и загрузить прогресс</h3>
-          <ol>
-            <li>Откройте Soul Knight на платформе из заказа: iOS или Android.</li>
-            <li>Выберите <strong>«Войти через ChillyRoom»</strong> и введите почту и пароль из вкладки «Данные».</li>
-            <li>Если игра запросит код подтверждения, откройте вкладку <strong>«Почта и код»</strong> и нажмите «Получить код».</li>
-            <li>На главном экране нажмите синюю кнопку с облаком и выберите <strong>«Загрузить прогресс из облака»</strong>.</li>
-            <li>Проверьте прогресс в игре. При вопросах напишите в чат заказа на FunPay.</li>
-          </ol>
-          <p class="alert-note warn"><strong>Важно: не нажимайте «Выгрузить прогресс» при первом входе</strong> — эта кнопка может перезаписать облачное сохранение вашим пустым локальным прогрессом.</p>
-          <details lang="en">
-            <summary>Instructions in English</summary>
-            <ol>
-              <li>Open Soul Knight on the platform listed in your order (iOS or Android). Sign out if another account is active.</li>
-              <li>Choose <strong>Sign in with ChillyRoom</strong> and enter the email and password from the Credentials tab.</li>
-              <li>If prompted for a code, open the <strong>Mail &amp; Code</strong> tab and click Get Code.</li>
-              <li>Tap the blue cloud icon on the main screen and choose <strong>Retrieve Progress</strong>. Do not tap <strong>Upload Progress</strong> first.</li>
-            </ol>
-          </details>
-        </section>
-
-        <section class="guide-card" aria-labelledby="change-email-title">
-          <h3 id="change-email-title">Запасной способ: через портал ChillyRoom</h3>
-          <ol>
-            <li>Откройте <a href="https://accounts.chillyroom.com/" target="_blank" rel="noopener noreferrer">портал ChillyRoom</a> и войдите с выданными данными.</li>
-            <li>Откройте <strong>«Привязать эл. почту»</strong> в меню аккаунта.</li>
-            <li>Запросите код для текущей почты и возьмите его во вкладке <strong>«Почта и код»</strong>.</li>
-            <li>Введите свою новую почту и пароль, запросите второй код уже на <strong>новую почту</strong> и подтвердите перепривязку.</li>
-            <li>Убедитесь, что в профиле ChillyRoom указан ваш новый адрес.</li>
-          </ol>
-          <p class="hint" style="margin-top:12px">Если портал ChillyRoom недоступен или нужна помощь со стороны игры, обратитесь в <a href="https://www.chillyroom.com/en/support" target="_blank" rel="noopener noreferrer">поддержку ChillyRoom</a>.</p>
-          <details lang="en">
-            <summary>Change your email manually · English</summary>
-            <ol>
-              <li>Open the <a href="https://accounts.chillyroom.com/" target="_blank" rel="noopener noreferrer">ChillyRoom Account Center</a> and sign in with the delivered email and password.</li>
-              <li>Go to Email Binding, verify the old email using a code from the Mail tab, then enter your new email and confirm the second code from your new inbox.</li>
-            </ol>
-          </details>
-        </section>
-      </div>
+      <h2 id="guide-title">Инструкция</h2>
+      <div class="guide-stack" id="guide-content"></div>
     </section>
   </main>
-
-  <footer class="footer">
-    <span>SolKni · Автовыдача FunPay</span>
-    <span>Soul Knight · Безопасный доступ по персональной ссылке</span>
-  </footer>
 </div>
+
+<dialog id="lang-dialog" aria-labelledby="lang-dialog-title">
+  <h2 id="lang-dialog-title">Выберите язык / Choose language</h2>
+  <div class="lang-choices">
+    <button class="lang-choice" type="button" data-pick-lang="ru"><span class="lang-flag" aria-hidden="true">🇷🇺</span><span>Русский</span></button>
+    <button class="lang-choice" type="button" data-pick-lang="en"><span class="lang-flag" aria-hidden="true">🇬🇧</span><span>English</span></button>
+  </div>
+</dialog>
 
 <dialog id="mail-dialog" aria-labelledby="inbox-title">
   <div class="mail-head">
@@ -468,7 +422,7 @@ dialog::backdrop{background:var(--overlay)}
   <p id="mail-notice" role="alert"></p>
   <div class="mail-layout" id="mail-layout">
     <nav class="inbox-list" id="inbox-list" aria-label="Входящие письма"></nav>
-    <article class="mail-content" id="mail-content"><p>Выберите письмо, чтобы прочитать его целиком.</p></article>
+    <article class="mail-content" id="mail-content"><p id="mail-empty-msg">Выберите письмо, чтобы прочитать его целиком.</p></article>
   </div>
 </dialog>
 
@@ -482,6 +436,417 @@ document.getElementById("theme").addEventListener("click", () => {
   root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
   try { localStorage.setItem("sk_theme", root.dataset.theme); } catch {}
 });
+
+const I18N = {
+  ru: {
+    pageTitle: "SolKni · Получение аккаунта",
+    langBtn: "🇷🇺 RU",
+    langToggleAria: "Switch to English",
+    themeAria: "Сменить тему",
+    tabsAria: "Разделы выдачи",
+    tabAccount: "Данные",
+    tabMail: "Почта и код",
+    tabTransfer: "Смена данных",
+    tabGuide: "Инструкция",
+    heroTitle: "Выдача аккаунта",
+    heroSub: "Логин, пароль, коды из писем и перевод аккаунта на вашу почту в одном окне.",
+    statusIdle: "Откройте уникальную ссылку, которую вы получили после оплаты на FunPay.",
+    statusChecking: "Проверяем заказ…",
+    statusUnlocked: "Аккаунт получен. Сохраните данные в надёжном месте.",
+    statusDone: "Аккаунт переведён на ваши данные. Старая ссылка выдачи закрыта.",
+    retryAccess: "Повторить открытие",
+    lblEmail: "Почта аккаунта",
+    lblPassword: "Пароль",
+    copy: "Копировать",
+    show: "Показать",
+    hide: "Скрыть",
+    copiedEmail: "Почта скопирована.",
+    copiedPass: "Пароль скопирован.",
+    copyManual: "Выделите и скопируйте данные вручную.",
+    jumpTransfer: "Сменить почту и пароль на свои",
+    jumpMail: "Открыть почту и коды",
+    jumpGuide: "Инструкция по входу и смене",
+    pre1: "Откройте ссылку из автовыдачи.",
+    pre2: "Почта и пароль появятся автоматически — без кода из чата.",
+    pre3: "Войдите в игру и загрузите прогресс из облака.",
+    mailTitle: "Почта выданного аккаунта",
+    lblMailCode: "Код из последнего письма",
+    getMailCode: "Получить код",
+    openMail: "Открыть входящие",
+    checkingMail: "Проверяем последние письма…",
+    searchingCode: "Ищем код…",
+    noFreshCode: "Свежий код не найден. Сначала запросите его и обновите почту.",
+    codeCopied: "Код скопирован.",
+    copyCodeManual: "Выделите код в поле и скопируйте вручную.",
+    inboxTitle: "Входящие письма",
+    closeMailAria: "Закрыть почту",
+    refresh: "Обновить",
+    toList: "К списку",
+    loadingInbox: "Загружаем входящие…",
+    openingLetter: "Открываем письмо…",
+    selectLetter: "Выберите письмо, чтобы прочитать его целиком.",
+    noTextVersion: "Текстовая версия письма отсутствует.",
+    noLetters: "Писем пока нет.",
+    lettersShown: "Писем показано · ",
+    letterOpened: "Письмо открыто целиком",
+    mailChecked: "Почта проверена",
+    mailFail: "Не удалось обновить почту",
+    mailTimeout: "Почта не ответила вовремя. Попробуйте ещё раз.",
+    transferTitle: "Сменить почту и пароль",
+    stp1: "Новые данные", stp2: "CAPTCHA 1", stp3: "Старая почта", stp4: "CAPTCHA 2", stp5: "Новая почта",
+    lblTransferEmail: "Ваша новая почта",
+    lblTransferPass: "Новый пароль игрового аккаунта",
+    transferPassPh: "От 8 символов: латиница и цифры",
+    transferStart: "Начать смену данных",
+    transferBack: "Уже есть код? Вернуться к вводу",
+    codePh: "Код из письма",
+    fetchOldCode: "Взять код из старой почты",
+    confirmOld: "Подтвердить текущую почту",
+    confirmNew: "Подтвердить смену данных",
+    resend: "Отправить код повторно",
+    cancel: "Отменить смену",
+    stepNames: {idle:"Шаг 1 · Новые данные",old_captcha:"Шаг 2 · Проверка ChillyRoom",old_code:"Шаг 3 · Текущая почта",new_captcha:"Шаг 4 · Проверка для новой почты",new_code:"Шаг 5 · Новая почта",done:"Готово",uncertain:"Требуется проверка"},
+    guideTitle: "Инструкция",
+    badPass: "В новом игровом пароле нужны 8–128 символов: латинские буквы, цифры и стандартные спецсимволы без пробелов.",
+    badCode: "Введите код из письма: от 4 до 8 цифр.",
+    codeFromOldLbl: "Код из текущей почты (вкладка «Почта и код» или кнопка ниже)",
+    codeFromNewLbl: (em) => em ? `Код, пришедший на новую почту (${em}) — НЕ из старой почты` : "Код, пришедший на новую почту (НЕ из старой почты)",
+    cooldownMsg: (s) => `Повторно запросить код можно через ${s} сек. Если письмо уже пришло, введите код выше.`,
+    resendPrompt: "Пройдите CAPTCHA ещё раз, чтобы отправить новый код.",
+    backPrompt: "Введите код из письма, отправленного ранее.",
+    fetchingOld: "Ищем свежее письмо на старой почте…",
+    fetchedOldOk: "Код подставлен из текущей почты. Нажмите «Подтвердить текущую почту».",
+    fetchedOldNone: "Свежее письмо ещё не пришло — подождите пару секунд и нажмите снова.",
+    mailOldOnlyNotice: "Сейчас смена ждёт код с НОВОЙ почты — эта вкладка показывает письма только со старой почты.",
+    sendingConfirm: "Меняем данные и проверяем вход. Не закрывайте страницу…",
+    checkingChilly: "Проверяем ответ ChillyRoom…",
+    netErr: "Не удалось связаться с сервером.",
+    uncertainMsg: "Ответ не получен. Не повторяйте смену: сначала проверьте вход или напишите продавцу в чат заказа.",
+    captchaUnavailable: "Проверка недоступна. Попробуйте официальный портал ChillyRoom.",
+    httpsErr: "Откройте страницу в современном браузере с поддержкой HTTPS.",
+    storageWarn: "Браузер запрещает сохранение доступа. Сохраните данные аккаунта перед закрытием страницы.",
+    rpcUnavailable: "Сервис выдачи временно недоступен. Попробуйте позже.",
+    rpcReadFail: "Не удалось проверить результат выдачи.",
+    rpcVerifyFail: "Не удалось проверить ответ сервера.",
+    rpcTimeout: "Сервер ещё не ответил. Повторите попытку через минуту.",
+    needOpenLink: "Сначала откройте свою персональную ссылку выдачи.",
+  },
+  en: {
+    pageTitle: "SolKni · Account Delivery",
+    langBtn: "🇬🇧 EN",
+    langToggleAria: "Переключить на русский",
+    themeAria: "Toggle theme",
+    tabsAria: "Delivery sections",
+    tabAccount: "Credentials",
+    tabMail: "Mail & Code",
+    tabTransfer: "Change Data",
+    tabGuide: "Guide",
+    heroTitle: "Account Delivery",
+    heroSub: "Email, password, verification codes, and account transfer to your email in one place.",
+    statusIdle: "Open the unique link you received after paying on FunPay.",
+    statusChecking: "Checking order…",
+    statusUnlocked: "Account unlocked. Save your credentials in a safe place.",
+    statusDone: "Account transferred to your credentials. The old delivery link is closed.",
+    retryAccess: "Retry opening",
+    lblEmail: "Account Email",
+    lblPassword: "Password",
+    copy: "Copy",
+    show: "Show",
+    hide: "Hide",
+    copiedEmail: "Email copied.",
+    copiedPass: "Password copied.",
+    copyManual: "Select and copy the text manually.",
+    jumpTransfer: "Change email & password to yours",
+    jumpMail: "Open mailbox & codes",
+    jumpGuide: "Sign-in & email change guide",
+    pre1: "Open the auto-delivery link.",
+    pre2: "Email and password appear automatically — no chat code required.",
+    pre3: "Sign in to the game and retrieve progress from the cloud.",
+    mailTitle: "Account Mailbox",
+    lblMailCode: "Code from latest email",
+    getMailCode: "Get code",
+    openMail: "Open inbox",
+    checkingMail: "Checking recent emails…",
+    searchingCode: "Searching for code…",
+    noFreshCode: "No fresh code found. Request one first, then refresh mail.",
+    codeCopied: "Code copied.",
+    copyCodeManual: "Select the code and copy it manually.",
+    inboxTitle: "Inbox",
+    closeMailAria: "Close mailbox",
+    refresh: "Refresh",
+    toList: "Back to list",
+    loadingInbox: "Loading inbox…",
+    openingLetter: "Opening message…",
+    selectLetter: "Select an email to read it in full.",
+    noTextVersion: "Plain text version is unavailable.",
+    noLetters: "No messages yet.",
+    lettersShown: "Messages shown · ",
+    letterOpened: "Message opened",
+    mailChecked: "Mailbox checked",
+    mailFail: "Could not refresh mail",
+    mailTimeout: "Mailbox did not respond in time. Please try again.",
+    transferTitle: "Change Email and Password",
+    stp1: "New details", stp2: "CAPTCHA 1", stp3: "Old email", stp4: "CAPTCHA 2", stp5: "New email",
+    lblTransferEmail: "Your new email",
+    lblTransferPass: "New game account password",
+    transferPassPh: "8+ chars: Latin letters and digits",
+    transferStart: "Start transfer",
+    transferBack: "Already have the code? Back to input",
+    codePh: "Code from email",
+    fetchOldCode: "Get code from old email",
+    confirmOld: "Verify current email",
+    confirmNew: "Confirm data change",
+    resend: "Resend code",
+    cancel: "Cancel transfer",
+    stepNames: {idle:"Step 1 · New details",old_captcha:"Step 2 · ChillyRoom check",old_code:"Step 3 · Current email",new_captcha:"Step 4 · New email check",new_code:"Step 5 · New email",done:"Done",uncertain:"Needs verification"},
+    guideTitle: "Instructions",
+    badPass: "New password must be 8–128 characters with Latin letters, digits, and standard symbols (no spaces).",
+    badCode: "Enter the verification code: 4 to 8 digits.",
+    codeFromOldLbl: "Code from current email (Mail & Code tab or button below)",
+    codeFromNewLbl: (em) => em ? `Code sent to your new email (${em}) — NOT the old email` : "Code sent to your new email (NOT the old email)",
+    cooldownMsg: (s) => `You can request a new code in ${s}s. If it already arrived, enter it above.`,
+    resendPrompt: "Solve the CAPTCHA again to send a new code.",
+    backPrompt: "Enter the code sent earlier.",
+    fetchingOld: "Checking current email for latest code…",
+    fetchedOldOk: "Code filled from current email. Click Verify current email.",
+    fetchedOldNone: "The email has not arrived yet — wait a couple seconds and click again.",
+    mailOldOnlyNotice: "Transfer is waiting for a code from your NEW email — this tab only reads the original account inbox.",
+    sendingConfirm: "Updating credentials and verifying login. Do not close this page…",
+    checkingChilly: "Checking ChillyRoom response…",
+    netErr: "Could not reach the server.",
+    uncertainMsg: "No response received. Do not repeat yet: check sign-in first or message the seller.",
+    captchaUnavailable: "Verification unavailable. Try the official ChillyRoom portal.",
+    httpsErr: "Open this page in a modern browser with HTTPS support.",
+    storageWarn: "Your browser blocks local storage. Save your account details before closing.",
+    rpcUnavailable: "Delivery service temporarily unavailable. Please try later.",
+    rpcReadFail: "Could not read delivery result.",
+    rpcVerifyFail: "Could not verify server response.",
+    rpcTimeout: "Server did not respond in time. Try again in a minute.",
+    needOpenLink: "Open your personal delivery link first.",
+  }
+};
+
+const GUIDE_DATA = {
+  ru: [
+    {
+      title: "📥 Как зайти на аккаунт (ChillyRoom, основной):",
+      lines: [
+        { t: "1) Зайдите в игру", cls: "is-head" },
+        { t: "Если у вас автоматически заходит на какой-либо аккаунт, выполните следующие действия:" },
+        { t: "· Нажмите на иконку облачного сохранения (она синего цвета с белым облаком внутри)", cls: "is-sub" },
+        { t: "· Нажмите на иконку человечка", cls: "is-sub" },
+        { t: "· Нажмите на кнопку \"Выход\"", cls: "is-sub" },
+        { t: "· Нажмите кнопку \"Подтвердить\"", cls: "is-sub" },
+        { t: "2) Нажмите на кнопку \"Учётная запись ChillyRoom\"", cls: "is-head" },
+        { t: "3) Введите данные от аккаунта, которого я вам выдал (он в начале текста)" },
+        { t: "4) Нажмите на иконку облачного сохранения (она синего цвета с белым облаком внутри)" },
+        { t: "5) Нажмите на голубую кнопку \"Загрузить прогресс из облака\"" },
+        { t: "Дополнительно : FirstMail", cls: "is-head" },
+        { t: "Зайдите на ", link: "https://firstmail.ltd/webmail/login/", cls: "is-sub" },
+        { t: "Введите свою почту", cls: "is-sub" },
+        { t: "Введите пароль от этой почты", cls: "is-sub" },
+      ]
+    },
+    {
+      title: "📩 Вы можете сменить почту этого аккаунта. Для этого вам нужно:",
+      lines: [
+        { t: "1) Зайти на сайт ", link: "https://accounts.chillyroom.com/login?redirectTo=/", cls: "is-head" },
+        { t: "Если у вас автоматически заходит на какой-либо аккаунт, выполните следующие действия:" },
+        { t: "· Зайдите на сайт ", link: "https://accounts.chillyroom.com/", cls: "is-sub" },
+        { t: "· В правом верхнем углу будет кнопка \"Выйти\". Нажмите на неё", cls: "is-sub" },
+        { t: "2) В поле \"Введи адрес эл. почты\" введите Эл. почту купленного вами аккаунта", cls: "is-head" },
+        { t: "В поле \"Введи пароль\" введите пароль купленного вами аккаунта" },
+        { t: "ДЛЯ ПК:", cls: "is-head" },
+        { t: "Слева выберите пункт \"Привязать эл. почту\"", cls: "is-sub" },
+        { t: "ДЛЯ ТЕЛЕФОНА:", cls: "is-head" },
+        { t: "Нажмите сверху на 4 кубика и нажмите на пункт \"Привязать эл. почту\"", cls: "is-sub" },
+        { t: "После перехода в пункт \"Привязать эл. почту\":", cls: "is-head" },
+        { t: "3) В поле \"Код подтверждения\" справа есть кнопка \"Получить код\". Нажмите на неё." },
+        { t: "4) На почту купленного вами аккаунта придёт код, вы должны ввести его в поле \"Код получения\"" },
+        { t: "5) После этого введите в поле \"Введи адрес эл. почты\" адрес электронной почты нужного вами аккаунта" },
+        { t: "6) Введите пароль от купленного вами аккаунта в полях \"Введи пароль\" и \"Повтори пароль\"" },
+        { t: "7) В поле \"Код подтверждения\" справа есть кнопка \"Получить код\". Нажмите на неё." },
+        { t: "8) На почту нужного вам аккаунта придёт код, вы должны ввести его в поле \"Код получения\"" },
+        { t: "9) Нажмите кнопку \"Подтвердить\"" },
+      ]
+    }
+  ],
+  en: [
+    {
+      title: "📥 How to sign in to the account (ChillyRoom, main):",
+      lines: [
+        { t: "1) Open the game", cls: "is-head" },
+        { t: "If you are automatically signed in to another account, do the following:" },
+        { t: "· Tap the cloud save icon (blue icon with a white cloud inside)", cls: "is-sub" },
+        { t: "· Tap the person icon", cls: "is-sub" },
+        { t: "· Tap \"Sign Out\"", cls: "is-sub" },
+        { t: "· Tap \"Confirm\"", cls: "is-sub" },
+        { t: "2) Tap \"ChillyRoom Account\"", cls: "is-head" },
+        { t: "3) Enter the account email and password shown in the Credentials tab" },
+        { t: "4) Tap the cloud save icon (blue icon with a white cloud inside)" },
+        { t: "5) Tap the blue \"Retrieve Progress\" button" },
+        { t: "Optional : FirstMail", cls: "is-head" },
+        { t: "Open ", link: "https://firstmail.ltd/webmail/login/", cls: "is-sub" },
+        { t: "Enter your account email", cls: "is-sub" },
+        { t: "Enter the email password", cls: "is-sub" },
+      ]
+    },
+    {
+      title: "📩 You can change this account's email manually. Follow these steps:",
+      lines: [
+        { t: "1) Open ", link: "https://accounts.chillyroom.com/login?redirectTo=/", cls: "is-head" },
+        { t: "If another account is already signed in automatically:" },
+        { t: "· Open ", link: "https://accounts.chillyroom.com/", cls: "is-sub" },
+        { t: "· Click \"Log out\" in the top-right corner", cls: "is-sub" },
+        { t: "2) Enter the purchased account email and password in the login fields", cls: "is-head" },
+        { t: "FOR PC:", cls: "is-head" },
+        { t: "Select \"Bind Email\" on the left menu", cls: "is-sub" },
+        { t: "FOR PHONE:", cls: "is-head" },
+        { t: "Tap the 4-square menu icon at the top and choose \"Bind Email\"", cls: "is-sub" },
+        { t: "Inside \"Bind Email\":", cls: "is-head" },
+        { t: "3) Click \"Get code\" on the right side of the Verification Code field." },
+        { t: "4) Check the delivered account mailbox for the code and enter it in the verification field." },
+        { t: "5) Enter your own new email address." },
+        { t: "6) Enter your password in both \"Password\" and \"Confirm password\" fields." },
+        { t: "7) Click \"Get code\" on the right side of the Verification Code field." },
+        { t: "8) Enter the code that arrives in your new email inbox." },
+        { t: "9) Click \"Confirm\"." },
+      ]
+    }
+  ]
+};
+
+let currentLang = "ru";
+try {
+  const savedLang = localStorage.getItem("sk_lang");
+  if (savedLang === "ru" || savedLang === "en") currentLang = savedLang;
+} catch {}
+let accountPlatform = "unknown";
+let lastMailCodeObj = null;
+
+function tr() { return I18N[currentLang] || I18N.ru; }
+
+function updatePlatformBadge() {
+  const tag = document.getElementById("platform-tag");
+  if (accountPlatform === "ios") tag.textContent = "🍏 iOS · Soul Knight";
+  else if (accountPlatform === "android") tag.textContent = "🤖 Android · Soul Knight";
+  else tag.textContent = "Soul Knight";
+}
+
+function renderGuide() {
+  const container = document.getElementById("guide-content");
+  container.replaceChildren();
+  for (const sec of GUIDE_DATA[currentLang]) {
+    const card = document.createElement("section");
+    card.className = "guide-card";
+    const h3 = document.createElement("h3");
+    h3.textContent = sec.title;
+    const list = document.createElement("div");
+    list.className = "guide-lines";
+    for (const item of sec.lines) {
+      const p = document.createElement("p");
+      p.className = "guide-line" + (item.cls ? " " + item.cls : "");
+      p.textContent = item.t;
+      if (item.link) {
+        const a = document.createElement("a");
+        a.href = item.link;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = item.link;
+        p.append(a);
+      }
+      list.append(p);
+    }
+    card.append(h3, list);
+    container.append(card);
+  }
+}
+
+function renderMailCodeKind(code) {
+  const el = document.getElementById("mail-code-kind");
+  if (!code || !code.value) {
+    el.hidden = true;
+    el.textContent = "";
+    return;
+  }
+  const p = code.purpose;
+  const text = currentLang === "en" ? (p?.english || "Verification code") : (p?.title || "Код подтверждения");
+  el.textContent = text;
+  el.hidden = false;
+}
+
+function applyLanguage(lang, persist = true) {
+  currentLang = lang === "en" ? "en" : "ru";
+  if (persist) {
+    try { localStorage.setItem("sk_lang", currentLang); } catch {}
+  }
+  root.lang = currentLang;
+  const t = tr();
+  document.title = t.pageTitle;
+  document.getElementById("lang-toggle").textContent = t.langBtn;
+  document.getElementById("lang-toggle").setAttribute("aria-label", t.langToggleAria);
+  document.getElementById("theme").setAttribute("aria-label", t.themeAria);
+  document.querySelector(".tabs-bar").setAttribute("aria-label", t.tabsAria);
+  document.getElementById("lbl-tab-account").textContent = t.tabAccount;
+  document.getElementById("lbl-tab-mail").textContent = t.tabMail;
+  document.getElementById("lbl-tab-transfer").textContent = t.tabTransfer;
+  document.getElementById("lbl-tab-guide").textContent = t.tabGuide;
+  document.getElementById("hero-title").textContent = t.heroTitle;
+  document.getElementById("hero-sub").textContent = t.heroSub;
+  if (!deviceToken && !statusBanner.classList.contains("is-error")) status.textContent = t.statusIdle;
+  else if (transferStage === "done") status.textContent = t.statusDone;
+  else if (deviceToken && !statusBanner.classList.contains("is-error")) status.textContent = t.statusUnlocked;
+  document.getElementById("retry-access").textContent = t.retryAccess;
+  document.getElementById("lbl-email").textContent = t.lblEmail;
+  document.getElementById("lbl-password").textContent = t.lblPassword;
+  document.getElementById("copy-email").textContent = t.copy;
+  document.getElementById("copy-password").textContent = t.copy;
+  const pwInput = document.getElementById("password");
+  document.getElementById("show-password").textContent = pwInput.type === "password" ? t.show : t.hide;
+  document.getElementById("jump-transfer").textContent = t.jumpTransfer;
+  document.getElementById("jump-mail").textContent = t.jumpMail;
+  document.getElementById("jump-guide").textContent = t.jumpGuide;
+  document.getElementById("pre-step-1").textContent = t.pre1;
+  document.getElementById("pre-step-2").textContent = t.pre2;
+  document.getElementById("pre-step-3").textContent = t.pre3;
+  document.getElementById("mail-title").textContent = t.mailTitle;
+  document.getElementById("lbl-mail-code").textContent = t.lblMailCode;
+  document.getElementById("copy-mail-code").textContent = t.copy;
+  document.getElementById("get-mail-code").textContent = t.getMailCode;
+  document.getElementById("open-mail").textContent = t.openMail;
+  document.getElementById("inbox-title").textContent = t.inboxTitle;
+  document.getElementById("close-mail").setAttribute("aria-label", t.closeMailAria);
+  document.getElementById("refresh-mail").textContent = t.refresh;
+  document.getElementById("mail-back").textContent = t.toList;
+  const emptyMsg = document.getElementById("mail-empty-msg");
+  if (emptyMsg) emptyMsg.textContent = t.selectLetter;
+  document.getElementById("transfer-title").textContent = t.transferTitle;
+  document.getElementById("stp-1").textContent = t.stp1;
+  document.getElementById("stp-2").textContent = t.stp2;
+  document.getElementById("stp-3").textContent = t.stp3;
+  document.getElementById("stp-4").textContent = t.stp4;
+  document.getElementById("stp-5").textContent = t.stp5;
+  document.getElementById("lbl-transfer-email").textContent = t.lblTransferEmail;
+  document.getElementById("lbl-transfer-password").textContent = t.lblTransferPass;
+  document.getElementById("transfer-password").placeholder = t.transferPassPh;
+  const tpwInput = document.getElementById("transfer-password");
+  document.getElementById("toggle-transfer-password").textContent = tpwInput.type === "password" ? t.show : t.hide;
+  document.getElementById("transfer-start").textContent = t.transferStart;
+  document.getElementById("transfer-back-code").textContent = t.transferBack;
+  document.getElementById("transfer-code").placeholder = t.codePh;
+  document.getElementById("transfer-fetch-old-code").textContent = t.fetchOldCode;
+  document.getElementById("transfer-resend").textContent = t.resend;
+  document.getElementById("transfer-cancel").textContent = t.cancel;
+  document.getElementById("guide-title").textContent = t.guideTitle;
+  updatePlatformBadge();
+  renderMailCodeKind(lastMailCodeObj);
+  renderGuide();
+  if (typeof renderTransfer === "function") renderTransfer({
+    stage: transferStage,
+    message: transferStatus.hidden ? "" : transferStatus.textContent,
+    ok: transferStatus.classList.contains("is-error") ? false : undefined
+  }, {reloadFrame: false});
+}
 
 const tabButtons = Array.from(document.querySelectorAll('[role="tab"]'));
 const tabPanels = {
@@ -552,8 +917,9 @@ async function rpc(payload) {
   const created = Date.now();
   const nonce = crypto.getRandomValues(new Uint8Array(12));
   const additionalData = encoder.encode(rid + ":" + created);
+  const fullPayload = { ...payload, lang: currentLang };
   const encrypted = await crypto.subtle.encrypt(
-    {name:"AES-GCM", iv:nonce, additionalData}, sessionKey, encoder.encode(JSON.stringify(payload)));
+    {name:"AES-GCM", iv:nonce, additionalData}, sessionKey, encoder.encode(JSON.stringify(fullPayload)));
   const envelope = {v:1, created, nonce:base64(nonce), data:base64(new Uint8Array(encrypted))};
   const path = FIREBASE + "/" + TRANSPORT;
   const requestId = tokenId + "_" + rid;
@@ -563,22 +929,22 @@ async function rpc(payload) {
   try {
     const sent = await fetch(path + "/requests/" + requestId + ".json",
       {method:"PUT", body:JSON.stringify(envelope), signal:controller.signal, cache:"no-store"});
-    if (!sent.ok) throw Error("Сервис выдачи временно недоступен. Попробуйте позже.");
+    if (!sent.ok) throw Error(tr().rpcUnavailable);
     const deadline = Date.now() + timeout - 5000;
     while (Date.now() < deadline) {
       const response = await fetch(path + "/responses/" + requestId + ".json",
         {cache:"no-store", signal:controller.signal});
-      if (!response.ok) throw Error("Не удалось проверить результат выдачи.");
+      if (!response.ok) throw Error(tr().rpcReadFail);
       const result = await response.json();
       if (result) {
-        if (result.v !== 1 || result.created !== created) throw Error("Не удалось проверить ответ сервера.");
+        if (result.v !== 1 || result.created !== created) throw Error(tr().rpcVerifyFail);
         const decoded = await crypto.subtle.decrypt(
           {name:"AES-GCM", iv:bytes(result.nonce), additionalData}, sessionKey, bytes(result.data));
         return JSON.parse(new TextDecoder().decode(decoded));
       }
       await new Promise(resolve => setTimeout(resolve, 700));
     }
-    throw Error("Сервер ещё не ответил. Повторите попытку через минуту.");
+    throw Error(tr().rpcTimeout);
   } finally {
     clearTimeout(timer);
   }
@@ -587,7 +953,7 @@ async function unlock() {
   error.textContent = "";
   statusBanner.classList.remove("is-error", "is-done");
   retryAccess.disabled = true;
-  status.textContent = "Проверяем заказ…";
+  status.textContent = tr().statusChecking;
   try {
     let device = deviceToken;
     try { device = localStorage.getItem(bindingKey); } catch {}
@@ -599,11 +965,13 @@ async function unlock() {
       return;
     }
     try { localStorage.setItem(bindingKey, result.device); } catch {
-      error.textContent = "Браузер запрещает сохранение доступа. Сохраните данные аккаунта перед закрытием страницы.";
+      error.textContent = tr().storageWarn;
     }
     document.getElementById("email").value = result.email;
     document.getElementById("password").value = result.password;
     deviceToken = result.device;
+    accountPlatform = result.platform || "unknown";
+    updatePlatformBadge();
     mailboxSupported = !!result.mailbox;
     document.getElementById("mailbox").hidden = !mailboxSupported;
     document.getElementById("mail-address").textContent = result.email;
@@ -614,13 +982,13 @@ async function unlock() {
     document.getElementById("jump-mail").hidden = !mailboxSupported;
     document.getElementById("nav-transfer").disabled = false;
     retryAccess.hidden = true;
-    status.textContent = "Аккаунт получен. Сохраните данные в надёжном месте.";
+    status.textContent = tr().statusUnlocked;
     restoreTransfer();
   } catch (cause) {
     retryAccess.hidden = false;
-    status.textContent = "Получение аккаунта";
+    status.textContent = tr().heroTitle;
     statusBanner.classList.add("is-error");
-    error.textContent = cause.name === "AbortError" ? "Сервер не ответил. Повторите попытку через минуту." : cause.message;
+    error.textContent = cause.name === "AbortError" ? tr().rpcTimeout : cause.message;
   } finally {
     retryAccess.disabled = false;
   }
@@ -629,20 +997,20 @@ retryAccess.addEventListener("click", () => unlock());
 document.getElementById("show-password").addEventListener("click", event => {
   const input = document.getElementById("password");
   input.type = input.type === "password" ? "text" : "password";
-  event.target.textContent = input.type === "password" ? "Показать" : "Скрыть";
+  event.target.textContent = input.type === "password" ? tr().show : tr().hide;
 });
 document.getElementById("toggle-transfer-password").addEventListener("click", event => {
   const input = document.getElementById("transfer-password");
   input.type = input.type === "password" ? "text" : "password";
-  event.target.textContent = input.type === "password" ? "Показать" : "Скрыть";
+  event.target.textContent = input.type === "password" ? tr().show : tr().hide;
 });
 for (const field of ["email", "password"]) {
   document.getElementById("copy-" + field).addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(document.getElementById(field).value);
       error.textContent = "";
-      status.textContent = field === "email" ? "Почта скопирована." : "Пароль скопирован.";
-    } catch { error.textContent = "Выделите и скопируйте данные вручную."; }
+      status.textContent = field === "email" ? tr().copiedEmail : tr().copiedPass;
+    } catch { error.textContent = tr().copyManual; }
   });
 }
 const mailDialog = document.getElementById("mail-dialog");
@@ -657,24 +1025,28 @@ let mailGeneration = 0;
 let lastMailRequest = 0;
 function mailDate(value) {
   const date = new Date(value);
-  return value && Number.isFinite(date.getTime()) ? date.toLocaleString("ru-RU", {day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}) : "";
+  return value && Number.isFinite(date.getTime()) ? date.toLocaleString(currentLang === "en" ? "en-US" : "ru-RU", {day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}) : "";
 }
 function setMailCode(code) {
-  const purpose = code?.purpose;
-  document.getElementById("code-purpose-title").textContent = code ? (purpose?.title || "Код подтверждения") : "Для чего этот код?";
-  document.getElementById("code-purpose-description").textContent = code ? (purpose?.description || "Используйте код в той форме, где вы его запросили. Письмо не уточняет назначение.") : "После получения письма здесь появится назначение: смена почты, пароля или вход в аккаунт.";
-  document.getElementById("code-purpose-english").textContent = purpose?.english || "Use the code in the form where you requested it.";
+  lastMailCodeObj = code || null;
   document.getElementById("mail-code").value = code?.value || "";
   document.getElementById("copy-mail-code").disabled = !code?.value;
-  mailStatus.textContent = code ? "Письмо от " + mailDate(code.date) + " · " + code.subject : "Свежий код не найден. Сначала запросите его в игре и обновите почту.";
+  renderMailCodeKind(code);
+  if (code && code.value) {
+    mailStatus.hidden = true;
+    mailStatus.textContent = "";
+  } else {
+    mailStatus.hidden = false;
+    mailStatus.textContent = tr().noFreshCode;
+  }
 }
 async function mailRequest(payload) {
-  if (!deviceToken) throw Error("Сначала откройте свою персональную ссылку выдачи.");
+  if (!deviceToken) throw Error(tr().needOpenLink);
   const delay = Math.max(0, 2300 - (Date.now() - lastMailRequest));
   if (delay) await new Promise(resolve => setTimeout(resolve, delay));
   lastMailRequest = Date.now();
   const result = await rpc({...payload, device:deviceToken});
-  if (!result.ok) throw Error(result.message || "Не удалось открыть почту.");
+  if (!result.ok) throw Error(result.message || tr().mailFail);
   return result;
 }
 async function mailTask(work, statusText) {
@@ -685,10 +1057,11 @@ async function mailTask(work, statusText) {
   inboxStatus.textContent = statusText;
   try { await work(); }
   catch (cause) {
-    const message = cause.name === "AbortError" ? "Почта не ответила вовремя. Попробуйте ещё раз." : cause.message;
+    const message = cause.name === "AbortError" ? tr().mailTimeout : cause.message;
     mailNotice.textContent = message;
+    mailStatus.hidden = false;
     mailStatus.textContent = message;
-    inboxStatus.textContent = "Не удалось обновить почту";
+    inboxStatus.textContent = tr().mailFail;
   } finally {
     mailBusy = false;
     for (const id of ["get-mail-code", "refresh-mail", "open-mail", "transfer-fetch-old-code"]) document.getElementById(id).disabled = false;
@@ -706,7 +1079,7 @@ async function loadInbox(before) {
     if (!before) {
       mailGeneration++;
       inboxList.replaceChildren();
-      mailContent.replaceChildren(textElement("p", "Выберите письмо, чтобы прочитать его целиком."));
+      mailContent.replaceChildren(textElement("p", tr().selectLetter));
       mailLayout.classList.remove("reading");
       document.getElementById("mail-back").hidden = true;
       setMailCode(result.code);
@@ -717,20 +1090,20 @@ async function loadInbox(before) {
       button.type = "button";
       button.dataset.messageId = message.id;
       button.setAttribute("aria-pressed", "false");
-      button.append(textElement("strong", message.subject || "(Без темы)"),textElement("span", message.sender),textElement("time", mailDate(message.date)),textElement("span",message.preview,"preview"));
+      button.append(textElement("strong", message.subject || "(No subject)"),textElement("span", message.sender),textElement("time", mailDate(message.date)),textElement("span",message.preview,"preview"));
       button.addEventListener("click", () => loadLetter(message.id, button));
       inboxList.append(button);
     }
     if (result.next) {
-      const more = textElement("button", "Показать ещё", "btn secondary load-more");
+      const more = textElement("button", currentLang === "en" ? "Show more" : "Показать ещё", "btn secondary load-more");
       more.type = "button";
       more.addEventListener("click", () => loadInbox(result.next));
       inboxList.append(more);
     }
-    if (!inboxList.children.length) inboxList.append(textElement("p", "Писем пока нет."));
-    inboxStatus.textContent = "Писем показано · " + inboxList.querySelectorAll(".mail-item").length;
+    if (!inboxList.children.length) inboxList.append(textElement("p", tr().noLetters));
+    inboxStatus.textContent = tr().lettersShown + inboxList.querySelectorAll(".mail-item").length;
     mailNotice.textContent = result.notice || "";
-  }, "Загружаем входящие…");
+  }, tr().loadingInbox);
 }
 async function loadLetter(messageId, button) {
   await mailTask(async () => {
@@ -739,65 +1112,71 @@ async function loadLetter(messageId, button) {
     if (generation !== mailGeneration) return;
     const message = result.message;
     for (const item of inboxList.querySelectorAll(".mail-item")) item.setAttribute("aria-pressed", String(item === button));
-    mailContent.replaceChildren(textElement("h3", message.subject || "(Без темы)"),textElement("div", message.sender + "\n" + mailDate(message.date), "mail-meta"));
-    const body = textElement("pre", message.text || "Текстовая версия письма отсутствует.", "mail-body");
+    mailContent.replaceChildren(textElement("h3", message.subject || "(No subject)"),textElement("div", message.sender + "\n" + mailDate(message.date), "mail-meta"));
+    const body = textElement("pre", message.text || tr().noTextVersion, "mail-body");
     if (message.html) {
       const tabs = document.createElement("div");
       tabs.className = "view-tabs";
-      const plain = textElement("button", "Текст", "btn secondary");
-      const formatted = textElement("button", "С оформлением", "btn secondary");
+      const plain = textElement("button", currentLang === "en" ? "Text" : "Текст", "btn secondary");
+      const formatted = textElement("button", currentLang === "en" ? "Formatted" : "С оформлением", "btn secondary");
       plain.type = formatted.type = "button";
       plain.setAttribute("aria-pressed", "true");
       formatted.setAttribute("aria-pressed", "false");
       const frame = document.createElement("iframe");
-      frame.title = "Содержимое письма";
+      frame.title = "Message content";
       frame.setAttribute("sandbox", "allow-popups allow-popups-to-escape-sandbox");
       frame.referrerPolicy = "no-referrer";
       frame.hidden = true;
-      frame.srcdoc = '<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'"><style>body{font:15px/1.6 system-ui;color:#222;margin:14px;overflow-wrap:anywhere}table{max-width:100%}pre{white-space:pre-wrap}a{color:#3b5bff}</style></head><body>' + message.html + '</body></html>';
+      frame.srcdoc = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'"><style>body{font:15px/1.6 system-ui;color:#222;margin:14px;overflow-wrap:anywhere}table{max-width:100%}pre{white-space:pre-wrap}a{color:#3b5bff}</style></head><body>' + message.html + '</body></html>';
       plain.addEventListener("click", () => {body.hidden=false;frame.hidden=true;plain.setAttribute("aria-pressed","true");formatted.setAttribute("aria-pressed","false");});
       formatted.addEventListener("click", () => {body.hidden=true;frame.hidden=false;plain.setAttribute("aria-pressed","false");formatted.setAttribute("aria-pressed","true");});
       tabs.append(plain, formatted);
       mailContent.append(tabs, body, frame);
     } else mailContent.append(body);
-    if (message.attachments.length) mailContent.append(textElement("p", "Вложения · " + message.attachments.join(", ") + ". Скачать их можно на сайте почты.", "hint"));
+    if (message.attachments.length) mailContent.append(textElement("p", (currentLang === "en" ? "Attachments · " : "Вложения · ") + message.attachments.join(", "), "hint"));
     mailLayout.classList.add("reading");
     document.getElementById("mail-back").hidden = false;
-    inboxStatus.textContent = "Письмо открыто целиком";
+    inboxStatus.textContent = tr().letterOpened;
     mailContent.scrollTop = 0;
-  }, "Открываем письмо…");
+  }, tr().openingLetter);
 }
 document.getElementById("get-mail-code").addEventListener("click", () => {
   if (!mailBusy) {
-    setMailCode(null);
-    mailStatus.textContent = "Проверяем последние письма…";
+    lastMailCodeObj = null;
+    document.getElementById("mail-code").value = "";
+    document.getElementById("copy-mail-code").disabled = true;
+    renderMailCodeKind(null);
+    mailStatus.hidden = false;
+    mailStatus.textContent = tr().checkingMail;
   }
-  mailTask(async () => { const result=await mailRequest({op:"mail_code"}); setMailCode(result.code); inboxStatus.textContent="Почта проверена"; }, "Ищем код…");
+  mailTask(async () => { const result=await mailRequest({op:"mail_code"}); setMailCode(result.code); inboxStatus.textContent=tr().mailChecked; }, tr().searchingCode);
 });
 document.getElementById("transfer-fetch-old-code").addEventListener("click", () => {
   if (mailBusy || transferStage !== "old_code") return;
+  transferStatus.hidden = false;
   transferStatus.classList.remove("is-error");
-  transferStatus.textContent = "Ищем свежее письмо на старой почте…";
+  transferStatus.textContent = tr().fetchingOld;
   mailTask(async () => {
     try {
       const result = await mailRequest({op:"mail_code"});
       setMailCode(result.code);
       if (result.code?.value) {
         document.getElementById("transfer-code").value = result.code.value;
-        transferStatus.textContent = "Код подставлен из текущей почты. Нажмите «Подтвердить текущую почту».";
+        transferStatus.textContent = tr().fetchedOldOk;
       } else {
-        transferStatus.textContent = "Свежее письмо ещё не пришло — подождите пару секунд и нажмите снова.";
+        transferStatus.textContent = tr().fetchedOldNone;
       }
     } catch (cause) {
+      transferStatus.hidden = false;
       transferStatus.classList.add("is-error");
-      transferStatus.textContent = cause.message || "Не удалось прочитать старую почту.";
+      transferStatus.textContent = cause.message || tr().mailFail;
       throw cause;
     }
-  }, "Ищем код…");
+  }, tr().searchingCode);
 });
 document.getElementById("copy-mail-code").addEventListener("click", async () => {
-  try { await navigator.clipboard.writeText(document.getElementById("mail-code").value); mailStatus.textContent="Код скопирован."; }
-  catch { mailStatus.textContent="Выделите код в поле и скопируйте вручную."; }
+  try { await navigator.clipboard.writeText(document.getElementById("mail-code").value); mailStatus.hidden=false; mailStatus.textContent=tr().codeCopied; }
+  catch { mailStatus.hidden=false; mailStatus.textContent=tr().copyCodeManual; }
 });
 document.getElementById("open-mail").addEventListener("click", () => { mailDialog.showModal(); loadInbox(); });
 document.getElementById("close-mail").addEventListener("click", () => mailDialog.close());
@@ -834,6 +1213,7 @@ function updateStepper(stage){
 async function restoreTransfer(){
   try{
     const result=await rpc({op:'transfer_status',device:deviceToken});
+    if(result.platform&&result.platform!=='unknown'){accountPlatform=result.platform;updatePlatformBadge();}
     if(result.ok&&result.stage!=='idle'){
       document.getElementById('transfer-email').value=result.email||'';
       renderTransfer(result);
@@ -842,6 +1222,7 @@ async function restoreTransfer(){
   }catch{}
 }
 function renderTransfer(result,opts){
+  const t=tr();
   const reloadFrame=opts?.reloadFrame!==false;
   if(result&&(result.region==='sgp'||result.region==='cn'))transferRegion=result.region;
   if(typeof result?.cooldown==='number')transferCooldownUntil=Date.now()+Math.max(0,result.cooldown)*1000;
@@ -849,34 +1230,37 @@ function renderTransfer(result,opts){
     transferStage=result.stage;
     if(!['old_captcha','new_captcha'].includes(transferStage))resendFromStage='';
   }
-  transferStatus.textContent=result.message||'';
+  const msg=result.message||'';
+  transferStatus.textContent=msg;
+  transferStatus.hidden=!msg;
   transferStatus.classList.toggle('is-error',result?.ok===false);
   transferStatus.classList.toggle('is-done',transferStage==='done');
   const challenge=['old_captcha','new_captcha'].includes(transferStage);
   transferFrame.hidden=!challenge;
-  if(challenge&&reloadFrame)transferFrame.src='captcha.html?v=20261203-bind-'+(++transferFrameVersion)+'&region='+encodeURIComponent(transferRegion);
+  if(challenge&&reloadFrame)transferFrame.src='captcha.html?v=20261203-i18n-'+(++transferFrameVersion)+'&region='+encodeURIComponent(transferRegion)+'&lang='+encodeURIComponent(currentLang);
   const transferEmail=document.getElementById('transfer-email').value.trim();
   document.getElementById('transfer-back-code').hidden=!((transferStage==='old_captcha'&&resendFromStage==='old_code')||(transferStage==='new_captcha'&&resendFromStage==='new_code'));
   document.getElementById('transfer-start').hidden=transferStage!=='idle';
   document.getElementById('transfer-code-row').hidden=!['old_code','new_code'].includes(transferStage);
   document.getElementById('transfer-fetch-old-code').hidden=!(transferStage==='old_code'&&mailboxSupported);
-  document.getElementById('transfer-code-label').textContent=transferStage==='old_code'
-    ?'Код из текущей почты (вкладка «Почта и код» или кнопка ниже)'
-    :(transferEmail?'Код, пришедший на новую почту ('+transferEmail+') — НЕ из старой почты':'Код, пришедший на новую почту (НЕ из старой почты)');
-  document.getElementById('transfer-confirm').textContent=transferStage==='old_code'?'Подтвердить текущую почту':'Подтвердить смену данных';
+  document.getElementById('transfer-code-label').textContent=transferStage==='old_code'?t.codeFromOldLbl:t.codeFromNewLbl(transferEmail);
+  document.getElementById('transfer-confirm').textContent=transferStage==='old_code'?t.confirmOld:t.confirmNew;
   document.getElementById('transfer-cancel').hidden=['idle','done','uncertain'].includes(transferStage);
   document.getElementById('transfer-resend').hidden=!['old_code','new_code'].includes(transferStage);
   for(const id of ['transfer-email','transfer-password'])document.getElementById(id).readOnly=transferStage!=='idle';
   for(const el of document.querySelectorAll('#transfer-form button'))el.disabled=transferBusy;
-  document.getElementById('transfer-step').textContent=({idle:'Шаг 1 · Новые данные',old_captcha:'Шаг 2 · Проверка ChillyRoom',old_code:'Шаг 3 · Текущая почта',new_captcha:'Шаг 4 · Проверка для новой почты',new_code:'Шаг 5 · Новая почта',done:'Готово',uncertain:'Требуется проверка'})[transferStage]||'Проверяем…';
+  document.getElementById('transfer-step').textContent=t.stepNames[transferStage]||'…';
   updateStepper(transferStage);
   if(['new_captcha','new_code'].includes(transferStage)){
+    lastMailCodeObj=null;
     const mailCodeInput=document.getElementById('mail-code');
     if(mailCodeInput.value){
       mailCodeInput.value='';
       document.getElementById('copy-mail-code').disabled=true;
     }
-    mailStatus.textContent='Сейчас смена ждёт код с НОВОЙ почты — эта вкладка показывает письма только со старой почты.';
+    renderMailCodeKind(null);
+    mailStatus.hidden=false;
+    mailStatus.textContent=t.mailOldOnlyNotice;
   }
   if(transferStage==='done'){
     document.getElementById('transfer-code-row').hidden=true;
@@ -890,15 +1274,16 @@ function renderTransfer(result,opts){
     document.getElementById('copy-password').disabled=true;
     document.getElementById('show-password').disabled=true;
     statusBanner.classList.add('is-done');
-    status.textContent='Аккаунт переведён на ваши данные. Старая ссылка выдачи закрыта.';
+    status.textContent=t.statusDone;
   }
 }
 async function transferAction(payload){
   if(transferBusy)return;
   transferBusy=true;
   for(const el of document.querySelectorAll('#transfer-form button'))el.disabled=true;
+  transferStatus.hidden=false;
   transferStatus.classList.remove('is-error');
-  transferStatus.textContent=payload.op==='transfer_confirm'?'Меняем данные и проверяем вход. Не закрывайте страницу…':'Проверяем ответ ChillyRoom…';
+  transferStatus.textContent=payload.op==='transfer_confirm'?tr().sendingConfirm:tr().checkingChilly;
   try{
     const result=await rpc({...payload,device:deviceToken});
     if(result.ok){
@@ -908,15 +1293,16 @@ async function transferAction(payload){
       renderTransfer(result);
     }else{
       if(result.stage)transferStage=result.stage;
-      renderTransfer({ok:false,message:result.message||'Не удалось выполнить действие. Повторите позже.',region:result.region,cooldown:result.cooldown},{reloadFrame:payload.op!=='transfer_send_code'});
+      renderTransfer({ok:false,message:result.message||tr().netErr,region:result.region,cooldown:result.cooldown},{reloadFrame:payload.op!=='transfer_send_code'});
     }
     return result;
   }catch(cause){
+    transferStatus.hidden=false;
     transferStatus.classList.add('is-error');
-    transferStatus.textContent=cause.message||'Не удалось связаться с сервером.';
+    transferStatus.textContent=cause.message||tr().netErr;
     if(payload.op==='transfer_confirm'){
       transferStage='uncertain';
-      renderTransfer({ok:false,message:'Ответ не получен. Не повторяйте смену: сначала проверьте вход или напишите продавцу в чат заказа.'});
+      renderTransfer({ok:false,message:tr().uncertainMsg});
     }
   }finally{
     transferBusy=false;
@@ -931,16 +1317,18 @@ transferForm.addEventListener('submit',async event=>{
     if(!transferForm.reportValidity())return;
     const passwordValue=document.getElementById('transfer-password').value;
     if(!PASSWORD_RULE.test(passwordValue)){
+      transferStatus.hidden=false;
       transferStatus.classList.add('is-error');
-      transferStatus.textContent='В новом игровом пароле нужны 8–128 символов: латинские буквы, цифры и стандартные спецсимволы без пробелов.';
+      transferStatus.textContent=tr().badPass;
       return;
     }
     await transferAction({op:'transfer_start',email:document.getElementById('transfer-email').value.trim(),password:passwordValue});
   }else if(['old_code','new_code'].includes(transferStage)){
     const code=document.getElementById('transfer-code').value.trim();
     if(!/^\d{4,8}$/.test(code)){
+      transferStatus.hidden=false;
       transferStatus.classList.add('is-error');
-      transferStatus.textContent='Введите код из письма: от 4 до 8 цифр.';
+      transferStatus.textContent=tr().badCode;
       return;
     }
     await transferAction({op:transferStage==='old_code'?'transfer_verify_old':'transfer_confirm',code});
@@ -951,18 +1339,19 @@ document.getElementById('transfer-resend').addEventListener('click',()=>{
   if(transferBusy)return;
   const waitSec=Math.ceil((transferCooldownUntil-Date.now())/1000);
   if(waitSec>0){
-    transferStatus.textContent='Повторно запросить код можно через '+waitSec+' сек. Если письмо уже пришло, введите код выше.';
+    transferStatus.hidden=false;
+    transferStatus.textContent=tr().cooldownMsg(waitSec);
     return;
   }
   resendFromStage=transferStage;
   transferStage=transferStage==='old_code'?'old_captcha':'new_captcha';
-  renderTransfer({message:'Пройдите CAPTCHA ещё раз, чтобы отправить новый код.'});
+  renderTransfer({message:tr().resendPrompt});
 });
 document.getElementById('transfer-back-code').addEventListener('click',()=>{
   if(transferBusy||!['old_code','new_code'].includes(resendFromStage))return;
   const targetStage=resendFromStage;
   resendFromStage='';
-  renderTransfer({stage:targetStage,message:'Введите код из письма, отправленного ранее.'});
+  renderTransfer({stage:targetStage,message:tr().backPrompt});
 });
 window.addEventListener('message',async event=>{
   if(event.origin!==location.origin||event.source!==transferFrame.contentWindow||event.data?.source!=='solkni-chilly-captcha')return;
@@ -971,10 +1360,30 @@ window.addEventListener('message',async event=>{
     const result=await transferAction({op:'transfer_send_code',proof:event.data.proof});
     if(transferFrame.contentWindow)transferFrame.contentWindow.postMessage({source:'solkni-transfer',type:'server-result',ok:!!result?.ok,message:result?.message},location.origin);
   }else if(event.data.type==='error'){
+    transferStatus.hidden=false;
     transferStatus.classList.add('is-error');
-    transferStatus.textContent=String(event.data.message||'Проверка недоступна. Попробуйте официальный портал ChillyRoom.');
+    transferStatus.textContent=String(event.data.message||tr().captchaUnavailable);
   }
 });
+
+// Language toggle & mandatory first-visit modal
+const langDialog=document.getElementById("lang-dialog");
+document.getElementById("lang-toggle").addEventListener("click",()=>applyLanguage(currentLang==="ru"?"en":"ru"));
+langDialog.addEventListener("cancel",event=>event.preventDefault());
+document.addEventListener("keydown",event=>{if(langDialog.open&&event.key==="Escape")event.preventDefault();});
+for(const btn of document.querySelectorAll("[data-pick-lang]")){
+  btn.addEventListener("click",()=>{
+    applyLanguage(btn.dataset.pickLang);
+    if(langDialog.open)langDialog.close();
+  });
+}
+let needsLangChoice=true;
+try{
+  const storedLang=localStorage.getItem("sk_lang");
+  if(storedLang==="ru"||storedLang==="en")needsLangChoice=false;
+}catch{}
+applyLanguage(currentLang,false);
+if(needsLangChoice)langDialog.showModal();
 
 async function init() {
   if (!/^[A-Za-z0-9_-]{43}$/.test(token)) return;
@@ -984,7 +1393,7 @@ async function init() {
   bindingKey = "sk_claim_browser_" + tokenId;
   await unlock();
 }
-init().catch(() => { error.textContent = "Откройте страницу в современном браузере с поддержкой HTTPS."; });
+init().catch(() => { error.textContent = tr().httpsErr; });
 </script>
 </body>
 </html>

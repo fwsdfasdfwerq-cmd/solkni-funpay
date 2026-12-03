@@ -12,11 +12,24 @@ const retryButton=document.getElementById('captcha-retry');
 const fallback=document.getElementById('captcha-fallback');
 const parentOrigin=location.origin;
 const params=new URLSearchParams(location.search);
+const uiLang=params.get('lang')==='en'?'en':'ru';
+const isEn=uiLang==='en';
 const mode=params.get('mode')==='popup'?'popup':'embed';
 const region=params.get('region')==='sgp'?'sgp':'cn';
+if(isEn){
+  document.documentElement.lang='en';
+  document.title='SolKni · Verification';
+  document.querySelector('h1').textContent='Verify you are human';
+  document.querySelector('body>p').textContent='Click "Click to verify" below and complete the challenge. ChillyRoom will then send the code to your email.';
+  statusElement.textContent='Loading CAPTCHA…';
+  button.textContent='Open verification';
+  retryButton.textContent='Try again';
+  fallback.textContent='Show verification in popup';
+  document.querySelector('body>p:last-of-type a').textContent='Open official ChillyRoom portal';
+}
 let readyTimer;
 function send(value){if(parent!==window)parent.postMessage({source:'solkni-chilly-captcha',...value},parentOrigin);}
-function reloadFrame(nextMode){const url=new URL(location.href);url.searchParams.set('mode',nextMode);url.searchParams.set('region',region);url.searchParams.set('retry',Date.now());location.replace(url);}
+function reloadFrame(nextMode){const url=new URL(location.href);url.searchParams.set('mode',nextMode);url.searchParams.set('region',region);url.searchParams.set('lang',uiLang);url.searchParams.set('retry',Date.now());location.replace(url);}
 function fail(message){clearInterval(readyTimer);statusElement.textContent=message;button.disabled=true;retryButton.hidden=false;fallback.hidden=mode==='popup';send({type:'error',message});}
 fallback.addEventListener('click',()=>reloadFrame('popup'));
 retryButton.addEventListener('click',()=>reloadFrame(mode));
@@ -24,25 +37,25 @@ button.hidden=mode!=='popup';
 window.AliyunCaptchaConfig={region,prefix:'1fmgn7'};
 const script=document.createElement('script');
 script.src='https://o.alicdn.com/captcha-frontend/aliyunCaptcha/AliyunCaptcha.js';
-script.onerror=()=>fail('Не удалось загрузить проверку. Отключите блокировщик для этой страницы или попробуйте другой браузер.');
+script.onerror=()=>fail(isEn?'Could not load verification. Disable blockers or try another browser.':'Не удалось загрузить проверку. Отключите блокировщик для этой страницы или попробуйте другой браузер.');
 script.onload=()=>{
- if(typeof window.initAliyunCaptcha!=='function')return fail('Сервис проверки не запустился. Попробуйте позже.');
+ if(typeof window.initAliyunCaptcha!=='function')return fail(isEn?'Verification service failed to start. Please try later.':'Сервис проверки не запустился. Попробуйте позже.');
  window.initAliyunCaptcha({SceneId:'1b9rd9mm',prefix:'1fmgn7',region,mode,element:'#captcha-element',button:'#captcha-start',language:'en',captchaLogoImg:'https://pages.chillyroom.com/logo_small.png',rem:Math.min(1,Math.max(.6,(window.innerWidth-20)/360)),slideStyle:{width:Math.min(360,Math.max(260,Math.floor(window.innerWidth-40))),height:40},
   getInstance:()=>{
     button.disabled=false;
-    if(mode==='popup'){statusElement.textContent='Нажмите «Открыть проверку» и выполните задание.';send({type:'ready'});return;}
+    if(mode==='popup'){statusElement.textContent=isEn?'Click "Open verification" and complete the challenge.':'Нажмите «Открыть проверку» и выполните задание.';send({type:'ready'});return;}
     const deadline=Date.now()+15000;
     readyTimer=setInterval(()=>{
       const widget=document.getElementById('aliyunCaptcha-checkbox-wrapper')||document.getElementById('captcha-element').firstElementChild;
-      if(widget&&widget.getBoundingClientRect().height>0){clearInterval(readyTimer);statusElement.textContent='Нажмите «Click to verify» в блоке выше и выполните задание.';send({type:'ready'});}
-      else if(Date.now()>deadline)fail('Встроенная проверка не появилась. Нажмите «Показать проверку в окне».');
+      if(widget&&widget.getBoundingClientRect().height>0){clearInterval(readyTimer);statusElement.textContent=isEn?'Click "Click to verify" above and complete the challenge.':'Нажмите «Click to verify» в блоке выше и выполните задание.';send({type:'ready'});}
+      else if(Date.now()>deadline)fail(isEn?'Embedded challenge did not appear. Click "Show verification in popup".':'Встроенная проверка не появилась. Нажмите «Показать проверку в окне».');
     },200);
   },
-  success:proof=>{clearInterval(readyTimer);button.disabled=true;retryButton.hidden=true;statusElement.textContent='Проверка выполнена. Отправляем результат в ChillyRoom…';send({type:'proof',proof});},
-  fail:()=>{statusElement.textContent='Проверка не пройдена. Повторите задание.';send({type:'challenge-failed'});},
-  onError:info=>fail('ChillyRoom не смог загрузить проверку: '+String(info?.code||'ошибка сети')+'. Попробуйте показать её в окне.')
+  success:proof=>{clearInterval(readyTimer);button.disabled=true;retryButton.hidden=true;statusElement.textContent=isEn?'Verified. Sending proof to ChillyRoom…':'Проверка выполнена. Отправляем результат в ChillyRoom…';send({type:'proof',proof});},
+  fail:()=>{statusElement.textContent=isEn?'Verification not passed. Please try again.':'Проверка не пройдена. Повторите задание.';send({type:'challenge-failed'});},
+  onError:info=>fail((isEn?'ChillyRoom could not load CAPTCHA: ':'ChillyRoom не смог загрузить проверку: ')+String(info?.code||(isEn?'network error':'ошибка сети'))+(isEn?'. Try popup mode.':'. Попробуйте показать её в окне.'))
  });
 };
 document.head.append(script);
-window.addEventListener('message',event=>{if(event.origin!==parentOrigin||event.source!==parent||event.data?.source!=='solkni-transfer')return;if(event.data.type==='server-result'){const ok=!!event.data.ok;statusElement.textContent=ok?'ChillyRoom принял проверку. Код отправлен на почту.':String(event.data.message||'ChillyRoom отклонил проверку. Повторите её.');retryButton.hidden=ok;send({type:'result-shown',ok});}});
+window.addEventListener('message',event=>{if(event.origin!==parentOrigin||event.source!==parent||event.data?.source!=='solkni-transfer')return;if(event.data.type==='server-result'){const ok=!!event.data.ok;statusElement.textContent=ok?(isEn?'ChillyRoom accepted the verification. Code sent to email.':'ChillyRoom принял проверку. Код отправлен на почту.'):String(event.data.message||(isEn?'ChillyRoom rejected verification. Please try again.':'ChillyRoom отклонил проверку. Повторите её.'));retryButton.hidden=ok;send({type:'result-shown',ok});}});
 </script></body></html>
