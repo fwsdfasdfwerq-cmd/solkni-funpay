@@ -1074,6 +1074,8 @@ function bytes(value) {
 function hex(buffer) {
   return Array.from(new Uint8Array(buffer), value => value.toString(16).padStart(2, "0")).join("");
 }
+class ClaimNetworkError extends Error {}
+
 function claimTransport(signal) {
   let preferred = 0;
   return async (path, options = {}) => {
@@ -1099,7 +1101,7 @@ function claimTransport(signal) {
         signal.removeEventListener("abort", cancel);
       }
     }
-    throw Error(tr().rpcNetwork);
+    throw new ClaimNetworkError(tr().rpcNetwork);
   };
 }
 async function rpc(payload) {
@@ -1113,19 +1115,40 @@ async function rpc(payload) {
   const envelope = {v:1, created, nonce:base64(nonce), data:base64(new Uint8Array(encrypted))};
   const requestId = tokenId + "_" + rid;
   const controller = new AbortController();
-  const timeout=payload.op?.startsWith("transfer_")?90000:35000;
+  const isTransfer = payload.op?.startsWith("transfer_");
+  const isTransferWrite = isTransfer && payload.op !== "transfer_status";
+  const timeout = isTransfer ? 90000 : 35000;
+  const deadline = Date.now() + timeout;
   const timer = setTimeout(() => controller.abort(), timeout);
   try {
     // Keep the request ID and encrypted body identical when switching hosts.
     const transport = claimTransport(controller.signal);
-    const sent = await transport("/requests/" + requestId + ".json",
-      {method:"PUT", body:JSON.stringify(envelope)});
-    if (!sent.ok) throw Error(tr().rpcUnavailable);
-    const deadline = Date.now() + timeout - 5000;
-    while (Date.now() < deadline) {
-      const response = await transport("/responses/" + requestId + ".json");
-      if (!response.ok) throw Error(tr().rpcReadFail);
-      const result = await response.json();
+    let receivedResponse = false;
+    let networkError;
+    try {
+      const sent = await transport("/requests/" + requestId + ".json",
+        {method:"PUT", body:JSON.stringify(envelope)});
+      if (!sent.ok) throw Error(tr().rpcUnavailable);
+    } catch (cause) {
+      if (!isTransferWrite || !(cause instanceof ClaimNetworkError)) throw cause;
+      // The write may have arrived even when the browser did not see its response.
+      // Poll the original receipt before asking the buyer to take any action.
+      networkError = cause;
+    }
+    while (Date.now() < deadline - 1000) {
+      let result;
+      try {
+        const response = await transport("/responses/" + requestId + ".json");
+        if (!response.ok) throw Error(tr().rpcReadFail);
+        result = await response.json();
+        receivedResponse = true;
+      } catch (cause) {
+        if (controller.signal.aborted) break;
+        if (!isTransfer || (!(cause instanceof ClaimNetworkError) && !(cause instanceof TypeError))) throw cause;
+        networkError = new ClaimNetworkError(tr().rpcNetwork);
+        await new Promise(resolve => setTimeout(resolve, 1500));
+        continue;
+      }
       if (result) {
         if (result.v !== 1 || result.created !== created) throw Error(tr().rpcVerifyFail);
         const decoded = await crypto.subtle.decrypt(
@@ -1134,6 +1157,7 @@ async function rpc(payload) {
       }
       await new Promise(resolve => setTimeout(resolve, 700));
     }
+    if (networkError && !receivedResponse) throw networkError;
     throw Error(tr().rpcTimeout);
   } finally {
     clearTimeout(timer);
