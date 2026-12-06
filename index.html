@@ -516,7 +516,10 @@ body.tour-lock{overflow:hidden}
 
 <script>
 "use strict";
-const FIREBASE = "https://myproj-37ea2-default-rtdb.firebaseio.com";
+const FIREBASE_HOSTS = [
+  "https://myproj-37ea2-default-rtdb.firebaseio.com",
+  "https://myproj-37ea2-default-rtdb.us-central1.firebasedatabase.app",
+];
 const TRANSPORT = "_claim_rpc_v1";
 const root = document.documentElement;
 try { if (localStorage.getItem("sk_theme") === "light") root.dataset.theme = "light"; } catch {}
@@ -616,6 +619,7 @@ const I18N = {
     rpcUnavailable: "Сервис выдачи временно недоступен. Попробуйте позже.",
     rpcReadFail: "Не удалось проверить результат выдачи.",
     rpcVerifyFail: "Не удалось проверить ответ сервера.",
+    rpcNetwork: "Браузер не смог подключиться к сервису выдачи. Откройте эту же ссылку в Safari или Chrome вне приложения либо переключите сеть и повторите попытку.",
     rpcTimeout: "Сервер ещё не ответил. Повторите попытку через минуту.",
     needOpenLink: "Сначала откройте свою персональную ссылку выдачи.",
     tourSubhead: "Мини-обучение по вкладкам",
@@ -736,6 +740,7 @@ const I18N = {
     rpcUnavailable: "Delivery service temporarily unavailable. Please try later.",
     rpcReadFail: "Could not read delivery result.",
     rpcVerifyFail: "Could not verify server response.",
+    rpcNetwork: "Your browser could not connect to the delivery service. Open the same link in Safari or Chrome outside this app, or switch networks and retry.",
     rpcTimeout: "Server did not respond in time. Try again in a minute.",
     needOpenLink: "Open your personal delivery link first.",
     tourSubhead: "Quick tab guide",
@@ -1069,6 +1074,34 @@ function bytes(value) {
 function hex(buffer) {
   return Array.from(new Uint8Array(buffer), value => value.toString(16).padStart(2, "0")).join("");
 }
+function claimTransport(signal) {
+  let preferred = 0;
+  return async (path, options = {}) => {
+    for (const index of [preferred, 1 - preferred]) {
+      if (signal.aborted) throw signal.reason || new DOMException("Aborted", "AbortError");
+      const attempt = new AbortController();
+      const cancel = () => attempt.abort();
+      signal.addEventListener("abort", cancel, {once:true});
+      const timer = setTimeout(cancel, 5000);
+      try {
+        const response = await fetch(FIREBASE_HOSTS[index] + "/" + TRANSPORT + path, {
+          ...options, signal:attempt.signal, cache:"no-store",
+        });
+        if (response.status < 500) {
+          preferred = index;
+          return response;
+        }
+      } catch (cause) {
+        if (signal.aborted) throw signal.reason || cause;
+        if (!(cause instanceof TypeError) && cause.name !== "AbortError") throw cause;
+      } finally {
+        clearTimeout(timer);
+        signal.removeEventListener("abort", cancel);
+      }
+    }
+    throw Error(tr().rpcNetwork);
+  };
+}
 async function rpc(payload) {
   const rid = hex(crypto.getRandomValues(new Uint8Array(16)));
   const created = Date.now();
@@ -1078,19 +1111,19 @@ async function rpc(payload) {
   const encrypted = await crypto.subtle.encrypt(
     {name:"AES-GCM", iv:nonce, additionalData}, sessionKey, encoder.encode(JSON.stringify(fullPayload)));
   const envelope = {v:1, created, nonce:base64(nonce), data:base64(new Uint8Array(encrypted))};
-  const path = FIREBASE + "/" + TRANSPORT;
   const requestId = tokenId + "_" + rid;
   const controller = new AbortController();
   const timeout=payload.op?.startsWith("transfer_")?90000:35000;
   const timer = setTimeout(() => controller.abort(), timeout);
   try {
-    const sent = await fetch(path + "/requests/" + requestId + ".json",
-      {method:"PUT", body:JSON.stringify(envelope), signal:controller.signal, cache:"no-store"});
+    // Keep the request ID and encrypted body identical when switching hosts.
+    const transport = claimTransport(controller.signal);
+    const sent = await transport("/requests/" + requestId + ".json",
+      {method:"PUT", body:JSON.stringify(envelope)});
     if (!sent.ok) throw Error(tr().rpcUnavailable);
     const deadline = Date.now() + timeout - 5000;
     while (Date.now() < deadline) {
-      const response = await fetch(path + "/responses/" + requestId + ".json",
-        {cache:"no-store", signal:controller.signal});
+      const response = await transport("/responses/" + requestId + ".json");
       if (!response.ok) throw Error(tr().rpcReadFail);
       const result = await response.json();
       if (result) {
