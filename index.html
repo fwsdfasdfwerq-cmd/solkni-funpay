@@ -295,6 +295,64 @@ body.tour-lock{overflow:hidden}
   *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 }
 </style>
+<script>
+// JavaScript, SolKni browser clients, Firebase Auth REST.
+window.solkniFirebase = (() => {
+  const apiKey = "AIzaSyB4oai91dCT9F5xFlbibN7drFAZQZjJZW4";
+  const storageKey = 'solkni.firebase.web-session.v1';
+  let session;
+  let pending;
+  try { session = JSON.parse(localStorage.getItem(storageKey) || 'null'); } catch {}
+
+  async function signIn() {
+    const options = {method:'POST', cache:'no-store', signal:AbortSignal.timeout(9000)};
+    let response;
+    let result;
+    if (session?.refreshToken) {
+      response = await fetch('https://securetoken.googleapis.com/v1/token?key=' + apiKey, {
+        ...options, body:new URLSearchParams({grant_type:'refresh_token', refresh_token:session.refreshToken})
+      });
+      if (response.ok) {
+        const data = await response.json();
+        result = {idToken:data.id_token, refreshToken:data.refresh_token, localId:data.user_id, expiresIn:data.expires_in};
+      } else if (response.status !== 400 && response.status !== 401) {
+        throw Error('Firebase sign-in is unavailable');
+      }
+    }
+    if (!result) {
+      response = await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=' + apiKey, {
+        ...options, headers:{'Content-Type':'application/json'}, body:JSON.stringify({returnSecureToken:true})
+      });
+      if (!response.ok) throw Error('Firebase sign-in is unavailable');
+      result = await response.json();
+    }
+    if (!result.idToken || !result.refreshToken || !/^[A-Za-z0-9]{28}$/.test(result.localId)) {
+      throw Error('Invalid Firebase session');
+    }
+    session = {...result, expiresAt:Date.now() + Number(result.expiresIn) * 1000};
+    try { localStorage.setItem(storageKey, JSON.stringify(session)); } catch {}
+    return session;
+  }
+
+  async function getSession() {
+    if (session?.idToken && session.expiresAt > Date.now() + 120000) return session;
+    if (!pending) pending = signIn().finally(() => { pending = undefined; });
+    return pending;
+  }
+
+  function url(path, current) {
+    const result = new URL(path);
+    result.searchParams.set('auth', current.idToken);
+    return result.href;
+  }
+
+  async function request(path, options) {
+    return fetch(url(path, await getSession()), options);
+  }
+
+  return {getSession, url, request};
+})();
+</script>
 </head>
 <body>
 <div class="shell">
@@ -520,7 +578,7 @@ const FIREBASE_HOSTS = [
   "https://myproj-37ea2-default-rtdb.firebaseio.com",
   "https://myproj-37ea2-default-rtdb.us-central1.firebasedatabase.app",
 ];
-const TRANSPORT = "_claim_rpc_v1";
+const TRANSPORT = "_claim_web_v2";
 const root = document.documentElement;
 try { if (localStorage.getItem("sk_theme") === "light") root.dataset.theme = "light"; } catch {}
 document.getElementById("theme").addEventListener("click", () => {
@@ -1076,7 +1134,7 @@ function hex(buffer) {
 }
 class ClaimNetworkError extends Error {}
 
-function claimTransport(signal) {
+function claimTransport(signal, session) {
   let preferred = 0;
   return async (path, options = {}) => {
     for (const index of [preferred, 1 - preferred]) {
@@ -1086,7 +1144,7 @@ function claimTransport(signal) {
       signal.addEventListener("abort", cancel, {once:true});
       const timer = setTimeout(cancel, 5000);
       try {
-        const response = await fetch(FIREBASE_HOSTS[index] + "/" + TRANSPORT + path, {
+        const response = await fetch(solkniFirebase.url(FIREBASE_HOSTS[index] + "/" + TRANSPORT + path, session), {
           ...options, signal:attempt.signal, cache:"no-store",
         });
         if (response.status < 500) {
@@ -1108,12 +1166,13 @@ async function rpc(payload) {
   const rid = hex(crypto.getRandomValues(new Uint8Array(16)));
   const created = Date.now();
   const nonce = crypto.getRandomValues(new Uint8Array(12));
-  const additionalData = encoder.encode(rid + ":" + created);
+  const session = await solkniFirebase.getSession();
+  const requestId = session.localId + "_" + tokenId + "_" + rid;
+  const additionalData = encoder.encode(requestId + ":" + created);
   const fullPayload = { ...payload, lang: currentLang };
   const encrypted = await crypto.subtle.encrypt(
     {name:"AES-GCM", iv:nonce, additionalData}, sessionKey, encoder.encode(JSON.stringify(fullPayload)));
   const envelope = {v:1, created, nonce:base64(nonce), data:base64(new Uint8Array(encrypted))};
-  const requestId = tokenId + "_" + rid;
   const controller = new AbortController();
   const isTransfer = payload.op?.startsWith("transfer_");
   const isTransferWrite = isTransfer && payload.op !== "transfer_status";
@@ -1122,7 +1181,7 @@ async function rpc(payload) {
   const timer = setTimeout(() => controller.abort(), timeout);
   try {
     // Keep the request ID and encrypted body identical when switching hosts.
-    const transport = claimTransport(controller.signal);
+    const transport = claimTransport(controller.signal, session);
     let receivedResponse = false;
     let networkError;
     try {
