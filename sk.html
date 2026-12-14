@@ -1,0 +1,1785 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<title>SolKni Аккаунт Account</title>
+<link rel="icon" href="./favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="64x64" href="./favicon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<meta property="og:title" content="SolKni Аккаунт Account">
+<meta property="og:image" content="https://fwsdfasdfwerq-cmd.github.io/solkni-funpay/site-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap">
+<style>
+:root,[data-theme="dark"]{
+  --bg:#0b0d14;--sheet:#0f121b;--card:#11141c;--raised:#1a1e28;--slot:#151923;
+  --ol:rgba(238,240,245,.14);--shc:rgba(0,0,0,.45);--line:rgba(238,240,245,.08);--line-2:rgba(238,240,245,.13);
+  --fg:#eef0f5;--fg-2:#a3a9b8;--fg-3:#7a8296;
+  --blue:#4b6bff;--blue-2:#6c87ff;--on-blue:#ffffff;--blue-soft:rgba(75,107,255,.14);
+  --yellow:#f5c430;--on-yellow:#11141c;--yellow-soft:rgba(245,196,48,.14);
+  --step-accent:#f5c430;--step-on-accent:#11141c;
+  --pos:#4cc38a;--pos-soft:rgba(76,195,138,.13);
+  --neg:#e5484d;--neg-soft:rgba(229,72,77,.14);
+  --overlay:rgba(5,7,12,.78);
+  --inset:inset 0 1px 0 rgba(255,255,255,.08);
+  --sh-float:0 16px 40px rgba(0,0,0,.48);
+  color-scheme:dark;
+}
+[data-theme="light"]{
+  --bg:#f5f7fa;--sheet:#eef1f6;--card:#ffffff;--raised:#eceff4;--slot:#f2f4f8;
+  --ol:rgba(17,24,39,.14);--shc:rgba(17,24,39,.08);--line:rgba(17,24,39,.08);--line-2:rgba(17,24,39,.13);
+  --fg:#111827;--fg-2:#4b5565;--fg-3:#6b7487;
+  --blue:#2f4ae0;--blue-2:#253ec4;--on-blue:#ffffff;--blue-soft:#e8edff;
+  --yellow:#f5c430;--on-yellow:#111827;--yellow-soft:#fef5d4;
+  --step-accent:#f5c430;--step-on-accent:#111827;
+  --pos:#16a34a;--pos-soft:#e6f7ee;
+  --neg:#dc2626;--neg-soft:#fdecec;
+  --overlay:rgba(17,24,39,.56);
+  --inset:inset 0 1px 0 rgba(255,255,255,.7);
+  --sh-float:0 12px 32px rgba(17,24,39,.12);
+  color-scheme:light;
+}
+:root{
+  --bd:1px solid var(--ol);--sh:0 1px 2px var(--shc);--sh-lg:0 8px 24px var(--shc);--sh-sm:0 1px 2px var(--shc);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --display:'Unbounded','Golos Text',system-ui,sans-serif;
+  --font:'Golos Text',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --r-tag:6px;--r-ctrl:10px;--r-card:16px;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100dvh;background:var(--bg);color:var(--fg);font:400 15px/1.55 var(--font);font-variant-numeric:tabular-nums;overflow-x:clip}
+.shell{width:min(100%,920px);margin:0 auto;padding:20px 20px 40px}
+
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 0 12px}
+.brand-group{display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-width:0}
+.top-controls{display:flex;align-items:center;gap:8px;flex:none}
+.brand{display:flex;align-items:center;gap:10px;font:600 18px/1 var(--display);color:var(--fg);text-decoration:none}
+.mark,.icon-btn{display:grid;place-items:center;width:40px;height:40px;flex:none;border:var(--bd);border-radius:var(--r-ctrl);box-shadow:var(--inset),var(--sh-sm)}
+.mark{position:relative;overflow:hidden;padding:0;background:transparent;transition:border-color .16s var(--ease),transform .16s var(--ease)}
+.mark:hover{border-color:var(--yellow)}
+.mark::after{content:"";position:absolute;inset:-20% -60%;background:linear-gradient(112deg,transparent 36%,rgba(255,255,255,.38) 50%,transparent 64%);transform:translateX(-125%);pointer-events:none;transition:transform .48s var(--ease)}
+.mark:hover::after{transform:translateX(125%)}
+.mark img{width:100%;height:100%;object-fit:cover;display:block}
+.icon-btn{background:var(--card);color:var(--fg-2);cursor:pointer;transition:background-color .14s var(--ease),border-color .14s var(--ease),color .14s var(--ease),transform .14s var(--ease)}
+.icon-btn:hover{background:var(--raised);color:var(--fg);border-color:var(--line-2)}
+.icon-btn:active{transform:scale(.97)}
+.lang-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 12px;border:var(--bd);border-radius:var(--r-ctrl);background:var(--card);color:var(--fg);font:500 13px/1 var(--font);box-shadow:var(--inset),var(--sh-sm);cursor:pointer;transition:background-color .14s var(--ease),border-color .14s var(--ease),transform .14s var(--ease)}
+.lang-btn:hover{background:var(--raised);border-color:var(--line-2)}
+.lang-btn:active{transform:scale(.97)}
+.platform-tag{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid var(--line-2);border-radius:var(--r-tag);background:var(--slot);color:var(--fg-2);font-size:13px;font-weight:500}
+.platform-tag[hidden]{display:none}
+svg{width:18px;height:18px;flex:none}
+.icon-sm{width:16px;height:16px}
+
+.tabs-bar{position:sticky;top:0;z-index:20;background:var(--bg);padding:8px 0 12px;border-bottom:1px solid var(--line)}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tab-btn{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:var(--r-ctrl);background:var(--card);color:var(--fg-2);font:500 14px/1.2 var(--font);cursor:pointer;text-align:center;box-shadow:var(--inset);transition:background-color .15s var(--ease),color .15s var(--ease),border-color .15s var(--ease),transform .14s var(--ease)}
+.tab-btn::after{content:"";position:absolute;inset:-20% -50%;background:linear-gradient(112deg,transparent 36%,rgba(255,255,255,.26) 50%,transparent 64%);transform:translateX(-135%);pointer-events:none;transition:transform .48s var(--ease)}
+.tab-btn:hover:not(:disabled){background:var(--raised);color:var(--fg);border-color:var(--line-2)}
+.tab-btn:hover:not(:disabled)::after{transform:translateX(135%)}
+.tab-btn:active:not(:disabled){transform:scale(.98)}
+.tab-btn[aria-selected="true"]{background:var(--yellow);color:var(--on-yellow);border-color:transparent;font-weight:600;box-shadow:none}
+.tab-btn:disabled{opacity:.42;cursor:not-allowed;box-shadow:none}
+.tab-btn.is-tour-target{opacity:1!important;background:var(--raised);color:var(--fg);border-color:var(--yellow)}
+.tab-btn[aria-selected="true"].is-tour-target{background:var(--yellow);color:var(--on-yellow)}
+.tab-badge{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:var(--r-tag);background:var(--raised);color:var(--fg);font-size:11px;font-weight:600}
+.tab-btn[aria-selected="true"] .tab-badge{background:var(--on-yellow);color:var(--yellow)}
+
+.hero{position:relative;display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:16px;padding:20px 24px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--card);color:var(--fg);box-shadow:var(--inset)}
+.hero-copy{position:relative;z-index:1;min-width:0;max-width:58ch}
+.hero h1{font-family:var(--display);font-weight:500;font-size:clamp(20px,3.2vw,24px);line-height:1.25;margin:0;color:var(--fg)}
+.hero p{margin:8px 0 0;color:var(--fg-2);font-size:14px;line-height:1.5}
+.hero-art{display:none}
+
+.main{margin-top:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--inset);padding:clamp(16px,3.5vw,24px)}
+.panel:not([hidden]){animation:panelSwap .22s var(--ease) both}
+.panel[hidden]{display:none!important}
+[hidden]{display:none!important}
+
+h2{font-family:var(--display);font-weight:600;font-size:clamp(16px,3vw,20px);line-height:1.25;margin:0}
+h3{font-family:var(--display);font-weight:600;font-size:15px;line-height:1.3;margin:0}
+p{margin:8px 0 0;color:var(--fg-2);max-width:65ch}
+
+.status-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border:1px solid var(--line-2);border-radius:var(--r-ctrl);background:var(--slot)}
+.status-banner p{margin:0;color:var(--fg);font-weight:500}
+.status-banner.is-done{border-color:var(--pos);background:var(--pos-soft)}
+.status-banner.is-error{border-color:var(--neg);background:var(--neg-soft)}
+#error{margin:12px 0 0;color:var(--neg);font-weight:600}
+#error:empty{display:none}
+
+.cred-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+.cred-box{padding:14px;border:1px solid var(--line-2);border-radius:var(--r-ctrl);background:var(--slot)}
+.cred-box label{margin-top:0}
+.input-row{display:flex;gap:8px;align-items:stretch;margin-top:8px}
+.input-row input{margin-top:0;flex:1;min-width:0}
+
+label{display:block;margin-top:16px;font-weight:600;color:var(--fg);font-size:14px}
+input{width:100%;min-height:48px;margin-top:8px;padding:10px 12px;border:var(--bd);border-radius:var(--r-ctrl);background:var(--bg);color:var(--fg);font:inherit;transition:border-color .12s var(--ease)}
+input:read-only{opacity:.92}
+
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;border:1px solid transparent;border-radius:var(--r-ctrl);background:var(--yellow);color:var(--on-yellow);text-decoration:none;font:600 14px/1.2 var(--font);cursor:pointer;transition:background-color .14s var(--ease),border-color .14s var(--ease),color .14s var(--ease),transform .14s var(--ease),filter .14s var(--ease)}
+.btn::after{content:"";position:absolute;inset:-20% -50%;background:linear-gradient(112deg,transparent 35%,rgba(255,255,255,.42) 50%,transparent 65%);transform:translateX(-140%);pointer-events:none;transition:transform .48s var(--ease)}
+.btn:hover:not(:disabled){filter:brightness(1.05)}
+.btn:hover:not(:disabled)::after{transform:translateX(140%)}
+.btn:active:not(:disabled){transform:scale(.98)}
+.btn:disabled{opacity:.48;cursor:not-allowed}
+.btn.full{width:100%;margin-top:16px}
+.btn.secondary{background:var(--raised);color:var(--fg);border-color:var(--line-2);box-shadow:var(--inset)}
+.btn.secondary::after{background:linear-gradient(112deg,transparent 35%,rgba(255,255,255,.16) 50%,transparent 65%)}
+.btn.secondary:hover:not(:disabled){filter:none;background:var(--slot);border-color:var(--ol)}
+.btn.compact{min-height:44px;padding:8px 12px;font-size:13px;flex:none}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn-row .btn{flex:1 1 200px}
+
+.steps{margin:18px 0 0;padding:16px 0 0;list-style:none;border-top:1px solid var(--line);display:grid;gap:10px;color:var(--fg-2)}
+.steps li{display:flex;align-items:center;gap:10px}
+.steps b{display:grid;place-items:center;width:26px;height:26px;flex:none;border-radius:var(--r-tag);border:var(--bd);background:var(--raised);color:var(--fg);font-size:13px}
+
+.hint{font-size:13px;color:var(--fg-3)}
+
+/* Transfer stepper and controls */
+.transfer-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.transfer-step{display:inline-flex;align-items:center;padding:5px 11px;border:var(--bd);border-radius:var(--r-tag);background:var(--step-accent);color:var(--step-on-accent);font-weight:700;font-size:13px;margin:0}
+.stepper{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:16px 0 6px;padding:0;list-style:none}
+.stepper li{display:flex;align-items:center;gap:6px;padding:8px;border:1px solid var(--line-2);border-radius:var(--r-tag);background:var(--slot);color:var(--fg-3);font-size:12px;font-weight:600;line-height:1.25}
+.stepper li .num{display:grid;place-items:center;width:22px;height:22px;flex:none;border-radius:6px;background:var(--raised);color:var(--fg);font-size:11px;font-weight:700}
+.stepper li.is-active{border-color:var(--ol);background:var(--yellow);color:var(--on-yellow)}
+.stepper li.is-active .num{background:var(--on-yellow);color:var(--yellow)}
+.stepper li.is-done{border-color:var(--pos);background:var(--pos-soft);color:var(--fg)}
+.stepper li.is-done .num{background:var(--pos);color:#092115}
+
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.form-field label{margin-top:12px}
+#transfer-captcha{width:100%;height:clamp(410px,62dvh,510px);border:var(--bd);border-radius:var(--r-ctrl);margin-top:16px;background:#211e2b}
+.code-input-wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin-top:8px}
+.code-input-wrap input{margin-top:0;flex:1 1 180px;font:600 22px var(--display);letter-spacing:.1em}
+.transfer-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.transfer-actions .btn{flex:1 1 190px}
+.transfer-status-box{margin-top:14px;padding:12px 14px;border-radius:var(--r-ctrl);border:1px solid var(--line-2);background:var(--blue-soft);color:var(--fg);font-size:14px;font-weight:500}
+.transfer-status-box.is-error{border-color:var(--neg);background:var(--neg-soft)}
+.transfer-status-box.is-done{border-color:var(--pos);background:var(--pos-soft)}
+
+/* Mailbox tab */
+.mail-row{display:flex;gap:10px;align-items:stretch;margin-top:10px}
+.mail-row input{margin:0;min-width:0;font:600 26px var(--display);letter-spacing:.12em}
+.mail-row .btn{margin:0;width:auto;flex:none}
+.code-kind{margin-top:10px;display:inline-flex;align-items:center;padding:6px 12px;border:1px solid var(--line-2);border-radius:var(--r-tag);background:var(--blue-soft);color:var(--fg);font-size:14px;font-weight:600}
+.mail-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+
+/* Guide tab */
+.guide-stack{display:grid;gap:16px;margin-top:14px}
+.guide-card{padding:18px;border:1px solid var(--line-2);border-radius:var(--r-ctrl);background:var(--slot)}
+.guide-card h3{font-size:16px}
+.guide-lines{margin:12px 0 0;display:grid;gap:6px;color:var(--fg-2);font-size:14px;line-height:1.6}
+.guide-line.is-head{margin-top:10px;font-weight:700;color:var(--fg)}
+.guide-line.is-sub{padding-left:14px}
+.guide-line a{color:var(--blue-2);word-break:break-all}
+
+/* Modals */
+dialog{width:min(940px,calc(100vw - 16px));max-height:90dvh;padding:0;border:var(--bd);border-radius:var(--r-card);background:var(--card);color:var(--fg);box-shadow:var(--inset),var(--sh-float);overflow:auto}
+dialog[open]{animation:modalPop .2s var(--ease) both}
+dialog::backdrop{background:var(--overlay);animation:fadeIn .16s ease both}
+#lang-dialog{width:min(420px,calc(100vw - 24px));padding:24px;text-align:center}
+#lang-dialog h2{font-size:17px;font-weight:500}
+.lang-choices{display:grid;gap:12px;margin-top:16px}
+.lang-choice{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 16px;border:1px solid var(--line-2);border-radius:var(--r-ctrl);box-shadow:var(--inset);background:var(--raised);color:var(--fg);font:500 15px/1.2 var(--font);cursor:pointer;transition:background-color .14s var(--ease),color .14s var(--ease),border-color .14s var(--ease),transform .14s var(--ease)}
+.lang-choice::after{content:"";position:absolute;inset:-20% -50%;background:linear-gradient(112deg,transparent 36%,rgba(255,255,255,.3) 50%,transparent 64%);transform:translateX(-140%);pointer-events:none;transition:transform .48s var(--ease)}
+.lang-choice:hover{background:var(--yellow);color:var(--on-yellow);border-color:transparent}
+.lang-choice:hover::after{transform:translateX(140%)}
+.lang-choice:active{transform:scale(.98)}
+.lang-flag{font-size:20px;line-height:1}
+
+/* Anchored unskippable spotlight tour */
+body.tour-lock{overflow:hidden}
+.tour-layer{position:fixed;inset:0;z-index:90}
+.tour-shield{position:fixed;inset:0;z-index:91;background:transparent}
+.tour-spotlight{position:fixed;z-index:92;border-radius:12px;border:2px solid var(--yellow);box-shadow:0 0 0 9999px rgba(5,7,12,.76);pointer-events:none;overflow:hidden;transition:top .3s var(--ease),left .3s var(--ease),width .3s var(--ease),height .3s var(--ease)}
+.tour-spotlight.is-glint::after{content:"";position:absolute;inset:-30% -60%;background:linear-gradient(112deg,transparent 38%,rgba(245,196,48,.36) 50%,transparent 62%);transform:translateX(-125%);animation:onceGlint .6s var(--ease) both}
+.tour-popover{position:fixed;z-index:93;max-height:calc(100dvh - 144px);overflow-y:auto;padding:20px;border:var(--bd);border-radius:var(--r-card);background:var(--card);color:var(--fg);box-shadow:var(--inset),var(--sh-float);transition:top .3s var(--ease),left .3s var(--ease);animation:modalPop .22s var(--ease) both}
+.tour-popover.is-nudge{animation:tourNudge .28s var(--ease)}
+.tour-arrow{position:fixed;z-index:94;width:12px;height:12px;background:var(--card);border-left:var(--bd);border-top:var(--bd);transform:translate(-50%,-50%) rotate(45deg);pointer-events:none;transition:left .3s var(--ease),top .3s var(--ease)}
+.tour-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.tour-step-pill{display:inline-flex;align-items:center;padding:4px 8px;border-radius:var(--r-tag);background:var(--yellow-soft);color:var(--yellow);font-size:12px;font-weight:600}
+[data-theme="light"] .tour-step-pill{background:var(--yellow);color:var(--on-yellow)}
+.tour-progress{height:4px;margin-top:12px;border-radius:99px;background:var(--slot);overflow:hidden}
+.tour-progress-fill{height:100%;width:25%;border-radius:99px;background:var(--yellow);transition:width .3s var(--ease)}
+.tour-content{margin-top:12px}
+.tour-content.is-step-in{animation:tourStepIn .22s var(--ease) both}
+.tour-content h2{font-size:17px;font-weight:500;margin:0;color:var(--fg)}
+.tour-desc{margin:8px 0 0;color:var(--fg-2);font-size:14px;line-height:1.55;font-weight:400}
+.tour-actions{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:16px}
+.tour-actions .btn{flex:1}
+
+.topbar{animation:riseIn .24s var(--ease) both}
+.tabs-bar{animation:riseIn .28s var(--ease) .04s both}
+.hero{animation:riseIn .32s var(--ease) .08s both}
+.main{animation:riseIn .34s var(--ease) .12s both}
+
+@keyframes riseIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes panelSwap{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes modalPop{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes tourStepIn{from{opacity:0;transform:translateX(8px)}to{opacity:1;transform:translateX(0)}}
+@keyframes tourNudge{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}55%{transform:translateX(4px)}80%{transform:translateX(-2px)}}
+@keyframes onceGlint{from{transform:translateX(-125%)}to{transform:translateX(125%)}}
+
+.mail-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;border-bottom:1px solid var(--line)}
+.mail-head>div{min-width:0}
+.mail-head p{font-size:13px;overflow-wrap:anywhere;margin-top:4px}
+.mail-head .icon-btn{box-shadow:none}
+.mail-tools{padding:12px 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mail-tools .btn{min-height:40px;font-size:13px}
+.mail-tools p{font-size:13px;color:var(--fg-2);margin:0}
+.mail-layout{display:grid;grid-template-columns:minmax(220px,34%) minmax(0,1fr);min-height:340px;max-height:65dvh;border-top:1px solid var(--line)}
+.inbox-list{overflow:auto;border-right:1px solid var(--line);padding:8px}
+.mail-item{display:block;text-align:left;width:100%;padding:12px;border:1px solid transparent;border-radius:var(--r-ctrl);color:var(--fg);background:none;font:inherit;cursor:pointer;margin-bottom:6px;overflow-wrap:anywhere;transition:background-color .12s var(--ease),border-color .12s var(--ease)}
+.mail-item:hover{background:var(--raised)}
+.mail-item[aria-pressed="true"]{border-color:var(--blue-2);background:var(--blue-soft)}
+.mail-item strong,.mail-item span,.mail-item time{display:block}
+.mail-item strong{font-size:14px;line-height:1.4}
+.mail-item span,.mail-item time{font-size:12px;color:var(--fg-3);margin-top:4px}
+.mail-item .preview{color:var(--fg-2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mail-content{padding:18px;overflow:auto;min-width:0;overflow-wrap:anywhere}
+.mail-content h3{margin:0 0 10px;font-size:17px;line-height:1.4}
+.mail-meta{color:var(--fg-2);font-size:13px;white-space:pre-wrap;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.mail-body{font:14px/1.65 var(--font);white-space:pre-wrap;overflow-wrap:anywhere;margin:16px 0}
+.mail-content iframe{width:100%;height:340px;border:0;border-radius:var(--r-ctrl);background:#ffffff;margin-top:14px}
+.view-tabs{display:flex;gap:8px;margin-top:14px}
+.view-tabs .btn{min-height:36px;padding:6px 12px;font-size:12px}
+.view-tabs [aria-pressed="true"]{background:var(--blue);color:var(--on-blue)}
+#mail-notice{padding:0 20px 10px;color:var(--neg);font-size:13px;margin:0}
+#mail-notice:empty{display:none}
+#mail-back{display:none}
+
+.guide-callout{position:relative;overflow:hidden;padding:16px 20px;border:1px solid rgba(17,24,39,.16);border-radius:var(--r-ctrl);background:var(--yellow);color:var(--on-yellow);font-size:clamp(16px,2.4vw,18px);font-weight:700;line-height:1.45;white-space:pre-line;margin:4px 0 12px}
+.guide-callout::after{content:"";position:absolute;inset:-20% -50%;background:linear-gradient(112deg,transparent 36%,rgba(255,255,255,.4) 50%,transparent 64%);transform:translateX(-125%);pointer-events:none;transition:transform .52s var(--ease)}
+.guide-callout:hover::after{transform:translateX(125%)}
+
+:focus-visible{outline:3px solid var(--blue-2);outline-offset:3px}
+[data-theme="dark"] .moon,[data-theme="light"] .sun{display:none}
+
+@media(max-width:780px){
+  .stepper{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .cred-grid,.form-grid,.mail-actions{grid-template-columns:1fr}
+  .hero-art{display:none}
+  .mail-layout{display:block;max-height:65dvh}
+  .inbox-list{max-height:58dvh;border-right:0}
+  .mail-content{display:none}
+  .mail-layout.reading .inbox-list{display:none}
+  .mail-layout.reading .mail-content{display:block;max-height:58dvh}
+  #mail-back:not([hidden]){display:inline-flex}
+  .mail-row{flex-wrap:wrap}
+  .mail-row input{flex:1;min-width:130px}
+}
+@media(max-width:560px){
+  .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tab-btn{font-size:13px;padding:8px 8px;gap:6px;white-space:nowrap}
+  .stepper{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+  .stepper li{justify-content:center;padding:6px 4px}
+  .stepper li span:last-child{display:none}
+}
+@media(max-width:460px){
+  .cred-box .input-row{flex-wrap:wrap}
+  .cred-box .input-row input{flex:1 1 100%}
+  .cred-box .input-row .btn{flex:1 1 0}
+}
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script>
+// JavaScript, SolKni browser clients, Firebase Auth REST.
+window.solkniFirebase = (() => {
+  const apiKey = "AIzaSyB4oai91dCT9F5xFlbibN7drFAZQZjJZW4";
+  const storageKey = 'solkni.firebase.web-session.v1';
+  let session;
+  let pending;
+  try { session = JSON.parse(localStorage.getItem(storageKey) || 'null'); } catch {}
+
+  async function signIn() {
+    const options = {method:'POST', cache:'no-store', signal:AbortSignal.timeout(9000)};
+    let response;
+    let result;
+    if (session?.refreshToken) {
+      response = await fetch('https://securetoken.googleapis.com/v1/token?key=' + apiKey, {
+        ...options, body:new URLSearchParams({grant_type:'refresh_token', refresh_token:session.refreshToken})
+      });
+      if (response.ok) {
+        const data = await response.json();
+        result = {idToken:data.id_token, refreshToken:data.refresh_token, localId:data.user_id, expiresIn:data.expires_in};
+      } else if (response.status !== 400 && response.status !== 401) {
+        throw Error('Firebase sign-in is unavailable');
+      }
+    }
+    if (!result) {
+      response = await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=' + apiKey, {
+        ...options, headers:{'Content-Type':'application/json'}, body:JSON.stringify({returnSecureToken:true})
+      });
+      if (!response.ok) throw Error('Firebase sign-in is unavailable');
+      result = await response.json();
+    }
+    if (!result.idToken || !result.refreshToken || !/^[A-Za-z0-9]{28}$/.test(result.localId)) {
+      throw Error('Invalid Firebase session');
+    }
+    session = {...result, expiresAt:Date.now() + Number(result.expiresIn) * 1000};
+    try { localStorage.setItem(storageKey, JSON.stringify(session)); } catch {}
+    return session;
+  }
+
+  async function getSession() {
+    if (session?.idToken && session.expiresAt > Date.now() + 120000) return session;
+    if (!pending) pending = signIn().finally(() => { pending = undefined; });
+    return pending;
+  }
+
+  function url(path, current) {
+    const result = new URL(path);
+    result.searchParams.set('auth', current.idToken);
+    return result.href;
+  }
+
+  async function request(path, options) {
+    return fetch(url(path, await getSession()), options);
+  }
+
+  return {getSession, url, request};
+})();
+</script>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand-group">
+      <div class="brand">
+        <span class="mark" aria-hidden="true">
+          <img src="./site-icon.png" alt="" width="44" height="44">
+        </span>
+        <span>SolKni</span>
+      </div>
+      <span class="platform-tag" id="platform-tag" hidden></span>
+    </div>
+    <div class="top-controls">
+      <button class="lang-btn" id="lang-toggle" type="button" aria-label="Сменить язык">🇷🇺 RU</button>
+      <button class="icon-btn" id="theme" type="button" aria-label="Сменить тему">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <nav class="tabs-bar" aria-label="Разделы выдачи">
+    <div class="tabs" role="tablist">
+      <button class="tab-btn" id="nav-account" type="button" role="tab" aria-selected="true" aria-controls="panel-account" data-tab="account">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        <span id="lbl-tab-account">Данные</span>
+      </button>
+      <button class="tab-btn" id="nav-mail" type="button" role="tab" aria-selected="false" aria-controls="panel-mail" data-tab="mail" disabled>
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        <span id="lbl-tab-mail">Почта и код</span>
+      </button>
+      <button class="tab-btn" id="nav-transfer" type="button" role="tab" aria-selected="false" aria-controls="panel-transfer" data-tab="transfer" disabled>
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 3 4 4-4 4"/><path d="M3 7h18"/><path d="m7 21-4-4 4-4"/><path d="M21 17H3"/></svg>
+        <span id="lbl-tab-transfer">Смена данных</span>
+        <span class="tab-badge" id="nav-transfer-badge" hidden>1</span>
+      </button>
+      <button class="tab-btn" id="nav-guide" type="button" role="tab" aria-selected="false" aria-controls="panel-guide" data-tab="guide">
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+        <span id="lbl-tab-guide">Инструкция</span>
+      </button>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <h1 id="hero-title">Выдача аккаунта</h1>
+      <p id="hero-sub">Логин, пароль, коды из писем и перевод аккаунта на вашу почту в одном окне.</p>
+    </div>
+    <span class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>
+    </span>
+  </section>
+
+  <main class="main">
+    <section class="card panel" id="panel-account" role="tabpanel" aria-labelledby="nav-account">
+      <div class="status-banner" id="status-banner">
+        <p id="status" role="status">Откройте уникальную ссылку, которую вы получили после оплаты на FunPay.</p>
+        <button class="btn compact" id="retry-access" type="button" hidden>Повторить открытие</button>
+      </div>
+      <p id="error" role="alert"></p>
+
+      <div id="account" hidden>
+        <div class="cred-grid">
+          <div class="cred-box">
+            <label for="email" id="lbl-email">Почта аккаунта</label>
+            <div class="input-row">
+              <input id="email" readonly autocomplete="off">
+              <button class="btn compact secondary" id="copy-email" type="button">Копировать</button>
+            </div>
+          </div>
+          <div class="cred-box">
+            <label for="password" id="lbl-password">Пароль</label>
+            <div class="input-row">
+              <input id="password" type="password" readonly autocomplete="off">
+              <button class="btn compact secondary" id="show-password" type="button">Показать</button>
+              <button class="btn compact secondary" id="copy-password" type="button">Копировать</button>
+            </div>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn" id="jump-transfer" type="button">Сменить почту и пароль на свои</button>
+          <button class="btn secondary" id="jump-mail" type="button" hidden>Открыть почту и коды</button>
+        </div>
+      </div>
+
+      <ol class="steps" id="pre-unlock-steps">
+        <li><b aria-hidden="true">1</b> <span id="pre-step-1">Откройте ссылку из автовыдачи.</span></li>
+        <li><b aria-hidden="true">2</b> <span id="pre-step-2">Почта и пароль появятся автоматически — без кода из чата.</span></li>
+        <li><b aria-hidden="true">3</b> <span id="pre-step-3">Войдите в игру и загрузите прогресс из облака.</span></li>
+      </ol>
+      <noscript><p>Для перехода к выдаче включите JavaScript.</p></noscript>
+    </section>
+
+    <section class="card panel" id="panel-mail" role="tabpanel" aria-labelledby="nav-mail" hidden>
+      <section id="mailbox" hidden aria-labelledby="mail-title">
+        <h2 id="mail-title">Почта выданного аккаунта</h2>
+        <label for="mail-code" id="lbl-mail-code">Код из последнего письма</label>
+        <div class="mail-row">
+          <input id="mail-code" readonly placeholder="—" autocomplete="off" aria-describedby="mail-code-kind mail-status">
+          <button class="btn secondary" id="copy-mail-code" type="button" disabled>Скопировать</button>
+        </div>
+        <p id="mail-code-kind" class="code-kind" hidden></p>
+        <p class="hint" id="mail-status" role="status" hidden></p>
+        <div class="mail-actions">
+          <button class="btn" id="get-mail-code" type="button">Получить код</button>
+          <button class="btn secondary" id="open-mail" type="button">Открыть входящие</button>
+        </div>
+      </section>
+    </section>
+
+    <section class="card panel" id="panel-transfer" role="tabpanel" aria-labelledby="nav-transfer" hidden>
+      <div class="transfer-head">
+        <h2 id="transfer-title">Сменить почту и пароль</h2>
+        <p class="transfer-step" id="transfer-step">Шаг 1 · Новые данные</p>
+      </div>
+
+      <ol class="stepper" id="transfer-stepper" aria-label="Этапы смены данных">
+        <li data-step="idle"><span class="num">1</span><span id="stp-1">Новые данные</span></li>
+        <li data-step="old_captcha"><span class="num">2</span><span id="stp-2">CAPTCHA 1</span></li>
+        <li data-step="old_code"><span class="num">3</span><span id="stp-3">Старая почта</span></li>
+        <li data-step="new_captcha"><span class="num">4</span><span id="stp-4">CAPTCHA 2</span></li>
+        <li data-step="new_code"><span class="num">5</span><span id="stp-5">Новая почта</span></li>
+      </ol>
+
+      <form id="transfer-form" autocomplete="off">
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="transfer-email" id="lbl-transfer-email">Ваша новая почта</label>
+            <input id="transfer-email" type="email" autocomplete="off" required maxlength="254" placeholder="you@example.com">
+          </div>
+          <div class="form-field">
+            <label for="transfer-password" id="lbl-transfer-password">Новый пароль игрового аккаунта</label>
+            <div class="input-row">
+              <input id="transfer-password" type="password" autocomplete="new-password" required minlength="8" maxlength="128" placeholder="От 8 символов: латиница и цифры">
+              <button class="btn compact secondary" id="toggle-transfer-password" type="button" aria-label="Показать или скрыть новый пароль">Показать</button>
+            </div>
+          </div>
+        </div>
+
+        <button id="transfer-start" class="btn full" type="submit">Начать смену данных</button>
+        <iframe id="transfer-captcha" title="Подтверждение CAPTCHA ChillyRoom" referrerpolicy="no-referrer" hidden></iframe>
+        <button id="transfer-back-code" class="btn secondary full" type="button" hidden>Уже есть код? Вернуться к вводу</button>
+
+        <div id="transfer-code-row" hidden>
+          <label id="transfer-code-label" for="transfer-code">Код из почты</label>
+          <div class="code-input-wrap">
+            <input id="transfer-code" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="Код из письма">
+            <button id="transfer-fetch-old-code" class="btn secondary compact" type="button" hidden>Взять код из старой почты</button>
+          </div>
+          <div class="transfer-actions">
+            <button id="transfer-confirm" class="btn" type="submit">Подтвердить код</button>
+            <button id="transfer-resend" class="btn secondary" type="button" hidden>Отправить код повторно</button>
+          </div>
+        </div>
+
+        <p id="transfer-status" class="transfer-status-box" role="status" hidden></p>
+        <button id="transfer-cancel" class="btn secondary full" type="button" hidden>Отменить смену</button>
+      </form>
+    </section>
+
+    <section class="card panel" id="panel-guide" role="tabpanel" aria-labelledby="nav-guide" hidden>
+      <h2 id="guide-title">Инструкция</h2>
+      <div class="guide-stack" id="guide-content"></div>
+    </section>
+  </main>
+</div>
+
+<dialog id="lang-dialog" aria-labelledby="lang-dialog-title">
+  <h2 id="lang-dialog-title">Выберите язык / Choose language</h2>
+  <div class="lang-choices">
+    <button class="lang-choice" type="button" data-pick-lang="ru"><span class="lang-flag" aria-hidden="true">🇷🇺</span><span>Русский</span></button>
+    <button class="lang-choice" type="button" data-pick-lang="en"><span class="lang-flag" aria-hidden="true">🇬🇧</span><span>English</span></button>
+  </div>
+</dialog>
+
+<div id="tour-layer" class="tour-layer" role="dialog" aria-modal="true" aria-labelledby="tour-title" hidden>
+  <div class="tour-shield" id="tour-shield" aria-hidden="true"></div>
+  <div class="tour-spotlight" id="tour-spotlight" aria-hidden="true"></div>
+  <div class="tour-arrow" id="tour-arrow" aria-hidden="true"></div>
+  <div class="tour-popover" id="tour-popover">
+    <div class="tour-head">
+      <span class="tour-step-pill" id="tour-step-pill">Вкладка 1 из 4</span>
+      <span class="hint" id="tour-subhead">Мини-обучение по вкладкам</span>
+    </div>
+    <div class="tour-progress" aria-hidden="true"><div class="tour-progress-fill" id="tour-progress-fill"></div></div>
+    <div class="tour-content" id="tour-content">
+      <h2 id="tour-title"></h2>
+      <p class="tour-desc" id="tour-desc"></p>
+    </div>
+    <div class="tour-actions">
+      <button class="btn secondary" type="button" id="tour-prev" hidden>← Назад</button>
+      <button class="btn" type="button" id="tour-next">Далее →</button>
+    </div>
+  </div>
+</div>
+
+<dialog id="mail-dialog" aria-labelledby="inbox-title">
+  <div class="mail-head">
+    <div>
+      <h2 id="inbox-title">Входящие письма</h2>
+      <p id="mail-address"></p>
+    </div>
+    <button class="icon-btn" type="button" id="close-mail" aria-label="Закрыть почту">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div class="mail-tools">
+    <button class="btn compact secondary" type="button" id="refresh-mail">Обновить</button>
+    <button class="btn compact secondary" type="button" id="mail-back" hidden>К списку</button>
+    <p id="inbox-status" role="status"></p>
+  </div>
+  <p id="mail-notice" role="alert"></p>
+  <div class="mail-layout" id="mail-layout">
+    <nav class="inbox-list" id="inbox-list" aria-label="Входящие письма"></nav>
+    <article class="mail-content" id="mail-content"><p id="mail-empty-msg">Выберите письмо, чтобы прочитать его целиком.</p></article>
+  </div>
+</dialog>
+
+<script>
+"use strict";
+const FIREBASE_HOSTS = [
+  "https://myproj-37ea2-default-rtdb.firebaseio.com",
+  "https://myproj-37ea2-default-rtdb.us-central1.firebasedatabase.app",
+];
+const TRANSPORT = "_claim_web_v2";
+const root = document.documentElement;
+try { if (localStorage.getItem("sk_theme") === "light") root.dataset.theme = "light"; } catch {}
+document.getElementById("theme").addEventListener("click", () => {
+  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+  try { localStorage.setItem("sk_theme", root.dataset.theme); } catch {}
+});
+
+const I18N = {
+  ru: {
+    pageTitle: "SolKni Аккаунт Account",
+    langBtn: "🇷🇺 RU",
+    langToggleAria: "Switch to English",
+    themeAria: "Сменить тему",
+    tabsAria: "Разделы выдачи",
+    tabAccount: "Данные",
+    tabMail: "Почта и код",
+    tabTransfer: "Смена данных",
+    tabGuide: "Инструкция",
+    heroTitle: "Выдача аккаунта",
+    heroSub: "Логин, пароль, коды из писем и перевод аккаунта на вашу почту в одном окне.",
+    statusIdle: "Откройте уникальную ссылку, которую вы получили после оплаты на FunPay.",
+    statusChecking: "Проверяем заказ…",
+    statusUnlocked: "Аккаунт получен. Сохраните данные в надёжном месте.",
+    statusDone: "Аккаунт переведён на ваши данные. Старая ссылка выдачи закрыта.",
+    retryAccess: "Повторить открытие",
+    lblEmail: "Почта аккаунта",
+    lblPassword: "Пароль",
+    copy: "Копировать",
+    show: "Показать",
+    hide: "Скрыть",
+    copiedEmail: "Почта скопирована.",
+    copiedPass: "Пароль скопирован.",
+    copyManual: "Выделите и скопируйте данные вручную.",
+    jumpTransfer: "Сменить почту и пароль на свои",
+    jumpMail: "Открыть почту и коды",
+    jumpGuide: "Инструкция по входу и смене",
+    pre1: "Откройте ссылку из автовыдачи.",
+    pre2: "Почта и пароль появятся автоматически — без кода из чата.",
+    pre3: "Войдите в игру и загрузите прогресс из облака.",
+    mailTitle: "Почта выданного аккаунта",
+    lblMailCode: "Код из последнего письма",
+    getMailCode: "Получить код",
+    openMail: "Открыть входящие",
+    checkingMail: "Проверяем последние письма…",
+    searchingCode: "Ищем код…",
+    noFreshCode: "Свежий код не найден. Сначала запросите его и обновите почту.",
+    codeCopied: "Код скопирован.",
+    copyCodeManual: "Выделите код в поле и скопируйте вручную.",
+    inboxTitle: "Входящие письма",
+    closeMailAria: "Закрыть почту",
+    refresh: "Обновить",
+    toList: "К списку",
+    loadingInbox: "Загружаем входящие…",
+    openingLetter: "Открываем письмо…",
+    selectLetter: "Выберите письмо, чтобы прочитать его целиком.",
+    noTextVersion: "Текстовая версия письма отсутствует.",
+    noLetters: "Писем пока нет.",
+    lettersShown: "Писем показано · ",
+    letterOpened: "Письмо открыто целиком",
+    mailChecked: "Почта проверена",
+    mailFail: "Не удалось обновить почту",
+    mailTimeout: "Почта не ответила вовремя. Попробуйте ещё раз.",
+    transferTitle: "Сменить почту и пароль",
+    stp1: "Новые данные", stp2: "CAPTCHA 1", stp3: "Старая почта", stp4: "CAPTCHA 2", stp5: "Новая почта",
+    lblTransferEmail: "Ваша новая почта",
+    lblTransferPass: "Новый пароль игрового аккаунта",
+    transferPassPh: "От 8 символов: латиница и цифры",
+    transferStart: "Начать смену данных",
+    transferBack: "Уже есть код? Вернуться к вводу",
+    codePh: "Код из письма",
+    fetchOldCode: "Взять код из старой почты",
+    confirmOld: "Подтвердить текущую почту",
+    confirmNew: "Подтвердить смену данных",
+    resend: "Отправить код повторно",
+    cancel: "Отменить смену",
+    stepNames: {idle:"Шаг 1 · Новые данные",old_captcha:"Шаг 2 · Проверка ChillyRoom",old_code:"Шаг 3 · Текущая почта",new_captcha:"Шаг 4 · Проверка для новой почты",new_code:"Шаг 5 · Новая почта",done:"Готово",uncertain:"Требуется проверка"},
+    guideTitle: "Инструкция",
+    badPass: "В новом игровом пароле нужны 8–128 символов: латинские буквы, цифры и стандартные спецсимволы без пробелов.",
+    badCode: "Введите код из письма: от 4 до 8 цифр.",
+    codeFromOldLbl: "Код из текущей почты (вкладка «Почта и код» или кнопка ниже)",
+    codeFromNewLbl: (em) => em ? `Код, пришедший на новую почту (${em}) — НЕ из старой почты` : "Код, пришедший на новую почту (НЕ из старой почты)",
+    cooldownMsg: (s) => `Повторно запросить код можно через ${s} сек. Если письмо уже пришло, введите код выше.`,
+    resendPrompt: "Пройдите CAPTCHA ещё раз, чтобы отправить новый код.",
+    backPrompt: "Введите код из письма, отправленного ранее.",
+    fetchingOld: "Ищем свежее письмо на старой почте…",
+    fetchedOldOk: "Код подставлен из текущей почты. Нажмите «Подтвердить текущую почту».",
+    fetchedOldNone: "Свежее письмо ещё не пришло — подождите пару секунд и нажмите снова.",
+    mailOldOnlyNotice: "Сейчас смена ждёт код с НОВОЙ почты — эта вкладка показывает письма только со старой почты.",
+    sendingConfirm: "Меняем данные и проверяем вход. Не закрывайте страницу…",
+    checkingChilly: "Проверяем ответ ChillyRoom…",
+    netErr: "Не удалось связаться с сервером.",
+    uncertainMsg: "Ответ не получен. Не повторяйте смену: сначала проверьте вход или напишите продавцу в чат заказа.",
+    captchaUnavailable: "Проверка недоступна. Попробуйте официальный портал ChillyRoom.",
+    httpsErr: "Откройте страницу в современном браузере с поддержкой HTTPS.",
+    storageWarn: "Браузер запрещает сохранение доступа. Сохраните данные аккаунта перед закрытием страницы.",
+    rpcUnavailable: "Сервис выдачи временно недоступен. Попробуйте позже.",
+    rpcReadFail: "Не удалось проверить результат выдачи.",
+    rpcVerifyFail: "Не удалось проверить ответ сервера.",
+    rpcNetwork: "Браузер не смог подключиться к сервису выдачи. Откройте эту же ссылку в Safari или Chrome вне приложения либо переключите сеть и повторите попытку.",
+    rpcTimeout: "Сервер ещё не ответил. Повторите попытку через минуту.",
+    needOpenLink: "Сначала откройте свою персональную ссылку выдачи.",
+    tourSubhead: "Мини-обучение по вкладкам",
+    tourStep: (n, total) => `Вкладка ${n} из ${total}`,
+    tourPrev: "← Назад",
+    tourNext: "Далее →",
+    tourFinish: "Понятно, начать",
+    tourSteps: [
+      {
+        tab: "Данные",
+        title: "Вкладка «Данные»",
+        desc: "Здесь появляются почта и пароль купленного аккаунта для входа в Soul Knight, с копированием в один клик и переходом к остальным разделам."
+      },
+      {
+        tab: "Почта и код",
+        title: "Вкладка «Почта и код»",
+        desc: "Встроенный доступ к почте аккаунта: достаёт свежий код из последнего письма с подписью назначения и открывает все входящие письма целиком."
+      },
+      {
+        tab: "Смена данных",
+        title: "Вкладка «Смена данных»",
+        desc: "Основной способ перевести аккаунт на вашу личную почту и новый пароль. После завершения страница выдачи закроется навсегда, а продавец не увидит новых данных."
+      },
+      {
+        tab: "Инструкция",
+        title: "Вкладка «Инструкция»",
+        desc: "Пошаговая памятка по входу в Soul Knight, загрузке облачного сохранения и безопасному переводу аккаунта на свою почту."
+      }
+    ],
+  },
+  en: {
+    pageTitle: "SolKni Аккаунт Account",
+    langBtn: "🇬🇧 EN",
+    langToggleAria: "Переключить на русский",
+    themeAria: "Toggle theme",
+    tabsAria: "Delivery sections",
+    tabAccount: "Credentials",
+    tabMail: "Mail & Code",
+    tabTransfer: "Change data",
+    tabGuide: "Guide",
+    heroTitle: "Account Delivery",
+    heroSub: "Email, password, verification codes, and account transfer to your email in one place.",
+    statusIdle: "Open the unique link you received after paying on FunPay.",
+    statusChecking: "Checking order…",
+    statusUnlocked: "Account unlocked. Save your credentials in a safe place.",
+    statusDone: "Account transferred to your credentials. The old delivery link is closed.",
+    retryAccess: "Retry opening",
+    lblEmail: "Account Email",
+    lblPassword: "Password",
+    copy: "Copy",
+    show: "Show",
+    hide: "Hide",
+    copiedEmail: "Email copied.",
+    copiedPass: "Password copied.",
+    copyManual: "Select and copy the text manually.",
+    jumpTransfer: "Change email & password to yours",
+    jumpMail: "Open mailbox & codes",
+    jumpGuide: "Sign-in & email change guide",
+    pre1: "Open the auto-delivery link.",
+    pre2: "Email and password appear automatically — no chat code required.",
+    pre3: "Sign in to the game and retrieve progress from the cloud.",
+    mailTitle: "Account Mailbox",
+    lblMailCode: "Code from latest email",
+    getMailCode: "Get code",
+    openMail: "Open inbox",
+    checkingMail: "Checking recent emails…",
+    searchingCode: "Searching for code…",
+    noFreshCode: "No fresh code found. Request one first, then refresh mail.",
+    codeCopied: "Code copied.",
+    copyCodeManual: "Select the code and copy it manually.",
+    inboxTitle: "Inbox",
+    closeMailAria: "Close mailbox",
+    refresh: "Refresh",
+    toList: "Back to list",
+    loadingInbox: "Loading inbox…",
+    openingLetter: "Opening message…",
+    selectLetter: "Select an email to read it in full.",
+    noTextVersion: "Plain text version is unavailable.",
+    noLetters: "No messages yet.",
+    lettersShown: "Messages shown · ",
+    letterOpened: "Message opened",
+    mailChecked: "Mailbox checked",
+    mailFail: "Could not refresh mail",
+    mailTimeout: "Mailbox did not respond in time. Please try again.",
+    transferTitle: "Change Email and Password",
+    stp1: "New details", stp2: "CAPTCHA 1", stp3: "Old email", stp4: "CAPTCHA 2", stp5: "New email",
+    lblTransferEmail: "Your new email",
+    lblTransferPass: "New game account password",
+    transferPassPh: "8+ chars: Latin letters and digits",
+    transferStart: "Start transfer",
+    transferBack: "Already have the code? Back to input",
+    codePh: "Code from email",
+    fetchOldCode: "Get code from old email",
+    confirmOld: "Verify current email",
+    confirmNew: "Confirm data change",
+    resend: "Resend code",
+    cancel: "Cancel transfer",
+    stepNames: {idle:"Step 1 · New details",old_captcha:"Step 2 · ChillyRoom check",old_code:"Step 3 · Current email",new_captcha:"Step 4 · New email check",new_code:"Step 5 · New email",done:"Done",uncertain:"Needs verification"},
+    guideTitle: "Instructions",
+    badPass: "New password must be 8–128 characters with Latin letters, digits, and standard symbols (no spaces).",
+    badCode: "Enter the verification code: 4 to 8 digits.",
+    codeFromOldLbl: "Code from current email (Mail & Code tab or button below)",
+    codeFromNewLbl: (em) => em ? `Code sent to your new email (${em}) — NOT the old email` : "Code sent to your new email (NOT the old email)",
+    cooldownMsg: (s) => `You can request a new code in ${s}s. If it already arrived, enter it above.`,
+    resendPrompt: "Solve the CAPTCHA again to send a new code.",
+    backPrompt: "Enter the code sent earlier.",
+    fetchingOld: "Checking current email for latest code…",
+    fetchedOldOk: "Code filled from current email. Click Verify current email.",
+    fetchedOldNone: "The email has not arrived yet — wait a couple seconds and click again.",
+    mailOldOnlyNotice: "Transfer is waiting for a code from your NEW email — this tab only reads the original account inbox.",
+    sendingConfirm: "Updating credentials and verifying login. Do not close this page…",
+    checkingChilly: "Checking ChillyRoom response…",
+    netErr: "Could not reach the server.",
+    uncertainMsg: "No response received. Do not repeat yet: check sign-in first or message the seller.",
+    captchaUnavailable: "Verification unavailable. Try the official ChillyRoom portal.",
+    httpsErr: "Open this page in a modern browser with HTTPS support.",
+    storageWarn: "Your browser blocks local storage. Save your account details before closing.",
+    rpcUnavailable: "Delivery service temporarily unavailable. Please try later.",
+    rpcReadFail: "Could not read delivery result.",
+    rpcVerifyFail: "Could not verify server response.",
+    rpcNetwork: "Your browser could not connect to the delivery service. Open the same link in Safari or Chrome outside this app, or switch networks and retry.",
+    rpcTimeout: "Server did not respond in time. Try again in a minute.",
+    needOpenLink: "Open your personal delivery link first.",
+    tourSubhead: "Quick tab guide",
+    tourStep: (n, total) => `Tab ${n} of ${total}`,
+    tourPrev: "← Back",
+    tourNext: "Next →",
+    tourFinish: "Got it, start",
+    tourSteps: [
+      {
+        tab: "Credentials",
+        title: "«Credentials» tab",
+        desc: "Shows the purchased account's email and password for Soul Knight sign-in, with one-click copy buttons and shortcuts to other sections."
+      },
+      {
+        tab: "Mail & Code",
+        title: "«Mail & Code» tab",
+        desc: "Built-in access to the account mailbox: fetches the latest verification code with its purpose label and opens the full inbox."
+      },
+      {
+        tab: "Change data",
+        title: "«Change data» tab",
+        desc: "The recommended way to move the game account to your personal email and new password. Once done, this delivery page closes permanently and the seller cannot see your new details."
+      },
+      {
+        tab: "Guide",
+        title: "«Guide» tab",
+        desc: "Step-by-step instructions for signing in to Soul Knight, downloading your cloud save, and safely moving the account to your email."
+      }
+    ]
+  }
+};
+
+const GUIDE_DATA = {
+  ru: [
+    {
+      title: "📥 Как зайти на аккаунт (ChillyRoom, основной):",
+      lines: [
+        { t: "1) Зайдите в игру", cls: "is-head" },
+        { t: "Если у вас автоматически заходит на какой-либо аккаунт, выполните следующие действия:" },
+        { t: "· Нажмите на иконку облачного сохранения (она синего цвета с белым облаком внутри)", cls: "is-sub" },
+        { t: "· Нажмите на иконку человечка", cls: "is-sub" },
+        { t: "· Нажмите на кнопку \"Выход\"", cls: "is-sub" },
+        { t: "· Нажмите кнопку \"Подтвердить\"", cls: "is-sub" },
+        { t: "2) Нажмите на кнопку \"Учётная запись ChillyRoom\"", cls: "is-head" },
+        { t: "3) Введите данные от аккаунта, которого я вам выдал (он в начале текста)" },
+        { t: "4) Нажмите на иконку облачного сохранения (она синего цвета с белым облаком внутри)" },
+        { t: "5) Нажмите на голубую кнопку \"Загрузить прогресс из облака\"" },
+        { t: "Дополнительно : FirstMail", cls: "is-head" },
+        { t: "Зайдите на ", link: "https://firstmail.ltd/webmail/login/", cls: "is-sub" },
+        { t: "Введите свою почту", cls: "is-sub" },
+        { t: "Введите пароль от этой почты", cls: "is-sub" },
+      ]
+    },
+    {
+      title: "📩 Вы можете сменить почту этого аккаунта. Для этого вам нужно:",
+      lines: [
+        { t: "Продавец рекомендует менять данные только на этом сайте (во вкладке «Смена данных»)\nНа сайте ChillyRoom это не получится, потому что именно на сайте ChillyRoom сломан процесс смены почты.\nПосле смены данных на этом сайте вы сможете спокойно заходить под новыми данными как в игре, так и на сайте\nПродавец не увидит ваших новых данных, а после их изменения страница будет недоступна.", alert: true },
+        { t: "1) Зайти на сайт ", link: "https://accounts.chillyroom.com/login?redirectTo=/", cls: "is-head" },
+        { t: "Если у вас автоматически заходит на какой-либо аккаунт, выполните следующие действия:" },
+        { t: "· Зайдите на сайт ", link: "https://accounts.chillyroom.com/", cls: "is-sub" },
+        { t: "· В правом верхнем углу будет кнопка \"Выйти\". Нажмите на неё", cls: "is-sub" },
+        { t: "2) В поле \"Введи адрес эл. почты\" введите Эл. почту купленного вами аккаунта", cls: "is-head" },
+        { t: "В поле \"Введи пароль\" введите пароль купленного вами аккаунта" },
+        { t: "ДЛЯ ПК:", cls: "is-head" },
+        { t: "Слева выберите пункт \"Привязать эл. почту\"", cls: "is-sub" },
+        { t: "ДЛЯ ТЕЛЕФОНА:", cls: "is-head" },
+        { t: "Нажмите сверху на 4 кубика и нажмите на пункт \"Привязать эл. почту\"", cls: "is-sub" },
+        { t: "После перехода в пункт \"Привязать эл. почту\":", cls: "is-head" },
+        { t: "3) В поле \"Код подтверждения\" справа есть кнопка \"Получить код\". Нажмите на неё." },
+        { t: "4) На почту купленного вами аккаунта придёт код, вы должны ввести его в поле \"Код получения\"" },
+        { t: "5) После этого введите в поле \"Введи адрес эл. почты\" адрес электронной почты нужного вами аккаунта" },
+        { t: "6) Введите пароль от купленного вами аккаунта в полях \"Введи пароль\" и \"Повтори пароль\"" },
+        { t: "7) В поле \"Код подтверждения\" справа есть кнопка \"Получить код\". Нажмите на неё." },
+        { t: "8) На почту нужного вам аккаунта придёт код, вы должны ввести его в поле \"Код получения\"" },
+        { t: "9) Нажмите кнопку \"Подтвердить\"" },
+      ]
+    }
+  ],
+  en: [
+    {
+      title: "📥 How to sign in to the account (ChillyRoom, main):",
+      lines: [
+        { t: "1) Open the game", cls: "is-head" },
+        { t: "If you are automatically signed in to another account, do the following:" },
+        { t: "· Tap the cloud save icon (blue icon with a white cloud inside)", cls: "is-sub" },
+        { t: "· Tap the person icon", cls: "is-sub" },
+        { t: "· Tap \"Sign Out\"", cls: "is-sub" },
+        { t: "· Tap \"Confirm\"", cls: "is-sub" },
+        { t: "2) Tap \"ChillyRoom Account\"", cls: "is-head" },
+        { t: "3) Enter the account email and password shown in the Credentials tab" },
+        { t: "4) Tap the cloud save icon (blue icon with a white cloud inside)" },
+        { t: "5) Tap the blue \"Retrieve Progress\" button" },
+        { t: "Optional : FirstMail", cls: "is-head" },
+        { t: "Open ", link: "https://firstmail.ltd/webmail/login/", cls: "is-sub" },
+        { t: "Enter your account email", cls: "is-sub" },
+        { t: "Enter the email password", cls: "is-sub" },
+      ]
+    },
+    {
+      title: "📩 You can change this account's email manually. Follow these steps:",
+      lines: [
+        { t: "The seller recommends changing credentials only on this site (in the «Change data» tab)\nOn ChillyRoom's site this will not work because the email change flow on ChillyRoom's website is broken.\nAfter changing your credentials on this site, you will be able to sign in with your new credentials both in the game and on the website\nThe seller will not see your new credentials, and this page will become unavailable once the change completes.", alert: true },
+        { t: "1) Open ", link: "https://accounts.chillyroom.com/login?redirectTo=/", cls: "is-head" },
+        { t: "If another account is already signed in automatically:" },
+        { t: "· Open ", link: "https://accounts.chillyroom.com/", cls: "is-sub" },
+        { t: "· Click \"Log out\" in the top-right corner", cls: "is-sub" },
+        { t: "2) Enter the purchased account email and password in the login fields", cls: "is-head" },
+        { t: "FOR PC:", cls: "is-head" },
+        { t: "Select \"Bind Email\" on the left menu", cls: "is-sub" },
+        { t: "FOR PHONE:", cls: "is-head" },
+        { t: "Tap the 4-square menu icon at the top and choose \"Bind Email\"", cls: "is-sub" },
+        { t: "Inside \"Bind Email\":", cls: "is-head" },
+        { t: "3) Click \"Get code\" on the right side of the Verification Code field." },
+        { t: "4) Check the delivered account mailbox for the code and enter it in the verification field." },
+        { t: "5) Enter your own new email address." },
+        { t: "6) Enter your password in both \"Password\" and \"Confirm password\" fields." },
+        { t: "7) Click \"Get code\" on the right side of the Verification Code field." },
+        { t: "8) Enter the code that arrives in your new email inbox." },
+        { t: "9) Click \"Confirm\"." },
+      ]
+    }
+  ]
+};
+
+let currentLang = "ru";
+try {
+  const savedLang = localStorage.getItem("sk_lang");
+  if (savedLang === "ru" || savedLang === "en") currentLang = savedLang;
+} catch {}
+let accountPlatform = "unknown";
+let lastMailCodeObj = null;
+
+function tr() { return I18N[currentLang] || I18N.ru; }
+
+function updatePlatformBadge() {
+  const tag = document.getElementById("platform-tag");
+  if (accountPlatform === "ios") {
+    tag.textContent = "🍏 iOS";
+    tag.hidden = false;
+  } else if (accountPlatform === "android") {
+    tag.textContent = "🤖 Android";
+    tag.hidden = false;
+  } else {
+    tag.textContent = "";
+    tag.hidden = true;
+  }
+}
+
+function renderGuide() {
+  const container = document.getElementById("guide-content");
+  container.replaceChildren();
+  for (const sec of GUIDE_DATA[currentLang]) {
+    const card = document.createElement("section");
+    card.className = "guide-card";
+    const h3 = document.createElement("h3");
+    h3.textContent = sec.title;
+    const list = document.createElement("div");
+    list.className = "guide-lines";
+    for (const item of sec.lines) {
+      if (item.alert) {
+        const box = document.createElement("div");
+        box.className = "guide-callout";
+        box.textContent = item.t;
+        list.append(box);
+        continue;
+      }
+      const p = document.createElement("p");
+      p.className = "guide-line" + (item.cls ? " " + item.cls : "");
+      p.textContent = item.t;
+      if (item.link) {
+        const a = document.createElement("a");
+        a.href = item.link;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = item.link;
+        p.append(a);
+      }
+      list.append(p);
+    }
+    card.append(h3, list);
+    container.append(card);
+  }
+}
+
+function renderMailCodeKind(code) {
+  const el = document.getElementById("mail-code-kind");
+  if (!code || !code.value) {
+    el.hidden = true;
+    el.textContent = "";
+    return;
+  }
+  const p = code.purpose;
+  const text = currentLang === "en" ? (p?.english || "Verification code") : (p?.title || "Код подтверждения");
+  el.textContent = text;
+  el.hidden = false;
+}
+
+function applyLanguage(lang, persist = true) {
+  currentLang = lang === "en" ? "en" : "ru";
+  if (persist) {
+    try { localStorage.setItem("sk_lang", currentLang); } catch {}
+  }
+  root.lang = currentLang;
+  const t = tr();
+  document.title = t.pageTitle;
+  document.getElementById("lang-toggle").textContent = t.langBtn;
+  document.getElementById("lang-toggle").setAttribute("aria-label", t.langToggleAria);
+  document.getElementById("theme").setAttribute("aria-label", t.themeAria);
+  document.querySelector(".tabs-bar").setAttribute("aria-label", t.tabsAria);
+  document.getElementById("lbl-tab-account").textContent = t.tabAccount;
+  document.getElementById("lbl-tab-mail").textContent = t.tabMail;
+  document.getElementById("lbl-tab-transfer").textContent = t.tabTransfer;
+  document.getElementById("lbl-tab-guide").textContent = t.tabGuide;
+  document.getElementById("hero-title").textContent = t.heroTitle;
+  document.getElementById("hero-sub").textContent = t.heroSub;
+  if (!deviceToken && !statusBanner.classList.contains("is-error")) status.textContent = t.statusIdle;
+  else if (transferStage === "done") status.textContent = t.statusDone;
+  else if (deviceToken && !statusBanner.classList.contains("is-error")) status.textContent = t.statusUnlocked;
+  document.getElementById("retry-access").textContent = t.retryAccess;
+  document.getElementById("lbl-email").textContent = t.lblEmail;
+  document.getElementById("lbl-password").textContent = t.lblPassword;
+  document.getElementById("copy-email").textContent = t.copy;
+  document.getElementById("copy-password").textContent = t.copy;
+  const pwInput = document.getElementById("password");
+  document.getElementById("show-password").textContent = pwInput.type === "password" ? t.show : t.hide;
+  document.getElementById("jump-transfer").textContent = t.jumpTransfer;
+  document.getElementById("jump-mail").textContent = t.jumpMail;
+  document.getElementById("pre-step-1").textContent = t.pre1;
+  document.getElementById("pre-step-2").textContent = t.pre2;
+  document.getElementById("pre-step-3").textContent = t.pre3;
+  document.getElementById("mail-title").textContent = t.mailTitle;
+  document.getElementById("lbl-mail-code").textContent = t.lblMailCode;
+  document.getElementById("copy-mail-code").textContent = t.copy;
+  document.getElementById("get-mail-code").textContent = t.getMailCode;
+  document.getElementById("open-mail").textContent = t.openMail;
+  document.getElementById("inbox-title").textContent = t.inboxTitle;
+  document.getElementById("close-mail").setAttribute("aria-label", t.closeMailAria);
+  document.getElementById("refresh-mail").textContent = t.refresh;
+  document.getElementById("mail-back").textContent = t.toList;
+  const emptyMsg = document.getElementById("mail-empty-msg");
+  if (emptyMsg) emptyMsg.textContent = t.selectLetter;
+  document.getElementById("transfer-title").textContent = t.transferTitle;
+  document.getElementById("stp-1").textContent = t.stp1;
+  document.getElementById("stp-2").textContent = t.stp2;
+  document.getElementById("stp-3").textContent = t.stp3;
+  document.getElementById("stp-4").textContent = t.stp4;
+  document.getElementById("stp-5").textContent = t.stp5;
+  document.getElementById("lbl-transfer-email").textContent = t.lblTransferEmail;
+  document.getElementById("lbl-transfer-password").textContent = t.lblTransferPass;
+  document.getElementById("transfer-password").placeholder = t.transferPassPh;
+  const tpwInput = document.getElementById("transfer-password");
+  document.getElementById("toggle-transfer-password").textContent = tpwInput.type === "password" ? t.show : t.hide;
+  document.getElementById("transfer-start").textContent = t.transferStart;
+  document.getElementById("transfer-back-code").textContent = t.transferBack;
+  document.getElementById("transfer-code").placeholder = t.codePh;
+  document.getElementById("transfer-fetch-old-code").textContent = t.fetchOldCode;
+  document.getElementById("transfer-resend").textContent = t.resend;
+  document.getElementById("transfer-cancel").textContent = t.cancel;
+  document.getElementById("guide-title").textContent = t.guideTitle;
+  updatePlatformBadge();
+  renderMailCodeKind(lastMailCodeObj);
+  renderGuide();
+  if (typeof renderTour === "function") renderTour();
+  if (typeof renderTransfer === "function") renderTransfer({
+    stage: transferStage,
+    message: transferStatus.hidden ? "" : transferStatus.textContent,
+    ok: transferStatus.classList.contains("is-error") ? false : undefined
+  }, {reloadFrame: false});
+}
+
+const tabButtons = Array.from(document.querySelectorAll('[role="tab"]'));
+const tabPanels = {
+  account: document.getElementById("panel-account"),
+  mail: document.getElementById("panel-mail"),
+  transfer: document.getElementById("panel-transfer"),
+  guide: document.getElementById("panel-guide"),
+};
+let activeTab = "account";
+function setActiveTab(name, focusTab) {
+  const btn = tabButtons.find(b => b.dataset.tab === name);
+  if (!btn || btn.disabled || btn.hidden) return;
+  activeTab = name;
+  for (const b of tabButtons) {
+    const selected = b.dataset.tab === name;
+    b.setAttribute("aria-selected", String(selected));
+    b.tabIndex = selected ? 0 : -1;
+  }
+  for (const [key, panel] of Object.entries(tabPanels)) {
+    panel.hidden = key !== name;
+  }
+  if (focusTab) btn.focus();
+}
+for (const btn of tabButtons) {
+  btn.addEventListener("click", () => setActiveTab(btn.dataset.tab));
+  btn.addEventListener("keydown", event => {
+    const visible = tabButtons.filter(b => !b.hidden && !b.disabled);
+    const idx = visible.indexOf(btn);
+    if (idx < 0) return;
+    let next = -1;
+    if (event.key === "ArrowRight") next = (idx + 1) % visible.length;
+    else if (event.key === "ArrowLeft") next = (idx - 1 + visible.length) % visible.length;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = visible.length - 1;
+    if (next >= 0) {
+      event.preventDefault();
+      setActiveTab(visible[next].dataset.tab, true);
+    }
+  });
+}
+document.getElementById("jump-transfer").addEventListener("click", () => setActiveTab("transfer"));
+document.getElementById("jump-mail").addEventListener("click", () => setActiveTab("mail"));
+
+const token = location.hash.slice(1);
+const status = document.getElementById("status");
+const statusBanner = document.getElementById("status-banner");
+const error = document.getElementById("error");
+const retryAccess = document.getElementById("retry-access");
+const encoder = new TextEncoder();
+let bindingKey = "";
+let sessionKey;
+let tokenId;
+let deviceToken;
+let mailboxSupported = false;
+
+function base64(bytes) {
+  return btoa(String.fromCharCode(...bytes));
+}
+function bytes(value) {
+  return Uint8Array.from(atob(value), char => char.charCodeAt(0));
+}
+function hex(buffer) {
+  return Array.from(new Uint8Array(buffer), value => value.toString(16).padStart(2, "0")).join("");
+}
+class ClaimNetworkError extends Error {}
+
+function claimTransport(signal, session) {
+  let preferred = 0;
+  return async (path, options = {}) => {
+    for (const index of [preferred, 1 - preferred]) {
+      if (signal.aborted) throw signal.reason || new DOMException("Aborted", "AbortError");
+      const attempt = new AbortController();
+      const cancel = () => attempt.abort();
+      signal.addEventListener("abort", cancel, {once:true});
+      const timer = setTimeout(cancel, 5000);
+      try {
+        const response = await fetch(solkniFirebase.url(FIREBASE_HOSTS[index] + "/" + TRANSPORT + path, session), {
+          ...options, signal:attempt.signal, cache:"no-store",
+        });
+        if (response.status < 500) {
+          preferred = index;
+          return response;
+        }
+      } catch (cause) {
+        if (signal.aborted) throw signal.reason || cause;
+        if (!(cause instanceof TypeError) && cause.name !== "AbortError") throw cause;
+      } finally {
+        clearTimeout(timer);
+        signal.removeEventListener("abort", cancel);
+      }
+    }
+    throw new ClaimNetworkError(tr().rpcNetwork);
+  };
+}
+async function rpc(payload) {
+  const rid = hex(crypto.getRandomValues(new Uint8Array(16)));
+  const created = Date.now();
+  const nonce = crypto.getRandomValues(new Uint8Array(12));
+  const session = await solkniFirebase.getSession();
+  const requestId = session.localId + "_" + tokenId + "_" + rid;
+  const additionalData = encoder.encode(requestId + ":" + created);
+  const fullPayload = { ...payload, lang: currentLang };
+  const encrypted = await crypto.subtle.encrypt(
+    {name:"AES-GCM", iv:nonce, additionalData}, sessionKey, encoder.encode(JSON.stringify(fullPayload)));
+  const envelope = {v:1, created, nonce:base64(nonce), data:base64(new Uint8Array(encrypted))};
+  const controller = new AbortController();
+  const isTransfer = payload.op?.startsWith("transfer_");
+  const isTransferWrite = isTransfer && payload.op !== "transfer_status";
+  const timeout = isTransfer ? 90000 : 35000;
+  const deadline = Date.now() + timeout;
+  const timer = setTimeout(() => controller.abort(), timeout);
+  try {
+    // Keep the request ID and encrypted body identical when switching hosts.
+    const transport = claimTransport(controller.signal, session);
+    let receivedResponse = false;
+    let networkError;
+    try {
+      const sent = await transport("/requests/" + requestId + ".json",
+        {method:"PUT", body:JSON.stringify(envelope)});
+      if (!sent.ok) throw Error(tr().rpcUnavailable);
+    } catch (cause) {
+      if (!isTransferWrite || !(cause instanceof ClaimNetworkError)) throw cause;
+      // The write may have arrived even when the browser did not see its response.
+      // Poll the original receipt before asking the buyer to take any action.
+      networkError = cause;
+    }
+    while (Date.now() < deadline - 1000) {
+      let result;
+      try {
+        const response = await transport("/responses/" + requestId + ".json");
+        if (!response.ok) throw Error(tr().rpcReadFail);
+        result = await response.json();
+        receivedResponse = true;
+      } catch (cause) {
+        if (controller.signal.aborted) break;
+        if (!isTransfer || (!(cause instanceof ClaimNetworkError) && !(cause instanceof TypeError))) throw cause;
+        networkError = new ClaimNetworkError(tr().rpcNetwork);
+        await new Promise(resolve => setTimeout(resolve, 1500));
+        continue;
+      }
+      if (result) {
+        if (result.v !== 1 || result.created !== created) throw Error(tr().rpcVerifyFail);
+        const decoded = await crypto.subtle.decrypt(
+          {name:"AES-GCM", iv:bytes(result.nonce), additionalData}, sessionKey, bytes(result.data));
+        return JSON.parse(new TextDecoder().decode(decoded));
+      }
+      await new Promise(resolve => setTimeout(resolve, 700));
+    }
+    if (networkError && !receivedResponse) throw networkError;
+    throw Error(tr().rpcTimeout);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+async function unlock() {
+  error.textContent = "";
+  statusBanner.classList.remove("is-error", "is-done");
+  retryAccess.disabled = true;
+  status.textContent = tr().statusChecking;
+  try {
+    let device = deviceToken;
+    try { device = localStorage.getItem(bindingKey); } catch {}
+    const result = await rpc({op:"access", ...(device ? {device} : {})});
+    if (!result.ok) {
+      status.textContent = result.message;
+      statusBanner.classList.add("is-error");
+      retryAccess.hidden = false;
+      return;
+    }
+    try { localStorage.setItem(bindingKey, result.device); } catch {
+      error.textContent = tr().storageWarn;
+    }
+    document.getElementById("email").value = result.email;
+    document.getElementById("password").value = result.password;
+    deviceToken = result.device;
+    accountPlatform = result.platform || "unknown";
+    updatePlatformBadge();
+    mailboxSupported = !!result.mailbox;
+    document.getElementById("mailbox").hidden = !mailboxSupported;
+    document.getElementById("mail-address").textContent = result.email;
+    document.getElementById("account").hidden = false;
+    document.getElementById("pre-unlock-steps").hidden = true;
+    document.getElementById("nav-mail").hidden = !mailboxSupported;
+    document.getElementById("nav-mail").disabled = !mailboxSupported;
+    document.getElementById("jump-mail").hidden = !mailboxSupported;
+    document.getElementById("nav-transfer").disabled = false;
+    retryAccess.hidden = true;
+    status.textContent = tr().statusUnlocked;
+    restoreTransfer();
+  } catch (cause) {
+    retryAccess.hidden = false;
+    status.textContent = tr().heroTitle;
+    statusBanner.classList.add("is-error");
+    error.textContent = cause.name === "AbortError" ? tr().rpcTimeout : cause.message;
+  } finally {
+    retryAccess.disabled = false;
+  }
+}
+retryAccess.addEventListener("click", () => unlock());
+document.getElementById("show-password").addEventListener("click", event => {
+  const input = document.getElementById("password");
+  input.type = input.type === "password" ? "text" : "password";
+  event.target.textContent = input.type === "password" ? tr().show : tr().hide;
+});
+document.getElementById("toggle-transfer-password").addEventListener("click", event => {
+  const input = document.getElementById("transfer-password");
+  input.type = input.type === "password" ? "text" : "password";
+  event.target.textContent = input.type === "password" ? tr().show : tr().hide;
+});
+for (const field of ["email", "password"]) {
+  document.getElementById("copy-" + field).addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(document.getElementById(field).value);
+      error.textContent = "";
+      status.textContent = field === "email" ? tr().copiedEmail : tr().copiedPass;
+    } catch { error.textContent = tr().copyManual; }
+  });
+}
+const mailDialog = document.getElementById("mail-dialog");
+const mailStatus = document.getElementById("mail-status");
+const inboxStatus = document.getElementById("inbox-status");
+const mailNotice = document.getElementById("mail-notice");
+const inboxList = document.getElementById("inbox-list");
+const mailContent = document.getElementById("mail-content");
+const mailLayout = document.getElementById("mail-layout");
+let mailBusy = false;
+let mailGeneration = 0;
+let lastMailRequest = 0;
+function mailDate(value) {
+  const date = new Date(value);
+  return value && Number.isFinite(date.getTime()) ? date.toLocaleString(currentLang === "en" ? "en-US" : "ru-RU", {day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}) : "";
+}
+function setMailCode(code) {
+  lastMailCodeObj = code || null;
+  document.getElementById("mail-code").value = code?.value || "";
+  document.getElementById("copy-mail-code").disabled = !code?.value;
+  renderMailCodeKind(code);
+  if (code && code.value) {
+    mailStatus.hidden = true;
+    mailStatus.textContent = "";
+  } else {
+    mailStatus.hidden = false;
+    mailStatus.textContent = tr().noFreshCode;
+  }
+}
+async function mailRequest(payload) {
+  if (!deviceToken) throw Error(tr().needOpenLink);
+  const delay = Math.max(0, 2300 - (Date.now() - lastMailRequest));
+  if (delay) await new Promise(resolve => setTimeout(resolve, delay));
+  lastMailRequest = Date.now();
+  const result = await rpc({...payload, device:deviceToken});
+  if (!result.ok) throw Error(result.message || tr().mailFail);
+  return result;
+}
+async function mailTask(work, statusText) {
+  if (mailBusy) return;
+  mailBusy = true;
+  for (const id of ["get-mail-code", "refresh-mail", "open-mail", "transfer-fetch-old-code"]) document.getElementById(id).disabled = true;
+  mailNotice.textContent = "";
+  inboxStatus.textContent = statusText;
+  try { await work(); }
+  catch (cause) {
+    const message = cause.name === "AbortError" ? tr().mailTimeout : cause.message;
+    mailNotice.textContent = message;
+    mailStatus.hidden = false;
+    mailStatus.textContent = message;
+    inboxStatus.textContent = tr().mailFail;
+  } finally {
+    mailBusy = false;
+    for (const id of ["get-mail-code", "refresh-mail", "open-mail", "transfer-fetch-old-code"]) document.getElementById(id).disabled = false;
+  }
+}
+function textElement(tag, value, className) {
+  const element = document.createElement(tag);
+  element.textContent = value || "";
+  if (className) element.className = className;
+  return element;
+}
+async function loadInbox(before) {
+  await mailTask(async () => {
+    const result = await mailRequest({op:"mail_list", ...(before ? {before} : {})});
+    if (!before) {
+      mailGeneration++;
+      inboxList.replaceChildren();
+      mailContent.replaceChildren(textElement("p", tr().selectLetter));
+      mailLayout.classList.remove("reading");
+      document.getElementById("mail-back").hidden = true;
+      setMailCode(result.code);
+    }
+    inboxList.querySelector(".load-more")?.remove();
+    for (const message of result.messages) {
+      const button = textElement("button", "", "mail-item");
+      button.type = "button";
+      button.dataset.messageId = message.id;
+      button.setAttribute("aria-pressed", "false");
+      button.append(textElement("strong", message.subject || "(No subject)"),textElement("span", message.sender),textElement("time", mailDate(message.date)),textElement("span",message.preview,"preview"));
+      button.addEventListener("click", () => loadLetter(message.id, button));
+      inboxList.append(button);
+    }
+    if (result.next) {
+      const more = textElement("button", currentLang === "en" ? "Show more" : "Показать ещё", "btn secondary load-more");
+      more.type = "button";
+      more.addEventListener("click", () => loadInbox(result.next));
+      inboxList.append(more);
+    }
+    if (!inboxList.children.length) inboxList.append(textElement("p", tr().noLetters));
+    inboxStatus.textContent = tr().lettersShown + inboxList.querySelectorAll(".mail-item").length;
+    mailNotice.textContent = result.notice || "";
+  }, tr().loadingInbox);
+}
+async function loadLetter(messageId, button) {
+  await mailTask(async () => {
+    const generation = mailGeneration;
+    const result = await mailRequest({op:"mail_read", message_id:messageId});
+    if (generation !== mailGeneration) return;
+    const message = result.message;
+    for (const item of inboxList.querySelectorAll(".mail-item")) item.setAttribute("aria-pressed", String(item === button));
+    mailContent.replaceChildren(textElement("h3", message.subject || "(No subject)"),textElement("div", message.sender + "\n" + mailDate(message.date), "mail-meta"));
+    const body = textElement("pre", message.text || tr().noTextVersion, "mail-body");
+    if (message.html) {
+      const tabs = document.createElement("div");
+      tabs.className = "view-tabs";
+      const plain = textElement("button", currentLang === "en" ? "Text" : "Текст", "btn secondary");
+      const formatted = textElement("button", currentLang === "en" ? "Formatted" : "С оформлением", "btn secondary");
+      plain.type = formatted.type = "button";
+      plain.setAttribute("aria-pressed", "true");
+      formatted.setAttribute("aria-pressed", "false");
+      const frame = document.createElement("iframe");
+      frame.title = "Message content";
+      frame.setAttribute("sandbox", "allow-popups allow-popups-to-escape-sandbox");
+      frame.referrerPolicy = "no-referrer";
+      frame.hidden = true;
+      frame.srcdoc = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'"><style>body{font:15px/1.6 system-ui;color:#222;margin:14px;overflow-wrap:anywhere}table{max-width:100%}pre{white-space:pre-wrap}a{color:#3b5bff}</style></head><body>' + message.html + '</body></html>';
+      plain.addEventListener("click", () => {body.hidden=false;frame.hidden=true;plain.setAttribute("aria-pressed","true");formatted.setAttribute("aria-pressed","false");});
+      formatted.addEventListener("click", () => {body.hidden=true;frame.hidden=false;plain.setAttribute("aria-pressed","false");formatted.setAttribute("aria-pressed","true");});
+      tabs.append(plain, formatted);
+      mailContent.append(tabs, body, frame);
+    } else mailContent.append(body);
+    if (message.attachments.length) mailContent.append(textElement("p", (currentLang === "en" ? "Attachments · " : "Вложения · ") + message.attachments.join(", "), "hint"));
+    mailLayout.classList.add("reading");
+    document.getElementById("mail-back").hidden = false;
+    inboxStatus.textContent = tr().letterOpened;
+    mailContent.scrollTop = 0;
+  }, tr().openingLetter);
+}
+document.getElementById("get-mail-code").addEventListener("click", () => {
+  if (!mailBusy) {
+    lastMailCodeObj = null;
+    document.getElementById("mail-code").value = "";
+    document.getElementById("copy-mail-code").disabled = true;
+    renderMailCodeKind(null);
+    mailStatus.hidden = false;
+    mailStatus.textContent = tr().checkingMail;
+  }
+  mailTask(async () => { const result=await mailRequest({op:"mail_code"}); setMailCode(result.code); inboxStatus.textContent=tr().mailChecked; }, tr().searchingCode);
+});
+document.getElementById("transfer-fetch-old-code").addEventListener("click", () => {
+  if (mailBusy || transferStage !== "old_code") return;
+  transferStatus.hidden = false;
+  transferStatus.classList.remove("is-error");
+  transferStatus.textContent = tr().fetchingOld;
+  mailTask(async () => {
+    try {
+      const result = await mailRequest({op:"mail_code"});
+      setMailCode(result.code);
+      if (result.code?.value) {
+        document.getElementById("transfer-code").value = result.code.value;
+        transferStatus.textContent = tr().fetchedOldOk;
+      } else {
+        transferStatus.textContent = tr().fetchedOldNone;
+      }
+    } catch (cause) {
+      transferStatus.hidden = false;
+      transferStatus.classList.add("is-error");
+      transferStatus.textContent = cause.message || tr().mailFail;
+      throw cause;
+    }
+  }, tr().searchingCode);
+});
+document.getElementById("copy-mail-code").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(document.getElementById("mail-code").value); mailStatus.hidden=false; mailStatus.textContent=tr().codeCopied; }
+  catch { mailStatus.hidden=false; mailStatus.textContent=tr().copyCodeManual; }
+});
+document.getElementById("open-mail").addEventListener("click", () => { mailDialog.showModal(); loadInbox(); });
+document.getElementById("close-mail").addEventListener("click", () => mailDialog.close());
+document.getElementById("refresh-mail").addEventListener("click", () => loadInbox());
+document.getElementById("mail-back").addEventListener("click", () => { mailLayout.classList.remove("reading"); document.getElementById("mail-back").hidden=true; });
+
+// JavaScript, SolKni account transfer, modern browsers, official ChillyRoom web build 2026-11-11.
+const transferForm=document.getElementById('transfer-form');
+const transferStatus=document.getElementById('transfer-status');
+const transferFrame=document.getElementById('transfer-captcha');
+const STEP_ORDER=['idle','old_captcha','old_code','new_captcha','new_code'];
+let transferStage='idle';
+let transferRegion='cn';
+let transferBusy=false;
+let transferFrameVersion=0;
+let transferCooldownUntil=0;
+let resendFromStage='';
+const PASSWORD_RULE=/^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d!@#$%^&*()_+={}\[\]:;"'<>?,.\/-]{8,128}$/;
+
+function updateStepper(stage){
+  const items=document.querySelectorAll('#transfer-stepper li');
+  const activeIdx=stage==='done'?STEP_ORDER.length:STEP_ORDER.indexOf(stage);
+  items.forEach((li,idx)=>{
+    li.classList.toggle('is-active',stage!=='done'&&idx===activeIdx);
+    li.classList.toggle('is-done',stage==='done'||(activeIdx>=0&&idx<activeIdx));
+  });
+  const badge=document.getElementById('nav-transfer-badge');
+  if(stage==='idle'){badge.hidden=true;}
+  else if(stage==='done'){badge.hidden=false;badge.textContent='OK';}
+  else if(stage==='uncertain'){badge.hidden=false;badge.textContent='!';}
+  else{badge.hidden=false;badge.textContent=String(Math.max(1,activeIdx+1));}
+}
+
+async function restoreTransfer(){
+  try{
+    const result=await rpc({op:'transfer_status',device:deviceToken});
+    if(result.platform&&result.platform!=='unknown'){accountPlatform=result.platform;updatePlatformBadge();}
+    if(result.ok&&result.stage!=='idle'){
+      document.getElementById('transfer-email').value=result.email||'';
+      renderTransfer(result);
+      setActiveTab('transfer');
+    }
+  }catch{}
+}
+function renderTransfer(result,opts){
+  const t=tr();
+  const reloadFrame=opts?.reloadFrame!==false;
+  if(result&&(result.region==='sgp'||result.region==='cn'))transferRegion=result.region;
+  if(typeof result?.cooldown==='number')transferCooldownUntil=Date.now()+Math.max(0,result.cooldown)*1000;
+  if(result.stage){
+    transferStage=result.stage;
+    if(!['old_captcha','new_captcha'].includes(transferStage))resendFromStage='';
+  }
+  const msg=result.message||'';
+  transferStatus.textContent=msg;
+  transferStatus.hidden=!msg;
+  transferStatus.classList.toggle('is-error',result?.ok===false);
+  transferStatus.classList.toggle('is-done',transferStage==='done');
+  const challenge=['old_captcha','new_captcha'].includes(transferStage);
+  transferFrame.hidden=!challenge;
+  if(challenge&&reloadFrame)transferFrame.src='captcha.html?v=20261203-i18n-'+(++transferFrameVersion)+'&region='+encodeURIComponent(transferRegion)+'&lang='+encodeURIComponent(currentLang);
+  const transferEmail=document.getElementById('transfer-email').value.trim();
+  document.getElementById('transfer-back-code').hidden=!((transferStage==='old_captcha'&&resendFromStage==='old_code')||(transferStage==='new_captcha'&&resendFromStage==='new_code'));
+  document.getElementById('transfer-start').hidden=transferStage!=='idle';
+  document.getElementById('transfer-code-row').hidden=!['old_code','new_code'].includes(transferStage);
+  document.getElementById('transfer-fetch-old-code').hidden=!(transferStage==='old_code'&&mailboxSupported);
+  document.getElementById('transfer-code-label').textContent=transferStage==='old_code'?t.codeFromOldLbl:t.codeFromNewLbl(transferEmail);
+  document.getElementById('transfer-confirm').textContent=transferStage==='old_code'?t.confirmOld:t.confirmNew;
+  document.getElementById('transfer-cancel').hidden=['idle','done','uncertain'].includes(transferStage);
+  document.getElementById('transfer-resend').hidden=!['old_code','new_code'].includes(transferStage);
+  for(const id of ['transfer-email','transfer-password'])document.getElementById(id).readOnly=transferStage!=='idle';
+  for(const el of document.querySelectorAll('#transfer-form button'))el.disabled=transferBusy;
+  document.getElementById('transfer-step').textContent=t.stepNames[transferStage]||'…';
+  updateStepper(transferStage);
+  if(['new_captcha','new_code'].includes(transferStage)){
+    lastMailCodeObj=null;
+    const mailCodeInput=document.getElementById('mail-code');
+    if(mailCodeInput.value){
+      mailCodeInput.value='';
+      document.getElementById('copy-mail-code').disabled=true;
+    }
+    renderMailCodeKind(null);
+    mailStatus.hidden=false;
+    mailStatus.textContent=t.mailOldOnlyNotice;
+  }
+  if(transferStage==='done'){
+    document.getElementById('transfer-code-row').hidden=true;
+    document.getElementById('transfer-password').value='';
+    document.getElementById('email').value='';
+    document.getElementById('password').value='';
+    document.getElementById('mailbox').hidden=true;
+    document.getElementById('nav-mail').disabled=true;
+    document.getElementById('jump-mail').hidden=true;
+    document.getElementById('copy-email').disabled=true;
+    document.getElementById('copy-password').disabled=true;
+    document.getElementById('show-password').disabled=true;
+    statusBanner.classList.add('is-done');
+    status.textContent=t.statusDone;
+  }
+}
+async function transferAction(payload){
+  if(transferBusy)return;
+  transferBusy=true;
+  for(const el of document.querySelectorAll('#transfer-form button'))el.disabled=true;
+  transferStatus.hidden=false;
+  transferStatus.classList.remove('is-error');
+  transferStatus.textContent=payload.op==='transfer_confirm'?tr().sendingConfirm:tr().checkingChilly;
+  try{
+    const result=await rpc({...payload,device:deviceToken});
+    if(result.ok){
+      if(payload.op==='transfer_cancel')transferStage='idle';
+      if(result.stage==='cancelled')delete result.stage;
+      document.getElementById('transfer-code').value='';
+      renderTransfer(result);
+    }else{
+      if(result.stage)transferStage=result.stage;
+      renderTransfer({ok:false,message:result.message||tr().netErr,region:result.region,cooldown:result.cooldown},{reloadFrame:payload.op!=='transfer_send_code'});
+    }
+    return result;
+  }catch(cause){
+    transferStatus.hidden=false;
+    transferStatus.classList.add('is-error');
+    transferStatus.textContent=cause.message||tr().netErr;
+    if(payload.op==='transfer_confirm'){
+      transferStage='uncertain';
+      renderTransfer({ok:false,message:tr().uncertainMsg});
+    }
+  }finally{
+    transferBusy=false;
+    for(const el of document.querySelectorAll('#transfer-form button'))el.disabled=false;
+    if(transferStage==='uncertain')document.getElementById('transfer-confirm').disabled=true;
+  }
+}
+transferForm.addEventListener('submit',async event=>{
+  event.preventDefault();
+  if(transferStage==='idle'){
+    if(!deviceToken)return;
+    if(!transferForm.reportValidity())return;
+    const passwordValue=document.getElementById('transfer-password').value;
+    if(!PASSWORD_RULE.test(passwordValue)){
+      transferStatus.hidden=false;
+      transferStatus.classList.add('is-error');
+      transferStatus.textContent=tr().badPass;
+      return;
+    }
+    await transferAction({op:'transfer_start',email:document.getElementById('transfer-email').value.trim(),password:passwordValue});
+  }else if(['old_code','new_code'].includes(transferStage)){
+    const code=document.getElementById('transfer-code').value.trim();
+    if(!/^\d{4,8}$/.test(code)){
+      transferStatus.hidden=false;
+      transferStatus.classList.add('is-error');
+      transferStatus.textContent=tr().badCode;
+      return;
+    }
+    await transferAction({op:transferStage==='old_code'?'transfer_verify_old':'transfer_confirm',code});
+  }
+});
+document.getElementById('transfer-cancel').addEventListener('click',()=>{resendFromStage='';transferAction({op:'transfer_cancel'});});
+document.getElementById('transfer-resend').addEventListener('click',()=>{
+  if(transferBusy)return;
+  const waitSec=Math.ceil((transferCooldownUntil-Date.now())/1000);
+  if(waitSec>0){
+    transferStatus.hidden=false;
+    transferStatus.textContent=tr().cooldownMsg(waitSec);
+    return;
+  }
+  resendFromStage=transferStage;
+  transferStage=transferStage==='old_code'?'old_captcha':'new_captcha';
+  renderTransfer({message:tr().resendPrompt});
+});
+document.getElementById('transfer-back-code').addEventListener('click',()=>{
+  if(transferBusy||!['old_code','new_code'].includes(resendFromStage))return;
+  const targetStage=resendFromStage;
+  resendFromStage='';
+  renderTransfer({stage:targetStage,message:tr().backPrompt});
+});
+window.addEventListener('message',async event=>{
+  if(event.origin!==location.origin||event.source!==transferFrame.contentWindow||event.data?.source!=='solkni-chilly-captcha')return;
+  if(!['old_captcha','new_captcha'].includes(transferStage))return;
+  if(event.data.type==='proof'){
+    const result=await transferAction({op:'transfer_send_code',proof:event.data.proof});
+    if(transferFrame.contentWindow)transferFrame.contentWindow.postMessage({source:'solkni-transfer',type:'server-result',ok:!!result?.ok,message:result?.message},location.origin);
+  }else if(event.data.type==='error'){
+    transferStatus.hidden=false;
+    transferStatus.classList.add('is-error');
+    transferStatus.textContent=String(event.data.message||tr().captchaUnavailable);
+  }
+});
+
+// Language toggle & mandatory first-visit modal + anchored unskippable tab spotlight tour
+const langDialog=document.getElementById("lang-dialog");
+const tourLayer=document.getElementById("tour-layer");
+const tourSpotlight=document.getElementById("tour-spotlight");
+const tourPopover=document.getElementById("tour-popover");
+const tourArrow=document.getElementById("tour-arrow");
+const tourContent=document.getElementById("tour-content");
+const TOUR_STORAGE_KEY="sk_tabs_tour_v2";
+const TOUR_TAB_IDS=["nav-account","nav-mail","nav-transfer","nav-guide"];
+let tourStepIndex=0;
+
+function needsTabsTour(){
+  try{return localStorage.getItem(TOUR_STORAGE_KEY)!=="1";}catch{return true;}
+}
+function isTourOpen(){return !tourLayer.hidden;}
+function positionTour(){
+  if(!isTourOpen())return;
+  const targetId=TOUR_TAB_IDS[tourStepIndex]||TOUR_TAB_IDS[0];
+  let target=document.getElementById(targetId);
+  for(const b of tabButtons)b.classList.toggle("is-tour-target",b===target);
+  let rect=target&&!target.hidden?target.getBoundingClientRect():null;
+  if(!rect||rect.width<10||rect.height<10){
+    const fallback=document.querySelector(".tabs");
+    rect=fallback.getBoundingClientRect();
+  }
+  const pad=5;
+  tourSpotlight.style.left=(rect.left-pad)+"px";
+  tourSpotlight.style.top=(rect.top-pad)+"px";
+  tourSpotlight.style.width=(rect.width+pad*2)+"px";
+  tourSpotlight.style.height=(rect.height+pad*2)+"px";
+
+  const vw=window.innerWidth;
+  const margin=12;
+  const popW=Math.min(430,vw-margin*2);
+  tourPopover.style.width=popW+"px";
+  const tabCenterX=rect.left+rect.width/2;
+  const popLeft=Math.max(margin,Math.min(vw-popW-margin,tabCenterX-popW/2));
+  const popTop=rect.bottom+18;
+  tourPopover.style.left=popLeft+"px";
+  tourPopover.style.top=popTop+"px";
+  tourArrow.style.left=Math.max(popLeft+22,Math.min(popLeft+popW-22,tabCenterX))+"px";
+  tourArrow.style.top=popTop+"px";
+}
+function renderTour(animateStep=false){
+  const t=tr();
+  const steps=t.tourSteps||[];
+  if(!steps.length)return;
+  if(tourStepIndex>=steps.length)tourStepIndex=steps.length-1;
+  if(tourStepIndex<0)tourStepIndex=0;
+  const cur=steps[tourStepIndex];
+  document.getElementById("tour-step-pill").textContent=t.tourStep(tourStepIndex+1,steps.length);
+  document.getElementById("tour-subhead").textContent=t.tourSubhead;
+  document.getElementById("tour-progress-fill").style.width=((tourStepIndex+1)/steps.length*100)+"%";
+  document.getElementById("tour-title").textContent=cur.title;
+  document.getElementById("tour-desc").textContent=cur.desc;
+  const prevBtn=document.getElementById("tour-prev");
+  const nextBtn=document.getElementById("tour-next");
+  prevBtn.textContent=t.tourPrev;
+  prevBtn.hidden=tourStepIndex===0;
+  nextBtn.textContent=tourStepIndex===steps.length-1?t.tourFinish:t.tourNext;
+  if(animateStep){
+    tourContent.classList.remove("is-step-in");
+    void tourContent.offsetWidth;
+    tourContent.classList.add("is-step-in");
+    tourSpotlight.classList.remove("is-glint");
+    void tourSpotlight.offsetWidth;
+    tourSpotlight.classList.add("is-glint");
+  }
+  if(isTourOpen())positionTour();
+}
+function openTourIfNeeded(){
+  if(!needsTabsTour()||isTourOpen())return;
+  tourStepIndex=0;
+  try{window.scrollTo({top:0,behavior:"instant"});}catch{window.scrollTo(0,0);}
+  tourLayer.hidden=false;
+  document.body.classList.add("tour-lock");
+  renderTour(true);
+  requestAnimationFrame(positionTour);
+  document.getElementById("tour-next").focus({preventScroll:true});
+}
+function closeTour(){
+  tourLayer.hidden=true;
+  document.body.classList.remove("tour-lock");
+  for(const b of tabButtons)b.classList.remove("is-tour-target");
+}
+
+document.getElementById("tour-shield").addEventListener("click",()=>{
+  tourPopover.classList.remove("is-nudge");
+  void tourPopover.offsetWidth;
+  tourPopover.classList.add("is-nudge");
+});
+window.addEventListener("resize",positionTour);
+window.addEventListener("scroll",positionTour,{passive:true});
+
+document.getElementById("tour-prev").addEventListener("click",()=>{
+  if(tourStepIndex>0){
+    tourStepIndex--;
+    renderTour(true);
+  }
+});
+document.getElementById("tour-next").addEventListener("click",()=>{
+  const total=(tr().tourSteps||[]).length;
+  if(tourStepIndex<total-1){
+    tourStepIndex++;
+    renderTour(true);
+    return;
+  }
+  try{localStorage.setItem(TOUR_STORAGE_KEY,"1");}catch{}
+  closeTour();
+});
+
+document.getElementById("lang-toggle").addEventListener("click",()=>applyLanguage(currentLang==="ru"?"en":"ru"));
+langDialog.addEventListener("cancel",event=>event.preventDefault());
+document.addEventListener("keydown",event=>{
+  if((langDialog.open||isTourOpen())&&event.key==="Escape")event.preventDefault();
+});
+for(const btn of document.querySelectorAll("[data-pick-lang]")){
+  btn.addEventListener("click",()=>{
+    applyLanguage(btn.dataset.pickLang);
+    if(langDialog.open)langDialog.close();
+    openTourIfNeeded();
+  });
+}
+let needsLangChoice=true;
+try{
+  const storedLang=localStorage.getItem("sk_lang");
+  if(storedLang==="ru"||storedLang==="en")needsLangChoice=false;
+}catch{}
+applyLanguage(currentLang,false);
+if(needsLangChoice)langDialog.showModal();
+else openTourIfNeeded();
+
+async function init() {
+  if (!/^[A-Za-z0-9_-]{43}$/.test(token)) return;
+  tokenId = hex(await crypto.subtle.digest("SHA-256", encoder.encode(token)));
+  const key = await crypto.subtle.digest("SHA-256", encoder.encode("SolKni claim transport v1:" + token));
+  sessionKey = await crypto.subtle.importKey("raw", key, "AES-GCM", false, ["encrypt", "decrypt"]);
+  bindingKey = "sk_claim_browser_" + tokenId;
+  await unlock();
+}
+init().catch(() => { error.textContent = tr().httpsErr; });
+</script>
+</body>
+</html>
