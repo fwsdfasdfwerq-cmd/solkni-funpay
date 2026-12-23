@@ -442,7 +442,7 @@ window.solkniFirebase = (() => {
       <ol class="steps" id="pre-unlock-steps">
         <li><b aria-hidden="true">1</b> <span id="pre-step-1">Откройте ссылку из автовыдачи.</span></li>
         <li><b aria-hidden="true">2</b> <span id="pre-step-2">Почта и пароль появятся автоматически — без кода из чата.</span></li>
-        <li><b aria-hidden="true">3</b> <span id="pre-step-3">Войдите в игру и загрузите прогресс из облака.</span></li>
+        <li><b aria-hidden="true">3</b> <span id="pre-step-3">В Soul Knight выберите «Учётная запись ChillyRoom». После входа нажмите на синее облако и выберите загрузку со стрелкой вниз.</span></li>
       </ol>
       <noscript><p>Для перехода к выдаче включите JavaScript.</p></noscript>
     </section>
@@ -515,7 +515,7 @@ window.solkniFirebase = (() => {
     </section>
 
     <section class="card panel" id="panel-guide" role="tabpanel" aria-labelledby="nav-guide" hidden>
-      <h2 id="guide-title">Инструкция</h2>
+      <h2 id="guide-title">Инструкция для Soul Knight</h2>
       <div class="guide-stack" id="guide-content"></div>
     </section>
   </main>
@@ -617,7 +617,7 @@ const I18N = {
     jumpGuide: "Инструкция по входу и смене",
     pre1: "Откройте ссылку из автовыдачи.",
     pre2: "Почта и пароль появятся автоматически — без кода из чата.",
-    pre3: "Войдите в игру и загрузите прогресс из облака.",
+    pre3: "В Soul Knight выберите «Учётная запись ChillyRoom». После входа нажмите на синее облако и выберите загрузку со стрелкой вниз.",
     mailTitle: "Почта выданного аккаунта",
     lblMailCode: "Код из последнего письма",
     getMailCode: "Получить код",
@@ -655,7 +655,7 @@ const I18N = {
     resend: "Отправить код повторно",
     cancel: "Отменить смену",
     stepNames: {idle:"Шаг 1 · Новые данные",old_captcha:"Шаг 2 · Проверка ChillyRoom",old_code:"Шаг 3 · Текущая почта",new_captcha:"Шаг 4 · Проверка для новой почты",new_code:"Шаг 5 · Новая почта",done:"Готово",uncertain:"Требуется проверка"},
-    guideTitle: "Инструкция",
+    guideTitle: "Инструкция для Soul Knight",
     badPass: "В новом игровом пароле нужны 8–128 символов: латинские буквы, цифры и стандартные спецсимволы без пробелов.",
     badCode: "Введите код из письма: от 4 до 8 цифр.",
     codeFromOldLbl: "Код из текущей почты (вкладка «Почта и код» или кнопка ниже)",
@@ -738,7 +738,7 @@ const I18N = {
     jumpGuide: "Sign-in & email change guide",
     pre1: "Open the auto-delivery link.",
     pre2: "Email and password appear automatically — no chat code required.",
-    pre3: "Sign in to the game and retrieve progress from the cloud.",
+    pre3: "In Soul Knight, select “ChillyRoom Account”. After signing in, tap the blue cloud icon and select “Retrieve Progress”.",
     mailTitle: "Account Mailbox",
     lblMailCode: "Code from latest email",
     getMailCode: "Get code",
@@ -776,7 +776,7 @@ const I18N = {
     resend: "Resend code",
     cancel: "Cancel transfer",
     stepNames: {idle:"Step 1 · New details",old_captcha:"Step 2 · ChillyRoom check",old_code:"Step 3 · Current email",new_captcha:"Step 4 · New email check",new_code:"Step 5 · New email",done:"Done",uncertain:"Needs verification"},
-    guideTitle: "Instructions",
+    guideTitle: "Soul Knight guide",
     badPass: "New password must be 8–128 characters with Latin letters, digits, and standard symbols (no spaces).",
     badCode: "Enter the verification code: 4 to 8 digits.",
     codeFromOldLbl: "Code from current email (Mail & Code tab or button below)",
@@ -834,19 +834,16 @@ const I18N = {
 const GUIDE_DATA = {
   ru: [
     {
-      title: "📥 Как зайти на аккаунт (ChillyRoom, основной):",
+      title: "📥 Как войти в Soul Knight",
       lines: [
-        { t: "1) Зайдите в игру", cls: "is-head" },
-        { t: "Если у вас автоматически заходит на какой-либо аккаунт, выполните следующие действия:" },
-        { t: "· Нажмите на иконку облачного сохранения (она синего цвета с белым облаком внутри)", cls: "is-sub" },
-        { t: "· Нажмите на иконку человечка", cls: "is-sub" },
-        { t: "· Нажмите на кнопку \"Выход\"", cls: "is-sub" },
-        { t: "· Нажмите кнопку \"Подтвердить\"", cls: "is-sub" },
-        { t: "2) Нажмите на кнопку \"Учётная запись ChillyRoom\"", cls: "is-head" },
-        { t: "3) Введите данные от аккаунта, которого я вам выдал (он в начале текста)" },
-        { t: "4) Нажмите на иконку облачного сохранения (она синего цвета с белым облаком внутри)" },
-        { t: "5) Нажмите на голубую кнопку \"Загрузить прогресс из облака\"" },
-        { t: "Дополнительно : FirstMail", cls: "is-head" },
+        { t: "1. Проверьте аккаунт в игре", cls: "is-head" },
+        { t: "Если открыт другой аккаунт, нажмите на синее облако, затем на профиль. Выберите «Выход» и подтвердите." },
+        { t: "2. Выберите «Учётная запись ChillyRoom»", cls: "is-head" },
+        { t: "В игре введите почту и пароль из вкладки «Данные»." },
+        { t: "3. Нажмите на синюю иконку облака", cls: "is-head" },
+        { t: "Проверьте прогресс в облаке. Если всё верно, нажмите голубую кнопку «Загрузить прогресс из облака» со стрелкой вниз и подтвердите." },
+        { t: "Если в облаке пусто или прогресс другой, проверьте почту и платформу заказа (Android или iOS). Не перезаписывайте облако данными с устройства." },
+        { t: "Почта FirstMail", cls: "is-head" },
         { t: "Зайдите на ", link: "https://firstmail.ltd/webmail/login/", cls: "is-sub" },
         { t: "Введите свою почту", cls: "is-sub" },
         { t: "Введите пароль от этой почты", cls: "is-sub" },
@@ -879,19 +876,16 @@ const GUIDE_DATA = {
   ],
   en: [
     {
-      title: "📥 How to sign in to the account (ChillyRoom, main):",
+      title: "📥 Sign in with ChillyRoom and retrieve your progress",
       lines: [
-        { t: "1) Open the game", cls: "is-head" },
-        { t: "If you are automatically signed in to another account, do the following:" },
-        { t: "· Tap the cloud save icon (blue icon with a white cloud inside)", cls: "is-sub" },
-        { t: "· Tap the person icon", cls: "is-sub" },
-        { t: "· Tap \"Sign Out\"", cls: "is-sub" },
-        { t: "· Tap \"Confirm\"", cls: "is-sub" },
-        { t: "2) Tap \"ChillyRoom Account\"", cls: "is-head" },
-        { t: "3) Enter the account email and password shown in the Credentials tab" },
-        { t: "4) Tap the cloud save icon (blue icon with a white cloud inside)" },
-        { t: "5) Tap the blue \"Retrieve Progress\" button" },
-        { t: "Optional : FirstMail", cls: "is-head" },
+        { t: "1. Open Soul Knight", cls: "is-head" },
+        { t: "If you’re signed in to a different account, tap the blue cloud icon, then the profile icon. Select “Sign Out” and confirm." },
+        { t: "2. Select “ChillyRoom Account”", cls: "is-head" },
+        { t: "On the in-game sign-in screen, enter the email and password from the Credentials tab." },
+        { t: "3. Tap the blue cloud icon", cls: "is-head" },
+        { t: "Check that the cloud save matches your order. Tap the blue “Retrieve Progress” button with the down arrow and confirm the download." },
+        { t: "If the cloud save is empty or looks wrong, check the email and platform (Android or iOS) on your order. Uploading your local save could overwrite the cloud save." },
+        { t: "FirstMail sign-in (optional)", cls: "is-head" },
         { t: "Open ", link: "https://firstmail.ltd/webmail/login/", cls: "is-sub" },
         { t: "Enter your account email", cls: "is-sub" },
         { t: "Enter the email password", cls: "is-sub" },
