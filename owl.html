@@ -1105,6 +1105,7 @@ for (const btn of tabButtons) {
 document.getElementById("jump-transfer").addEventListener("click", () => setActiveTab("transfer"));
 document.getElementById("jump-mail").addEventListener("click", () => setActiveTab("mail"));
 
+const claimGame = "owl";
 const token = location.hash.slice(1);
 const status = document.getElementById("status");
 const statusBanner = document.getElementById("status-banner");
@@ -1224,7 +1225,15 @@ async function unlock() {
   try {
     let device = deviceToken;
     try { device = localStorage.getItem(bindingKey); } catch {}
-    const result = await rpc({op:"access", ...(device ? {device} : {})});
+    const result = await rpc({op:"access", game:claimGame, ...(device ? {device} : {})});
+    if (!result.ok && result.reason === "wrong_game" &&
+        (result.game === "sk" || result.game === "owl") && result.game !== claimGame) {
+      // Only a local filename may change. The secret stays in the URL fragment.
+      const target = new URL(result.game === "owl" ? "owl.html" : "sk.html", location.href);
+      target.hash = token;
+      location.replace(target.href);
+      return;
+    }
     if (!result.ok) {
       status.textContent = result.message;
       statusBanner.classList.add("is-error");
